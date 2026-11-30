@@ -1,18 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Inter, Playball, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Figma uses SF Pro (Regular 400 / Medium 510) as the main font and Inter
+// (Regular 400 / Medium 500) in a few text styles. SF Pro is not available on
+// Google Fonts, so it is resolved from the system font stack in globals.css
+// (see --font-sans) and Inter is the loaded fallback for non-Apple devices.
+const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Script accent font used for highlighted words in headings (blue, 58px).
+const playball = Playball({
   subsets: ["latin"],
+  weight: "400",
+  variable: "--font-playball",
+  display: "swap",
+});
+
+// Used for white centered 28px/600 text (e.g. text on dark/colored blocks).
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,7 +43,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        inter.variable,
+        playball.variable,
+        plusJakarta.variable,
+        "font-sans",
+      )}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
