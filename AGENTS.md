@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Project Overview
 
-This is a social media management marketing application. It primarily serves marketing pages (home, about, and related static pages) and rarely talks to an external backend API (e.g. the blog).
+This is the portfolio website for **Inforisen UG**, a software company. It primarily serves marketing and portfolio pages (home, about, and related static pages) and rarely talks to an external backend API (e.g. the blog).
 
 Stack and design workflow:
 
@@ -34,67 +34,63 @@ When the app does not support dark mode, store all images directly under the pag
 
 ## Project Directory Structure (Next.js App Router)
 
-This project follows a strict, opinionated folder structure. Always adhere to it when creating, moving, or refactoring files. Do not deviate from this structure without explicit instruction.
+This project follows a strict, opinionated folder structure. Always adhere to it when creating, moving, or refactoring files. Do not deviate from this structure without explicit instruction. Note that the project has **no `src/` folder** — all top-level folders live at the repository root.
 
 ### Rules
 
-1. **`src/app/` is routing-only.** Only place `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `route.ts`, and route groups/segments here. Never put business logic, data-fetching utilities, or reusable components directly in `app/` outside of colocated private folders.
+1. **`app/` is routing-only.** Only place `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `route.ts`, and route groups/segments here. Never put business logic, data-fetching utilities, or reusable components directly in `app/` outside of colocated private folders.
 
-2. **Colocate route-specific components** in a `_components/` private folder inside the relevant route segment (e.g. `app/dashboard/_components/`). The underscore prefix opts the folder out of routing — never omit it.
+2. **Colocate route-specific components** in a `_components/` private folder inside the relevant route segment (e.g. `app/(pages)/about/_components/`). The underscore prefix opts the folder out of routing — never omit it.
 
-3. **Use route groups** `(groupName)` to organize routes without affecting the URL, and to apply different root layouts to sections of the app (e.g. `(marketing)`, `(auth)`).
+3. **All public-facing pages live in the `app/(pages)/` route group.** Route groups `(groupName)` organize routes without affecting the URL. Create new pages (home sections, about, services, portfolio/projects, contact, blog, etc.) as segments inside `(pages)`. Only introduce another route group if explicitly instructed.
 
-4. **Shared, reusable components** go in `src/components/`:
-   - `components/ui/` — low-level design-system primitives (buttons, inputs, etc.)
-   - `components/shared/` — higher-level components composed from `ui/` and used across multiple features
+4. **Shared, reusable components** go in `components/`:
+   - `components/ui/` — low-level design-system primitives (shadcn/ui buttons, inputs, etc.)
+   - `components/shared/` — higher-level components composed from `ui/` and used across multiple pages (e.g. header, footer, section wrappers, `LinkTo`)
 
-5. **Feature-based modules** go in `src/features/<feature-name>/`, each containing its own `components/`, `hooks/`, `actions.ts` (server actions), and `types.ts`. Use this for any domain/feature with enough surface area to warrant grouping (auth, billing, etc.) rather than scattering related files across `components/`, `hooks/`, and `app/`.
+5. **Framework-agnostic logic** (API wrappers, validation schemas, utility functions, constants/config) goes in `lib/`.
 
-6. **Framework-agnostic logic** (DB clients, API wrappers, validation schemas, utility functions) goes in `src/lib/`.
+6. **Custom hooks** go in `hooks/`.
 
-7. **Shared custom hooks** not tied to a specific feature go in `src/hooks/`.
+7. **React context and app-wide providers** (theme provider, etc.) go in `providers/`.
 
-8. **Shared TypeScript types** not tied to a specific feature go in `src/types/`.
+8. **Static assets imported from code** (fonts, SVGs, or images imported as modules) go in `assets/`. Figma-exported page images still follow the `public/images/pages/{page}/` rules above, and anything served by URL goes in `public/`.
 
-9. **App-wide constants/config** go in `src/config/`.
+9. **Additional stylesheets** beyond `app/globals.css` go in `styles/`. Design tokens and Tailwind theme variables stay in `globals.css`.
 
-10. **Route handlers** live under `src/app/api/<resource>/route.ts`.
+10. **Build/maintenance scripts** (one-off or CI helpers, not part of the app runtime) go in `scripts/`.
 
-11. When deciding where a new file goes, ask: "Is this routing, a route-specific UI piece, a shared UI piece, feature logic, or app-wide logic?" — then place it in the corresponding location above.
+11. **Route handlers** live under `app/api/<resource>/route.ts`. The `app/health/` route is reserved for health checks.
+
+12. When deciding where a new file goes, ask: "Is this routing, a route-specific UI piece, a shared UI piece, app-wide logic, a provider, or a static asset?" — then place it in the corresponding location above.
 
 ### Reference structure
 
-\```
-src/
-├── app/
-│ ├── (marketing)/
-│ ├── (auth)/
-│ │ ├── login/
-│ │ └── register/
-│ ├── dashboard/
-│ │ ├── layout.tsx
-│ │ ├── page.tsx
-│ │ ├── loading.tsx
-│ │ ├── error.tsx
-│ │ └── \_components/
-│ ├── api/
-│ │ └── users/route.ts
-│ ├── layout.tsx
-│ └── globals.css
-├── components/
-│ ├── ui/
-│ └── shared/
-├── features/
-│ └── auth/
-│ ├── components/
-│ ├── hooks/
-│ ├── actions.ts
-│ └── types.ts
-├── lib/
-├── hooks/
-├── config/
-└── types/
-\```
+```
+.cursor/
+app/
+├── (pages)/
+├── api/
+├── health/
+├── favicon.ico
+├── globals.css
+├── layout.tsx
+├── not-found.tsx
+└── page.tsx
+assets/
+components/
+├── ui/
+└── shared/
+hooks/
+lib/
+providers/
+public/
+scripts/
+styles/
+.gitignore
+components.json
+README.md
+```
 
 If a new file doesn't clearly fit one of these locations, ask before creating it rather than guessing.
 
