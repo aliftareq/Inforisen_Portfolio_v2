@@ -242,4 +242,42 @@
     mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 85%);
   }
 
+  @keyframes brand-marquee-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes brand-marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .brand-marquee-track {
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .brand-marquee-track--left {
+    animation-name: brand-marquee-left;
+  }
+
+  .brand-marquee-track--right {
+    animation-name: brand-marquee-right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-marquee-track {
+      animation: none !important;
+    }
+  }
+
 }

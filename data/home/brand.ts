@@ -63,6 +63,10 @@ export const brandData: BrandData = {
     leftFadeWidthPx: 464,
     rightFadeWidthPx: 464,
   },
+  marquee: {
+    durationSeconds: 52,
+    loopCopies: 2,
+  },
   rows: [
     {
       id: "row-top",

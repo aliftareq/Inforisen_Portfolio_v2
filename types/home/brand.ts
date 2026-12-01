@@ -39,10 +39,18 @@ export type BrandLogoRow = {
   logoIds: string[];
 };
 
+export type BrandMarqueeMotion = {
+  /** One full loop along duplicated track */
+  durationSeconds: number;
+  /** How many times row logoIds repeat on the track (min 2 for seamless loop) */
+  loopCopies: number;
+};
+
 /** Figma 26086:31905 / 26086:31906 */
 export type BrandData = {
   heading: BrandHeading;
   logos: BrandLogo[];
   layout: BrandMarqueeLayout;
   rows: BrandLogoRow[];
+  marquee: BrandMarqueeMotion;
 };

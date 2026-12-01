@@ -1,38 +1,13 @@
-import Image from "next/image";
-
+import { BrandMarqueeTrack } from "@/components/pages/homepage/brand-marquee-track";
 import { brandData } from "@/data/home/brand";
-import type { BrandLogo } from "@/types/home/brand";
 import { cn } from "@/lib/utils";
 
 type BrandSectionProps = {
   className?: string;
 };
 
-function BrandLogoCard({ logo, className }: { logo: BrandLogo; className?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative flex h-[84px] w-[144px] shrink-0 items-center justify-center rounded-[7.2px]",
-        "border-[0.6px] border-[#ececec] bg-[#f9f9f9]",
-        className,
-      )}
-    >
-      <Image
-        src={logo.src}
-        alt={logo.alt}
-        width={logo.width}
-        height={logo.height}
-        className="w-auto max-w-[71px] object-contain"
-        style={{ maxHeight: logo.height }}
-      />
-    </div>
-  );
-}
-
 export function BrandSection({ className }: BrandSectionProps) {
-  const { heading, logos, layout, rows } = brandData;
-  const logoById = Object.fromEntries(logos.map((logo) => [logo.id, logo]));
-  const cardStep = layout.cardWidthPx + layout.cardGapPx;
+  const { heading, logos, layout, rows, marquee } = brandData;
 
   const stripWidthPx = 1320;
   const leftMaskPercent = (layout.leftMaskPx / stripWidthPx) * 100;
@@ -58,49 +33,16 @@ export function BrandSection({ className }: BrandSectionProps) {
 
         {/* 26086:31908 — 1320×176 clip */}
         <div className="relative h-[176px] w-full max-w-[1320px] overflow-hidden">
-          {/* 26086:31909 */}
-          <div
-            className="absolute"
-            style={{
-              left: layout.groupLeftPx,
-              top: layout.groupTopPx,
-            }}
-          >
-            {rows.map((row) => {
-              const visibleIds = row.logoIds.slice(row.skipLeadingLogos);
-              const rowLeft =
-                row.leftInGroupPx + row.skipLeadingLogos * cardStep;
-
-              return (
-                <div
-                  key={row.id}
-                  className="absolute flex items-center gap-2"
-                  style={{
-                    top: row.topInGroupPx,
-                    left: rowLeft,
-                  }}
-                  aria-label={`${row.visibleLogoCount} partner logos`}
-                >
-                  {visibleIds.map((logoId, index) => {
-                    const logo = logoById[logoId];
-                    if (!logo) return null;
-                    return (
-                      <BrandLogoCard
-                        key={`${row.id}-${logoId}-${index}`}
-                        logo={logo}
-                        className={
-                          /* First fully visible cell (after fade peek) — Figma 31911 */
-                          index === 1 && row.id === "row-top"
-                            ? "border-[#ececec]"
-                            : "border-[rgba(236,236,236,0.74)]"
-                        }
-                      />
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
+          {rows.map((row) => (
+            <BrandMarqueeTrack
+              key={row.id}
+              row={row}
+              logos={logos}
+              layout={layout}
+              marquee={marquee}
+              direction={row.id === "row-top" ? "right" : "left"}
+            />
+          ))}
 
           {/* Left masks — top row (Figma); bottom band shifted left for staggered row */}
           <div
