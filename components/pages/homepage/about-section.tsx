@@ -132,25 +132,25 @@ export function AboutSection({ className }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* 26086:32183 — stats + photo */}
-          <div className="grid w-full min-w-0 grid-cols-1 items-center gap-10 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-6">
-            <div className="flex min-w-0 flex-wrap items-center justify-center gap-8 xl:justify-start xl:gap-[74px]">
+          {/* 26086:32183 — one row: (40% · 99%) · 394×184 · (96% · 8K%) */}
+          <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
               {stats.left.map((stat) => (
                 <AboutStatBlock key={stat.value} stat={stat} />
               ))}
             </div>
 
-            <div className="relative mx-auto h-[184px] w-full min-w-0 max-w-[394px] overflow-hidden rounded-2xl xl:mx-0">
+            <div className="relative h-[184px] w-full max-w-[394px] shrink-0 overflow-hidden rounded-2xl xl:w-[394px]">
               <Image
                 src={assets.teamPhoto}
-                alt=""
+                alt="Team collaborating during a client workshop"
                 fill
-                sizes="(max-width: 768px) 100vw, 394px"
+                sizes="394px"
                 className="object-cover"
               />
             </div>
 
-            <div className="flex min-w-0 flex-wrap items-center justify-center gap-8 xl:justify-end xl:gap-[74px]">
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
               {stats.right.map((stat) => (
                 <AboutStatBlock key={stat.value} stat={stat} />
               ))}
