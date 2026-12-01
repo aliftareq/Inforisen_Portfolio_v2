@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { LinkTo } from "@/components/shared/link-to";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import { aboutData } from "@/data/home/about";
 import type { AboutFloatingBadge, AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
@@ -97,38 +98,9 @@ export function AboutSection({ className }: AboutSectionProps) {
             />
 
             <div className="mt-8 flex justify-center">
-              <LinkTo
-                href={cta.href}
-                className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
-              >
-                <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-                  <span className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%]">
-                    <Image
-                      src={assets.ctaArrow}
-                      alt=""
-                      width={65}
-                      height={52}
-                      className="block size-full max-w-none"
-                    />
-                  </span>
-                </span>
-                <span className="relative col-1 row-1 ml-[51.32px] h-[52px] w-[178.678px]">
-                  <span className="absolute top-0 left-[2.68px] h-[52px] w-[176px]">
-                    <span className="absolute inset-[-11.54%_-6.82%_-34.62%_-5.36%]">
-                      <Image
-                        src={assets.ctaButtonBg}
-                        alt=""
-                        width={176}
-                        height={52}
-                        className="block size-full max-w-none"
-                      />
-                    </span>
-                  </span>
-                  <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-base leading-[1.5] font-medium text-white">
-                    {cta.label}
-                  </span>
-                </span>
-              </LinkTo>
+              <PrimaryButton href={cta.href} variant="brand">
+                {cta.label}
+              </PrimaryButton>
             </div>
           </div>
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { LinkTo } from "@/components/shared/link-to";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import { heroData } from "@/data/home/hero";
 import { cn } from "@/lib/utils";
 
@@ -230,35 +230,9 @@ export function HeroSection({ className }: HeroSectionProps) {
             </div>
           </div>
 
-          <LinkTo
-            href={cta.href}
-            className="relative inline-grid h-[52px] w-[247px] shrink-0 grid-cols-[max-content_max-content] place-items-start leading-none"
-          >
-            <span className="relative col-1 row-1 h-[52px] w-[69.405px]">
-              <span className="absolute inset-[-7.69%_-2.8%_-15.38%_-8.64%]">
-                <Image
-                  src={assets.ctaArrow}
-                  alt=""
-                  width={69}
-                  height={52}
-                  className="block size-full max-w-none"
-                />
-              </span>
-            </span>
-            <span className="relative col-1 row-1 ml-[55.12px] h-[52px] w-[191.885px] drop-shadow-[0_2px_3px_rgba(0,0,0,0.16)]">
-              <Image
-                src={assets.ctaButtonBackground}
-                alt=""
-                width={193}
-                height={52}
-                className="absolute h-[52px] w-[193px] max-w-none"
-                style={{ left: "-1.12px" }}
-              />
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-base leading-[1.35] font-[510] text-black">
-                {cta.label}
-              </span>
-            </span>
-          </LinkTo>
+          <PrimaryButton href={cta.href} variant="light">
+            {cta.label}
+          </PrimaryButton>
         </div>
 
         {/* 26086:33381 — VISION */}

@@ -3,8 +3,6 @@ export type HeroAssetPaths = {
   backgroundOverlay: string;
   bottomGlow: string;
   featureCardShape: string;
-  ctaArrow: string;
-  ctaButtonBackground: string;
   starIcon: string;
   robot: string;
 };

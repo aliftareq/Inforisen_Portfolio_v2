@@ -6,8 +6,6 @@ export const heroData: HeroData = {
     backgroundOverlay: "/images/home/hero-bg-overlay.png",
     bottomGlow: "/images/home/hero-bottom-glow.svg",
     featureCardShape: "/images/home/feature-card-shape.svg",
-    ctaArrow: "/images/home/cta-arrow.svg",
-    ctaButtonBackground: "/images/home/cta-button-bg.svg",
     starIcon: "/images/home/icon-star.svg",
     robot: "/images/home/hero-robot.png",
   },
