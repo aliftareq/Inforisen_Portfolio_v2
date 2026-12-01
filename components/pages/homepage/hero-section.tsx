@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { HeroBackground } from "@/components/pages/homepage/hero-background";
+import { HeroFeatureCard } from "@/components/pages/homepage/hero-feature-card";
 import { LinkTo } from "@/components/shared/link-to";
 import { heroData } from "@/data/home/hero";
 import { cn } from "@/lib/utils";
@@ -11,82 +12,6 @@ const FIGMA_H = 967;
 type HeroSectionProps = {
   className?: string;
 };
-
-function HeroFeatureCard({
-  title,
-  description,
-  iconSrc,
-  mirrored,
-  cardShapeSrc,
-  className,
-}: {
-  title: string;
-  description: string;
-  iconSrc: string;
-  mirrored?: boolean;
-  cardShapeSrc: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "absolute top-0 size-[300.586px]",
-        className,
-      )}
-    >
-      <div
-        className={cn(
-          "absolute left-1/2 top-0 flex h-[307.379px] w-[300.586px] -translate-x-1/2 items-center justify-center",
-        )}
-      >
-        <div
-          className={cn(
-            mirrored
-              ? "-scale-y-100 rotate-[179.89deg]"
-              : "rotate-[0.11deg]",
-          )}
-        >
-          <Image
-            src={cardShapeSrc}
-            alt=""
-            width={300}
-            height={307}
-            className="h-[306.805px] w-[299.999px] max-w-none"
-          />
-        </div>
-      </div>
-      <div
-        className={cn(
-          "absolute top-[29.87px] size-[66px] overflow-hidden rounded-2xl bg-[#f6f6f6]",
-          mirrored
-            ? "right-[10.41px] top-[29.87px]"
-            : "left-[10.29px] top-[34px]",
-        )}
-      >
-        <Image
-          src={iconSrc}
-          alt=""
-          width={45}
-          height={45}
-          className="absolute top-1/2 left-1/2 size-[45px] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
-        />
-      </div>
-      <div
-        className={cn(
-          "absolute top-[131px] flex w-[248.929px] flex-col gap-16",
-          mirrored ? "right-[26.19px] items-start" : "left-[25.71px]",
-        )}
-      >
-        <h3 className="text-[28px] leading-[1.5] font-normal text-[#4e6988]">
-          {title}
-        </h3>
-        <p className="text-base leading-[1.2] text-[#56708b] opacity-80">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 export function HeroSection({ className }: HeroSectionProps) {
   const { assets, avatars, rating, headline, description, cta, vision, featureCards } =
@@ -266,6 +191,7 @@ export function HeroSection({ className }: HeroSectionProps) {
             description={leftCard.description}
             iconSrc={leftCard.iconSrc}
             cardShapeSrc={assets.featureCardShape}
+            slideFrom="left"
             className="pointer-events-auto left-[calc(50%-741.72px)] -translate-x-1/2"
           />
           <HeroFeatureCard
@@ -274,6 +200,7 @@ export function HeroSection({ className }: HeroSectionProps) {
             iconSrc={rightCard.iconSrc}
             mirrored
             cardShapeSrc={assets.featureCardShape}
+            slideFrom="right"
             className="pointer-events-auto left-[calc(50%+740.85px)] -translate-x-1/2"
           />
         </div>
