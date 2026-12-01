@@ -1,6 +1,7 @@
 import { AboutSection } from "@/components/pages/homepage/about-section";
 import { BrandSection } from "@/components/pages/homepage/brand-section";
 import { HeroSection } from "@/components/pages/homepage/hero-section";
+import { ProjectsSection } from "@/components/pages/homepage/projects-section";
 import { Navbar } from "@/components/shared/navbar";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
         <HeroSection />
         <BrandSection />
         <AboutSection />
+        <ProjectsSection />
       </div>
       <Navbar
         variant="overlay"
