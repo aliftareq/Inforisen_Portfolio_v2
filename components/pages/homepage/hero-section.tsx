@@ -124,12 +124,12 @@ export function HeroSection({ className }: HeroSectionProps) {
       {/* 26086:33329 */}
       <div className="pointer-events-none absolute left-1/2 top-0 z-[2] h-[967px] w-[1920px] -translate-x-1/2 bg-black/[0.09]" />
 
-      {/* 26086:33330–33334 — bottom light blooms */}
+      {/* 26086:33330–33334 — bottom light blooms (z-[3] above tint, below content) */}
       <div
-        className="pointer-events-none absolute left-[calc(50%+626.5px)] top-[870px] h-[317px] w-[667px] -translate-x-1/2 bg-white blur-[100px]"
+        className="pointer-events-none absolute inset-0 z-[3] h-[967px] w-[1920px] left-1/2 -translate-x-1/2"
         aria-hidden
-      />
-      <div className="pointer-events-none absolute left-1/2 top-[844px] contents" aria-hidden>
+      >
+        <div className="absolute left-[calc(50%+626.5px)] top-[870px] h-[317px] w-[667px] -translate-x-1/2 bg-white blur-[100px]" />
         <div className="absolute left-1/2 top-[844px] h-[317px] w-[1920px] -translate-x-1/2 bg-white blur-[100px]" />
         <div className="absolute left-[calc(50%+648.5px)] top-[848px] h-[317px] w-[667px] -translate-x-1/2 bg-white blur-[100px]" />
         <div className="absolute left-[calc(50%-798.5px)] top-[870px] h-[317px] w-[639px] -translate-x-1/2 bg-white blur-[100px]" />
@@ -279,8 +279,8 @@ export function HeroSection({ className }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* 26086:33416 */}
-      <div className="pointer-events-none absolute bottom-[-18px] left-1/2 z-30 h-[115px] w-[2138px] -translate-x-1/2">
+      {/* 26086:33416 — bottom ellipse fade to white */}
+      <div className="pointer-events-none absolute bottom-[-18px] left-1/2 z-[5] h-[115px] w-[2138px] max-w-none -translate-x-1/2">
         <div className="relative size-full">
           <div className="absolute inset-[-86.96%_-4.68%]">
             <Image
