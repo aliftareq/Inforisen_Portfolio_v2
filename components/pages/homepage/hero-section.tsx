@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { LinkTo } from "@/components/shared/link-to";
-import { Navbar } from "@/components/shared/navbar";
 import { heroData } from "@/data/home/hero";
 import { cn } from "@/lib/utils";
 
@@ -109,11 +108,6 @@ export function HeroSection({ className }: HeroSectionProps) {
         className="relative w-full [container-type:inline-size]"
         style={{ aspectRatio: `${FIGMA_W} / ${FIGMA_H}` }}
       >
-        {/* Navbar sits outside the scaled canvas so raster logos stay sharp (matches footer). */}
-        <Navbar
-          variant="overlay"
-          className="absolute inset-x-0 top-0 z-[60] !px-[max(1.5rem,calc((100%-1320px)/2))] pt-[calc(2.25rem*100cqw/1920px)] pb-[calc(0.75rem*100cqw/1920px)]"
-        />
         <div
           className="absolute top-0 left-1/2 origin-top"
           style={{

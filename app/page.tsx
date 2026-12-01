@@ -1,11 +1,21 @@
+import { AboutSection } from "@/components/pages/homepage/about-section";
 import { BrandSection } from "@/components/pages/homepage/brand-section";
 import { HeroSection } from "@/components/pages/homepage/hero-section";
+import { Navbar } from "@/components/shared/navbar";
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col">
-      <HeroSection />
-      <BrandSection />
+    <div className="grid flex-1 grid-cols-1">
+      <div className="col-start-1 row-start-1 flex flex-col">
+        <HeroSection />
+        <BrandSection />
+        <AboutSection />
+      </div>
+      <Navbar
+        variant="overlay"
+        sticky
+        className="col-start-1 row-start-1 self-start !px-[max(1.5rem,calc((100%-1320px)/2))] pt-[max(2.25rem,env(safe-area-inset-top))] pb-3"
+      />
     </div>
   );
 }

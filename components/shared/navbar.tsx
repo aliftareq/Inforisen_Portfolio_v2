@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import { LogoMark } from "@/components/shared/logo-mark";
 import { LinkTo } from "@/components/shared/link-to";
@@ -9,23 +12,48 @@ import { cn } from "@/lib/utils";
 type NavbarProps = {
   className?: string;
   variant?: NavbarVariant;
+  /** Sticks to viewport top while scrolling; overlay variant gains glass chrome off the hero */
+  sticky?: boolean;
 };
 
-export function Navbar({ className, variant = "default" }: NavbarProps) {
+export function Navbar({ className, variant = "default", sticky = false }: NavbarProps) {
   const { logo, links, cta } = navbarData;
   const isOverlay = variant === "overlay";
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!sticky) return;
+
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [sticky]);
+
+  const useOverlayChrome = isOverlay && !(sticky && isScrolled);
 
   return (
     <header
       className={cn(
-        "flex w-full justify-center",
-        isOverlay
-          ? "absolute inset-x-0 top-0 z-50 bg-transparent px-6 pt-9 pb-3 sm:px-10"
-          : "relative bg-white px-6 pt-9 pb-3 sm:px-10",
+        "flex w-full justify-center px-6 pt-9 pb-3 sm:px-10",
+        sticky && "sticky top-0 z-[60] bg-transparent",
+        !sticky && isOverlay && "absolute inset-x-0 top-0 z-50 bg-transparent",
+        !sticky && !isOverlay && "relative bg-white",
         className,
       )}
     >
-      <div className="flex w-full max-w-[1320px] items-center justify-between lg:h-[54px] lg:w-[1320px] lg:max-w-[1320px]">
+      <div
+        className={cn(
+          "flex w-full max-w-[1320px] items-center justify-between lg:w-[1320px] lg:max-w-[1320px]",
+          !(sticky && isScrolled) && "lg:h-[54px]",
+          sticky &&
+            isScrolled &&
+            "min-h-[54px] rounded-2xl border border-white/50 bg-white/20 px-4 py-3 shadow-[0_8px_32px_rgba(15,23,42,0.08)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,backdrop-filter]",
+        )}
+      >
         <LinkTo
           href={logo.href}
           className="relative flex shrink-0 items-center gap-2"
@@ -34,7 +62,7 @@ export function Navbar({ className, variant = "default" }: NavbarProps) {
           <LogoMark priority />
           <Image
             src={
-              isOverlay
+              useOverlayChrome
                 ? "/images/shared/footer-wordmark.png"
                 : logo.wordmarkSrc
             }
@@ -43,9 +71,7 @@ export function Navbar({ className, variant = "default" }: NavbarProps) {
             height={38}
             className={cn(
               "h-[38px] w-[163px] object-cover",
-              isOverlay
-                ? "object-left"
-                : "brightness-0",
+              useOverlayChrome ? "object-left" : "brightness-0",
             )}
             priority
           />
