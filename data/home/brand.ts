@@ -54,7 +54,7 @@ export const brandData: BrandData = {
   ],
   layout: {
     groupLeftPx: -191,
-    groupTopPx: -7,
+    groupTopPx: 0,
     cardWidthPx: 144,
     cardGapPx: 8,
     leftMaskPx: 189,
