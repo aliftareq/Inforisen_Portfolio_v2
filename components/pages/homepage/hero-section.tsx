@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { HeroBackground } from "@/components/pages/homepage/hero-background";
 import { LinkTo } from "@/components/shared/link-to";
 import { heroData } from "@/data/home/hero";
 import { cn } from "@/lib/utils";
@@ -116,21 +117,12 @@ export function HeroSection({ className }: HeroSectionProps) {
             transform: `translateX(-50%) scale(calc(100cqw / ${FIGMA_W}px))`,
           }}
         >
-      {/* 26086:33328 — primary background (1920 × 925) */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[925px] w-[1920px] max-w-none -translate-x-1/2 overflow-hidden">
-        <Image
-          src={assets.backgroundPrimary}
-          alt=""
-          width={1920}
-          height={925}
-          priority
-          className="absolute left-0 top-[-0.03%] h-[170.95%] w-full max-w-none object-cover"
-          sizes="100vw"
-        />
+      <div className="absolute left-1/2 top-0 z-0 h-[967px] w-[1920px] -translate-x-1/2 overflow-hidden">
+        <HeroBackground backgroundSrc={assets.backgroundImage} className="size-full" />
       </div>
 
       {/* 26086:33329 */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[967px] w-[1920px] -translate-x-1/2 bg-black/[0.09]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 z-[2] h-[967px] w-[1920px] -translate-x-1/2 bg-black/[0.09]" />
 
       {/* 26086:33330–33334 — bottom light blooms */}
       <div
@@ -143,19 +135,8 @@ export function HeroSection({ className }: HeroSectionProps) {
         <div className="absolute left-[calc(50%-798.5px)] top-[870px] h-[317px] w-[639px] -translate-x-1/2 bg-white blur-[100px]" />
       </div>
 
-      {/* 26086:33335 — hero content layer 1920 × 884 */}
-      <div className="absolute left-1/2 top-0 h-[884px] w-[1920px] -translate-x-1/2">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <Image
-            src={assets.backgroundOverlay}
-            alt=""
-            width={1920}
-            height={884}
-            className="absolute left-0 top-0 h-[79.42%] w-full max-w-none object-cover object-top"
-            sizes="100vw"
-          />
-        </div>
-
+      {/* 26086:33335 — hero content */}
+      <div className="pointer-events-none absolute left-1/2 top-0 z-[4] h-[884px] w-[1920px] -translate-x-1/2">
         {/* 26086:33336 — copy + CTA */}
         <div className="absolute left-1/2 top-[155px] z-40 flex w-[812px] -translate-x-1/2 flex-col items-center gap-12">
           <div className="flex w-full flex-col items-center">
@@ -232,7 +213,7 @@ export function HeroSection({ className }: HeroSectionProps) {
 
           <LinkTo
             href={cta.href}
-            className="relative inline-grid h-[52px] w-[247px] shrink-0 grid-cols-[max-content_max-content] place-items-start leading-none"
+            className="pointer-events-auto relative inline-grid h-[52px] w-[247px] shrink-0 grid-cols-[max-content_max-content] place-items-start leading-none"
           >
             <span className="relative col-1 row-1 h-[52px] w-[69.405px]">
               <span className="absolute inset-[-7.69%_-2.8%_-15.38%_-8.64%]">

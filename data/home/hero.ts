@@ -2,8 +2,7 @@ import type { HeroData } from "@/types/home/hero";
 
 export const heroData: HeroData = {
   assets: {
-    backgroundPrimary: "/images/home/hero-bg-primary.png",
-    backgroundOverlay: "/images/home/hero-bg-overlay.png",
+    backgroundImage: "/images/pages/home/hero/hero-background.jpg",
     bottomGlow: "/images/home/hero-bottom-glow.svg",
     featureCardShape: "/images/home/feature-card-shape.svg",
     ctaArrow: "/images/home/cta-arrow.svg",

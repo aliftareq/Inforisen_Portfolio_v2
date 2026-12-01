@@ -76,6 +76,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
               name="fullName"
               autoComplete="name"
               className={fieldClassName}
+              suppressHydrationWarning
             />
           </label>
 
@@ -91,6 +92,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
                 required
                 autoComplete="email"
                 className={fieldClassName}
+                suppressHydrationWarning
               />
             </label>
             <label className="flex min-w-0 flex-1 flex-col gap-3.5">
@@ -102,6 +104,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
                 name="whatsapp"
                 autoComplete="tel"
                 className={fieldClassName}
+                suppressHydrationWarning
               />
             </label>
           </div>
@@ -118,6 +121,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
                 fieldClassName,
                 "h-[203px] resize-none py-3 leading-[1.35]",
               )}
+              suppressHydrationWarning
             />
           </label>
         </div>

@@ -1,6 +1,5 @@
 export type HeroAssetPaths = {
-  backgroundPrimary: string;
-  backgroundOverlay: string;
+  backgroundImage: string;
   bottomGlow: string;
   featureCardShape: string;
   ctaArrow: string;
