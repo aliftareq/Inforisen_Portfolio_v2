@@ -8,6 +8,7 @@ import { TestimonialsSection } from "@/components/pages/homepage/testimonials-se
 import { FaqSection } from "@/components/pages/homepage/faq-section";
 import { ContactSection } from "@/components/pages/homepage/contact-section";
 import { BlogSection } from "@/components/pages/homepage/blog-section";
+import { AiAvatarSection } from "@/components/pages/homepage/ai-avatar-section";
 import { IdeasToShapeSection } from "@/components/pages/homepage/ideas-to-shape-section";
 import { WhyChooseUsSection } from "@/components/pages/homepage/why-choose-us-section";
 import { Navbar } from "@/components/shared/navbar";
@@ -28,6 +29,7 @@ export default function Home() {
         <FaqSection />
         <ContactSection />
         <BlogSection />
+        <AiAvatarSection />
       </div>
       <Navbar
         variant="overlay"
