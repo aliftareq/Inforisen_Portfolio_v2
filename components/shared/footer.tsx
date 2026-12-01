@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { LogoMark } from "@/components/shared/logo-mark";
 import { LinkTo } from "@/components/shared/link-to";
 import { footerData } from "@/data/shared/footer";
 import type { FooterIconLink } from "@/types/shared/footer";
@@ -55,7 +56,15 @@ export function Footer({ className }: FooterProps) {
   } = footerData;
 
   return (
-    <footer className={cn("relative mt-auto w-full overflow-hidden text-white", className)}>
+    <footer
+      className={cn(
+        "relative mt-auto overflow-hidden text-white",
+        "mx-5 mb-5 w-[calc(100%-40px)] rounded-[48px]",
+        "lg:mx-3 lg:mb-3 lg:w-[calc(100%-24px)] lg:rounded-[36px]",
+        "min-[1440px]:mx-5 min-[1440px]:mb-5 min-[1440px]:w-[calc(100%-40px)] min-[1440px]:rounded-[48px]",
+        className,
+      )}
+    >
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-full min-h-[600px] w-full max-w-[1880px]">
         <Image
           src={assets.backgroundSrc}
@@ -75,15 +84,7 @@ export function Footer({ className }: FooterProps) {
                 className="flex items-center gap-2"
                 aria-label={logo.alt}
               >
-                <span className="flex items-center rounded-lg bg-brand p-2 shadow-[0_2px_3px_rgba(0,0,0,0.12)]">
-                  <Image
-                    src={assets.logoMarkSrc}
-                    alt=""
-                    width={25}
-                    height={24}
-                    className="h-[23.592px] w-[25.455px] object-cover"
-                  />
-                </span>
+                <LogoMark />
                 <span className="relative h-8 w-[163px] overflow-hidden">
                   <Image
                     src={assets.logoWordmarkSrc}

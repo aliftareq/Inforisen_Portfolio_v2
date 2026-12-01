@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { LogoMark } from "@/components/shared/logo-mark";
 import { LinkTo } from "@/components/shared/link-to";
 import { navbarData } from "@/data/shared/navbar";
 import type { NavbarVariant } from "@/types/shared/navbar";
@@ -30,16 +31,7 @@ export function Navbar({ className, variant = "default" }: NavbarProps) {
           className="relative flex shrink-0 items-center gap-2"
           aria-label={logo.alt}
         >
-          <span className="flex shrink-0 items-center rounded-full bg-[#0474ea] p-2 shadow-[0_2px_3px_rgba(0,0,0,0.12)]">
-            <Image
-              src={logo.markSrc}
-              alt=""
-              width={25}
-              height={24}
-              className="h-[23.592px] w-[25.455px] object-cover"
-              priority
-            />
-          </span>
+          <LogoMark priority />
           <Image
             src={
               isOverlay

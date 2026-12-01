@@ -109,6 +109,11 @@ export function HeroSection({ className }: HeroSectionProps) {
         className="relative w-full [container-type:inline-size]"
         style={{ aspectRatio: `${FIGMA_W} / ${FIGMA_H}` }}
       >
+        {/* Navbar sits outside the scaled canvas so raster logos stay sharp (matches footer). */}
+        <Navbar
+          variant="overlay"
+          className="absolute inset-x-0 top-0 z-[60] !px-[max(1.5rem,calc((100%-1320px)/2))] pt-[calc(2.25rem*100cqw/1920px)] pb-[calc(0.75rem*100cqw/1920px)]"
+        />
         <div
           className="absolute top-0 left-1/2 origin-top"
           style={{
@@ -156,12 +161,6 @@ export function HeroSection({ className }: HeroSectionProps) {
             sizes="100vw"
           />
         </div>
-
-        {/* Header — 26198:10492 inside canvas */}
-        <Navbar
-          variant="overlay"
-          className="absolute inset-x-0 top-0 z-50 !px-[max(1.5rem,calc((100%-1320px)/2))] pt-9 pb-3"
-        />
 
         {/* 26086:33336 — copy + CTA */}
         <div className="absolute left-1/2 top-[155px] z-40 flex w-[812px] -translate-x-1/2 flex-col items-center gap-12">
@@ -261,7 +260,7 @@ export function HeroSection({ className }: HeroSectionProps) {
                 className="absolute h-[52px] w-[193px] max-w-none"
                 style={{ left: "-1.12px" }}
               />
-              <span className="absolute left-1/2 top-1/2 -translate-x-[calc(50%+17px)] -translate-y-1/2 whitespace-nowrap text-base leading-[1.35] font-[510] text-black">
+              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-base leading-[1.35] font-[510] text-black">
                 {cta.label}
               </span>
             </span>
