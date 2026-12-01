@@ -19,8 +19,10 @@ export type BrandMarqueeLayout = {
   groupTopPx: number;
   cardWidthPx: number;
   cardGapPx: number;
-  /** Solid white through x=189 on the 1320 strip */
+  /** Solid white through x=189 on the 1320 strip (top row) */
   leftMaskPx: number;
+  /** Narrower left solid for bottom row (staggered +40px) so one more cell reads in */
+  leftMaskPxBottom: number;
   leftFadeWidthPx: number;
   rightFadeWidthPx: number;
 };

@@ -34,8 +34,12 @@ export function BrandSection({ className }: BrandSectionProps) {
   const logoById = Object.fromEntries(logos.map((logo) => [logo.id, logo]));
   const cardStep = layout.cardWidthPx + layout.cardGapPx;
 
-  const leftMaskPercent = (layout.leftMaskPx / 1320) * 100;
-  const fadeWidthPercent = (layout.leftFadeWidthPx / 1320) * 100;
+  const stripWidthPx = 1320;
+  const leftMaskPercent = (layout.leftMaskPx / stripWidthPx) * 100;
+  const leftMaskBottomPercent =
+    (layout.leftMaskPxBottom / stripWidthPx) * 100;
+  const fadeWidthPercent = (layout.leftFadeWidthPx / stripWidthPx) * 100;
+  const rowSplitTopPx = rows.find((r) => r.id === "row-bottom")?.topInGroupPx ?? 92;
 
   return (
     <section
@@ -98,14 +102,23 @@ export function BrandSection({ className }: BrandSectionProps) {
             })}
           </div>
 
-          {/* 26086:32180 / 32181 */}
+          {/* Left masks — top row (Figma); bottom band shifted left for staggered row */}
           <div
-            className="pointer-events-none absolute top-[-8px] left-0 z-20 h-[190px] bg-white"
+            className="pointer-events-none absolute top-0 left-0 z-20 h-[92px] bg-white"
             style={{ width: `${leftMaskPercent}%` }}
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute top-[-8px] z-20 h-[190px] bg-gradient-to-r from-white from-[8%] to-transparent"
+            className="pointer-events-none absolute left-0 z-20 bg-white"
+            style={{
+              top: rowSplitTopPx,
+              height: 176 - rowSplitTopPx,
+              width: `${leftMaskBottomPercent}%`,
+            }}
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute top-0 z-20 h-[92px] bg-gradient-to-r from-white from-[8%] to-transparent"
             style={{
               left: `${leftMaskPercent}%`,
               width: `${fadeWidthPercent}%`,
@@ -113,7 +126,17 @@ export function BrandSection({ className }: BrandSectionProps) {
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute top-[-7px] right-0 z-20 h-[190px] bg-gradient-to-l from-white from-[8%] to-transparent"
+            className="pointer-events-none absolute z-20 bg-gradient-to-r from-white from-[8%] to-transparent"
+            style={{
+              top: rowSplitTopPx,
+              height: 176 - rowSplitTopPx,
+              left: `${leftMaskBottomPercent}%`,
+              width: `${fadeWidthPercent}%`,
+            }}
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute top-0 right-0 z-20 h-[176px] bg-gradient-to-l from-white from-[8%] to-transparent"
             style={{ width: `${fadeWidthPercent}%` }}
             aria-hidden
           />

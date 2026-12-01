@@ -58,6 +58,8 @@ export const brandData: BrandData = {
     cardWidthPx: 144,
     cardGapPx: 8,
     leftMaskPx: 189,
+    /** −40 vs top: matches row-bottom stagger so fade does not swallow an extra cell */
+    leftMaskPxBottom: 149,
     leftFadeWidthPx: 464,
     rightFadeWidthPx: 464,
   },
@@ -78,7 +80,7 @@ export const brandData: BrandData = {
       /** 26086:31910 — net clip x = group(-191) + 40 = -151 */
       leftInGroupPx: 40,
       skipLeadingLogos: 2,
-      visibleLogoCount: 8,
+      visibleLogoCount: 7,
       logoIds: [...rowPattern],
     },
   ],
