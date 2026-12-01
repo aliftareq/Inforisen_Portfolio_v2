@@ -3,6 +3,7 @@ import { BrandSection } from "@/components/pages/homepage/brand-section";
 import { HeroSection } from "@/components/pages/homepage/hero-section";
 import { ProjectsSection } from "@/components/pages/homepage/projects-section";
 import { ServicesSection } from "@/components/pages/homepage/services-section";
+import { WhyChooseUsSection } from "@/components/pages/homepage/why-choose-us-section";
 import { Navbar } from "@/components/shared/navbar";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <AboutSection />
         <ProjectsSection />
         <ServicesSection />
+        <WhyChooseUsSection />
       </div>
       <Navbar
         variant="overlay"
