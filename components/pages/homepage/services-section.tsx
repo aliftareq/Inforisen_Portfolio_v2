@@ -259,7 +259,7 @@ export function ServicesSection({ className }: ServicesSectionProps) {
                     className="block size-full max-w-none"
                   />
                 </span>
-                <span className="relative z-10 whitespace-nowrap text-base leading-[1.5] font-medium text-white">
+                <span className="relative z-10 translate-x-1 whitespace-nowrap text-base leading-[1.5] font-medium text-white">
                   {exploreCta.label}
                 </span>
               </span>
