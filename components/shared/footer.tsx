@@ -58,20 +58,26 @@ export function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "relative mt-auto overflow-hidden text-white",
-        "mx-5 mb-5 w-[calc(100%-40px)] rounded-[48px]",
-        "lg:mx-3 lg:mb-3 lg:w-[calc(100%-24px)] lg:rounded-[36px]",
-        "min-[1440px]:mx-5 min-[1440px]:mb-5 min-[1440px]:w-[calc(100%-40px)] min-[1440px]:rounded-[48px]",
+        "mt-auto px-5 pb-5",
+        "min-[1024px]:px-3 min-[1024px]:pb-3",
+        "min-[1280px]:px-4 min-[1280px]:pb-4",
+        "min-[1440px]:px-5 min-[1440px]:pb-5",
         className,
       )}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-full min-h-[600px] w-full max-w-[1880px]">
+      <div
+        className={cn(
+          "relative w-full overflow-hidden text-white",
+          "rounded-[48px] lg:rounded-[36px] min-[1440px]:rounded-[48px]",
+        )}
+      >
+      <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-full min-h-[600px] w-[1880px] max-w-none -translate-x-1/2">
         <Image
           src={assets.backgroundSrc}
           alt=""
           fill
-          sizes="100vw"
-          className="object-cover object-top"
+          sizes="(max-width: 1880px) 100vw, 1880px"
+          className="object-cover object-[50%_0%]"
         />
       </div>
 
@@ -232,6 +238,7 @@ export function Footer({ className }: FooterProps) {
             </nav>
           </div>
         </div>
+      </div>
       </div>
     </footer>
   );
