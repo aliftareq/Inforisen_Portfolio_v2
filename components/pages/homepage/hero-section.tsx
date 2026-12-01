@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { HeroBackground } from "@/components/pages/homepage/hero-background";
 import { HeroFeatureCard } from "@/components/pages/homepage/hero-feature-card";
+import { HeroRiseIn, HeroVisionRise } from "@/components/pages/homepage/hero-rise-in";
 import { LinkTo } from "@/components/shared/link-to";
 import { heroData } from "@/data/home/hero";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,8 @@ export function HeroSection({ className }: HeroSectionProps) {
       {/* 26086:33335 — hero content */}
       <div className="pointer-events-none absolute left-1/2 top-0 z-[4] h-[884px] w-[1920px] -translate-x-1/2">
         {/* 26086:33336 — copy + CTA */}
-        <div className="absolute left-1/2 top-[155px] z-40 flex w-[812px] -translate-x-1/2 flex-col items-center gap-12">
+        <div className="absolute left-1/2 top-[155px] z-40 w-[812px] -translate-x-1/2">
+          <HeroRiseIn className="flex w-full flex-col items-center gap-12">
           <div className="flex w-full flex-col items-center">
             <div className="flex w-full flex-col items-center gap-6">
               <div className="flex flex-col items-center gap-[18px]">
@@ -165,23 +167,29 @@ export function HeroSection({ className }: HeroSectionProps) {
               </span>
             </span>
           </LinkTo>
+          </HeroRiseIn>
         </div>
 
         {/* 26086:33381 — VISION */}
-        <div className="pointer-events-none absolute left-[calc(50%-0.3px)] top-[659.19px] z-10 flex -translate-x-1/2 items-center gap-[23.8px]">
-          <p className="bg-gradient-to-b from-white from-0% to-white/0 to-[95.455%] bg-clip-text text-[261.805px] leading-[0.84] font-normal whitespace-nowrap text-transparent">
-            {vision.leftText}
-          </p>
-          <div className="h-[174.933px] w-[380.807px] shrink-0 rounded-[87.467px] border-[20.23px] border-solid border-white bg-white/[0.32]" />
-          <p
-            className="bg-clip-text text-[261.805px] leading-[0.84] font-normal whitespace-nowrap text-transparent"
-            style={{
-              backgroundImage:
-                "linear-gradient(180.06deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 92.308%)",
-            }}
-          >
-            {vision.rightText}
-          </p>
+        <div
+          className="pointer-events-none absolute left-[calc(50%-0.3px)] top-[659.19px] z-10 w-max -translate-x-1/2"
+          aria-hidden
+        >
+          <HeroVisionRise className="flex items-center gap-[23.8px]">
+            <p className="bg-gradient-to-b from-white from-0% to-white/0 to-[95.455%] bg-clip-text text-[261.805px] leading-[0.84] font-normal whitespace-nowrap text-transparent">
+              {vision.leftText}
+            </p>
+            <div className="h-[174.933px] w-[380.807px] shrink-0 rounded-[87.467px] border-[20.23px] border-solid border-white bg-white/[0.32]" />
+            <p
+              className="bg-clip-text text-[261.805px] leading-[0.84] font-normal whitespace-nowrap text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(180.06deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 92.308%)",
+              }}
+            >
+              {vision.rightText}
+            </p>
+          </HeroVisionRise>
         </div>
 
         {/* 26086:33396 — feature cards */}
