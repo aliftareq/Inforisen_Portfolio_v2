@@ -6,6 +6,8 @@ export const footerData: FooterData = {
     logoMarkSrc: "/images/shared/logo-mark.png",
     logoWordmarkSrc: "/images/shared/footer-wordmark.png",
     watermarkSrc: "/images/shared/footer/watermark-wordmark.png",
+    scrollTopArrowSrc: "/images/shared/footer/scroll-top-arrow.svg",
+    scrollTopDotSrc: "/images/shared/footer/scroll-top-dot.svg",
   },
   logo: {
     href: "/",

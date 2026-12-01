@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { FooterScrollTop } from "@/components/shared/footer-scroll-top";
 import { LogoMark } from "@/components/shared/logo-mark";
 import { LinkTo } from "@/components/shared/link-to";
 import { footerData } from "@/data/shared/footer";
@@ -58,30 +59,35 @@ export function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "mt-auto px-5 pb-5",
+        "relative mt-auto overflow-visible px-5 pb-5 pt-[clamp(2rem,calc(49px*100vw/1880px),49px)]",
         "min-[1024px]:px-3 min-[1024px]:pb-3",
         "min-[1280px]:px-4 min-[1280px]:pb-4",
         "min-[1440px]:px-5 min-[1440px]:pb-5",
         className,
       )}
     >
-      <div
-        className={cn(
-          "relative w-full overflow-hidden text-white",
-          "rounded-[48px] lg:rounded-[36px] min-[1440px]:rounded-[48px]",
-        )}
-      >
-      <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-full min-h-[600px] w-[1880px] max-w-none -translate-x-1/2">
-        <Image
-          src={assets.backgroundSrc}
-          alt=""
-          fill
-          sizes="(max-width: 1880px) 100vw, 1880px"
-          className="object-cover object-[50%_0%]"
+      <div className="relative w-full [container-type:inline-size]">
+        <FooterScrollTop
+          arrowSrc={assets.scrollTopArrowSrc}
+          dotSrc={assets.scrollTopDotSrc}
         />
-      </div>
+        <div
+          className={cn(
+            "relative w-full overflow-hidden text-white",
+            "rounded-[48px] lg:rounded-[36px] min-[1440px]:rounded-[48px]",
+          )}
+        >
+        <div className="pointer-events-none absolute inset-0 -z-10 min-h-[600px]">
+          <Image
+            src={assets.backgroundSrc}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-[center_top]"
+          />
+        </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-[38px] px-6 pt-[98px] pb-12 sm:px-10 lg:px-0">
+        <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-[38px] px-6 pt-[98px] pb-12 sm:px-10 lg:px-0">
         <div className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
           <div className="flex max-w-[276px] flex-col justify-between gap-10">
             <div className="flex flex-col gap-5">
@@ -238,6 +244,7 @@ export function Footer({ className }: FooterProps) {
             </nav>
           </div>
         </div>
+      </div>
       </div>
       </div>
     </footer>

@@ -39,6 +39,8 @@ export type FooterData = {
     logoMarkSrc: string;
     logoWordmarkSrc: string;
     watermarkSrc: string;
+    scrollTopArrowSrc: string;
+    scrollTopDotSrc: string;
   };
   logo: {
     href: string;
