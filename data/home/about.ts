@@ -45,5 +45,7 @@ export const aboutData: AboutData = {
   assets: {
     teamPhoto: `${assetBase}/team-photo.png`,
     sectionLine: `${assetBase}/section-line.svg`,
+    ctaArrow: `${assetBase}/cta-arrow.svg`,
+    ctaButtonBg: `${assetBase}/cta-button-bg.svg`,
   },
 };

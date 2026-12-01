@@ -34,5 +34,7 @@ export type AboutData = {
   assets: {
     teamPhoto: string;
     sectionLine: string;
+    ctaArrow: string;
+    ctaButtonBg: string;
   };
 };
