@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/pages/homepage/hero-section";
 import { ProjectsSection } from "@/components/pages/homepage/projects-section";
 import { ServicesSection } from "@/components/pages/homepage/services-section";
 import { HumanXAiSection } from "@/components/pages/homepage/human-x-ai-section";
+import { TestimonialsSection } from "@/components/pages/homepage/testimonials-section";
 import { IdeasToShapeSection } from "@/components/pages/homepage/ideas-to-shape-section";
 import { WhyChooseUsSection } from "@/components/pages/homepage/why-choose-us-section";
 import { Navbar } from "@/components/shared/navbar";
@@ -20,6 +21,7 @@ export default function Home() {
         <WhyChooseUsSection />
         <IdeasToShapeSection />
         <HumanXAiSection />
+        <TestimonialsSection />
       </div>
       <Navbar
         variant="overlay"

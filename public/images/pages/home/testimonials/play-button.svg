@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="68.9663" height="70.747" viewBox="0 0 68.9663 70.747" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 9">
+<foreignObject x="-22.3077" y="-22.3076" width="102.615" height="102.615"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(11.15px);clip-path:url(#bgblur_0_0_20_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 10" data-figma-bg-blur-radius="22.3077" cx="29" cy="29.0001" r="28.7769" fill="white" fill-opacity="0.08" stroke-width="0.446154" stroke="white"/>
+<g id="Ellipse 9" filter="url(#filter1_d_0_20)">
+<circle cx="29.0037" cy="28.9998" r="20.3318" fill="white"/>
+</g>
+<path id="Polygon 3" d="M34.3516 29.0003L26.3208 33.6369L26.3208 24.3638L34.3516 29.0003Z" fill="#393939"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_20_clip_path" transform="translate(22.3077 22.3076)"><circle cx="29" cy="29.0001" r="28.7769"/>
+</clipPath><filter id="filter1_d_0_20" x="6.88726" y="8.66797" width="62.0791" height="62.0791" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="8.92308" dy="10.7077"/>
+<feGaussianBlur stdDeviation="5.35385"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_20"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_20" result="shape"/>
+</filter>
+</defs>
+</svg>
