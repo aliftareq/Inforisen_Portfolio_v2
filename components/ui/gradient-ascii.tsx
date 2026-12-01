@@ -40,7 +40,7 @@ export const HERO_ASCII_PROPS = {
   characters: " =+xX0S8#@",
   cellSize: 18,
   density: 0.8,
-  glyphOpacity: 0.4,
+  glyphOpacity: 0.3,
   glow: 0.15,
   flicker: 0.08,
   flow: 0.28,
