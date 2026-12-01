@@ -44,8 +44,13 @@ export function HeroBackground({ backgroundSrc, className }: HeroBackgroundProps
     <div ref={rootRef} className={cn("absolute inset-0", className)}>
       <Image src={backgroundSrc} alt="" fill priority sizes="100vw" className="object-cover object-top" />
       {showAscii ? (
-        <div className={cn("hero-ascii-layer absolute inset-0 mix-blend-screen transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}>
-          <GradientASCII {...HERO_ASCII_PROPS} paused={paused} className="size-full" />
+        <div
+          className={cn(
+            "hero-ascii-layer absolute inset-0 size-full min-h-0 min-w-0 mix-blend-screen transition-opacity duration-500",
+            ready ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <GradientASCII {...HERO_ASCII_PROPS} paused={paused} className="size-full min-h-0 min-w-0" />
         </div>
       ) : null}
     </div>

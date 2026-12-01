@@ -171,16 +171,25 @@ export function GradientASCII({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
-    const resize = () => {
-      const rect = container.getBoundingClientRect();
+    const resize = (entry?: ResizeObserverEntry) => {
+      const cssW =
+        entry?.contentRect.width ??
+        container.clientWidth ??
+        container.getBoundingClientRect().width;
+      const cssH =
+        entry?.contentRect.height ??
+        container.clientHeight ??
+        container.getBoundingClientRect().height;
+      if (cssW <= 0 || cssH <= 0) return;
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
+      canvas.width = Math.max(1, Math.floor(cssW * dpr));
+      canvas.height = Math.max(1, Math.floor(cssH * dpr));
+      canvas.style.width = "";
+      canvas.style.height = "";
     };
     resize();
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver((entries) => resize(entries[0]));
     ro.observe(container);
     rafRef.current = requestAnimationFrame(loop);
     return () => {
@@ -208,9 +217,11 @@ export function GradientASCII({
       }}
       onPointerDown={(e) => {
         const canvas = canvasRef.current;
-        const rect = containerRef.current?.getBoundingClientRect();
-        if (!canvas || !rect) return;
-        const dpr = canvas.width / rect.width;
+        const container = containerRef.current;
+        const rect = container?.getBoundingClientRect();
+        if (!canvas || !container || !rect) return;
+        const cssW = container.clientWidth || rect.width;
+        const dpr = cssW > 0 ? canvas.width / cssW : 1;
         wavesRef.current.push({
           x: (e.clientX - rect.left) * dpr,
           y: (e.clientY - rect.top) * dpr,
