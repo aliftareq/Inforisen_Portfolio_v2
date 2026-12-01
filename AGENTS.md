@@ -2,7 +2,9 @@
 
 # This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 
@@ -50,19 +52,23 @@ This project follows a strict, opinionated folder structure. Always adhere to it
 
 5. **Framework-agnostic logic** (API wrappers, validation schemas, utility functions, constants/config) goes in `lib/`.
 
-6. **Custom hooks** go in `hooks/`.
+6. **Shared TypeScript types** go in `types/` (e.g. `types/shared/` for cross-page types such as navbar).
 
-7. **React context and app-wide providers** (theme provider, etc.) go in `providers/`.
+7. **Static content/data** (nav items, copy maps, mock lists) goes in `data/` (e.g. `data/shared/`).
 
-8. **Static assets imported from code** (fonts, SVGs, or images imported as modules) go in `assets/`. Figma-exported page images still follow the `public/images/pages/{page}/` rules above, and anything served by URL goes in `public/`.
+8. **Custom hooks** go in `hooks/`.
 
-9. **Additional stylesheets** beyond `app/globals.css` go in `styles/`. Design tokens and Tailwind theme variables stay in `globals.css`.
+9. **React context and app-wide providers** (theme provider, etc.) go in `providers/`.
 
-10. **Build/maintenance scripts** (one-off or CI helpers, not part of the app runtime) go in `scripts/`.
+10. **Static assets imported from code** (fonts, SVGs, or images imported as modules) go in `assets/`. Figma-exported page images still follow the `public/images/pages/{page}/` rules above; shared chrome assets (navbar, footer) go in `public/images/shared/`, and anything served by URL goes in `public/`.
 
-11. **Route handlers** live under `app/api/<resource>/route.ts`. The `app/health/` route is reserved for health checks.
+11. **Additional stylesheets** beyond `app/globals.css` go in `styles/`. Design tokens and Tailwind theme variables stay in `globals.css`.
 
-12. When deciding where a new file goes, ask: "Is this routing, a route-specific UI piece, a shared UI piece, app-wide logic, a provider, or a static asset?" — then place it in the corresponding location above.
+12. **Build/maintenance scripts** (one-off or CI helpers, not part of the app runtime) go in `scripts/`.
+
+13. **Route handlers** live under `app/api/<resource>/route.ts`. The `app/health/` route is reserved for health checks.
+
+14. When deciding where a new file goes, ask: "Is this routing, a route-specific UI piece, a shared UI piece, app-wide logic, a type, static data, a provider, or a static asset?" — then place it in the corresponding location above.
 
 ### Reference structure
 
@@ -81,12 +87,19 @@ assets/
 components/
 ├── ui/
 └── shared/
+data/
+├── shared/
 hooks/
 lib/
 providers/
 public/
+├── images/
+│   ├── pages/
+│   └── shared/
 scripts/
 styles/
+types/
+├── shared/
 .gitignore
 components.json
 README.md
