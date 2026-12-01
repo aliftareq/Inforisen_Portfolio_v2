@@ -26,6 +26,16 @@ function hash2(x: number, y: number, seed: number) {
   return n - Math.floor(n);
 }
 
+/** Re-rolls only every (1 / rate) units of t, staggered per cell */
+function steppedHash(col: number, row: number, t: number, rate: number, seed: number) {
+  const phase = hash2(col, row, 91.7);
+  const step = Math.floor(t * rate + phase);
+  return hash2(col + seed, row + seed * 0.5, step * 13.37);
+}
+
+const CHAR_SWAP_RATE = 0.45;
+const DENSITY_RATE = 0.15;
+
 export const HERO_ASCII_PROPS = {
   characters: " =+xX0S8#@",
   cellSize: 18,
@@ -34,7 +44,7 @@ export const HERO_ASCII_PROPS = {
   glow: 0.15,
   flicker: 0.08,
   flow: 0.28,
-  speed: 0.4,
+  speed: 1.2,
   mouseInteraction: true,
   scrambleRadius: 0.1,
   intro: true,
@@ -88,22 +98,24 @@ export function GradientASCII({
           const wrapY = ((row * cell + flowOffset) % h + h) % h;
           const ny = wrapY / h;
           if (ny > 0.72) continue;
-          const hash = hash2(col, row, t * 0.18);
-          if (hash > density) continue;
+          if (steppedHash(col, row, t, DENSITY_RATE, 1) > density) continue;
           let charIdx = Math.floor(
-            hash2(col + 7, row + 3, t * 0.35) * characters.length,
+            steppedHash(col, row, t, CHAR_SWAP_RATE, 7) * characters.length,
           );
           let alpha =
             glyphOpacity *
             introRef.current *
             (0.3 + (1 - ny) * 0.85) *
-            (1 + (hash2(col, row, t * 0.85) - 0.5) * flicker);
+            (1 +
+              Math.sin(t * 1.5 + hash2(col, row, 5.5) * Math.PI * 2) *
+                0.5 *
+                flicker);
           if (mouseInteraction && mouseRef.current.active) {
             const dist = Math.hypot(x - mx, wrapY - my);
             if (dist < scramblePx) {
               const influence = 1 - dist / scramblePx;
               charIdx = Math.floor(
-                hash2(col, row, t * 8 + influence * 10) * characters.length,
+                steppedHash(col, row, t, 6, 3) * characters.length,
               );
               alpha = Math.min(1, alpha + influence * 0.4);
             }
