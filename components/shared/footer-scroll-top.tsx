@@ -21,7 +21,7 @@ export function FooterScrollTop({
       aria-label="Back to top"
       className={cn(
         "absolute left-1/2 z-20 flex -translate-x-1/2 items-start bg-black",
-        "top-[calc(-49px*100cqw/1880px)]",
+        "top-[calc(-33px*100cqw/1880px)]",
         "size-[clamp(3rem,calc(64px*100cqw/1880px),4rem)]",
         "rounded-[clamp(24px,calc(32px*100cqw/1880px),32px)]",
         "p-[clamp(0.75rem,calc(17.778px*100cqw/1880px),18px)]",
