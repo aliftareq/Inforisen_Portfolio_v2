@@ -7,7 +7,9 @@ import {
 } from "@/components/shared/section-scroll-meta";
 import { ProjectsScrollHintLabel } from "@/components/pages/homepage/projects-scroll-hint-label";
 import { ProjectsScrollHintMouse } from "@/components/pages/homepage/projects-scroll-hint-mouse";
+import { ProjectsHeroCube } from "@/components/pages/homepage/projects-hero-cube";
 import { projectsData } from "@/data/home/projects";
+import { projectsPinHeightClass } from "@/lib/home/projects-cube";
 import { cn } from "@/lib/utils";
 
 type ProjectsSectionProps = {
@@ -15,12 +17,14 @@ type ProjectsSectionProps = {
 };
 
 export function ProjectsSection({ className }: ProjectsSectionProps) {
-  const { header, backgroundHeading, cta, scrollHint, assets } = projectsData;
+  const { header, backgroundHeading, cta, scrollHint, heroCubeFaces, assets } =
+    projectsData;
+  const pinHeight = projectsPinHeightClass(heroCubeFaces.length);
 
   return (
     <SectionScrollProvider
       pin
-      pinHeightClass="h-[220vh]"
+      pinHeightClass={pinHeight}
       pinStickyClassName="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-black text-white"
       className={cn("relative w-full bg-black text-white", className)}
       aria-labelledby="projects-section-title"
@@ -46,16 +50,7 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
             </p>
 
             <div className="relative z-10 mx-auto mt-0 w-full max-w-[778px]">
-              <div className="relative aspect-[778/509] w-full overflow-hidden rounded-[18px] bg-white">
-                <Image
-                  src={assets.heroPhoto}
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) 100vw, 778px"
-                  className="object-cover"
-                  priority={false}
-                />
-              </div>
+              <ProjectsHeroCube faceSrcs={heroCubeFaces} />
 
               <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 sm:bottom-10">
                 <LinkTo

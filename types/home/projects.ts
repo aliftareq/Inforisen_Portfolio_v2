@@ -12,6 +12,8 @@ export type ProjectsData = {
     href: string;
   };
   scrollHint: string;
+  /** Cube face textures in scroll order (edit length to add/remove faces) */
+  heroCubeFaces: string[];
   assets: {
     heroPhoto: string;
     sectionLine: string;

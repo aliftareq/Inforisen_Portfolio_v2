@@ -1,0 +1,62 @@
+/* Webflow-style scroll cuboid (face-one … face-four on X-axis) */
+
+._3d-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+}
+
+._3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  container-type: size;
+  will-change: transform;
+}
+
+._3d-wrapper .face-one,
+._3d-wrapper .face-two,
+._3d-wrapper .face-three,
+._3d-wrapper .face-four {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  border-radius: 18px;
+}
+
+._3d-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.face-one {
+  transform: rotateX(0deg) translateZ(var(--cuboid-z, 50cqb));
+}
+
+.face-two {
+  transform: rotateX(90deg) translateZ(var(--cuboid-z, 50cqb));
+}
+
+.face-three {
+  transform: rotateX(180deg) translateZ(var(--cuboid-z, 50cqb));
+}
+
+.face-four {
+  transform: rotateX(270deg) translateZ(var(--cuboid-z, 50cqb));
+}
+
+@media (max-width: 640px) {
+  ._3d-container {
+    perspective: 900px;
+  }
+}

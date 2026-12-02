@@ -14,6 +14,12 @@ export const projectsData: ProjectsData = {
     href: "/projects",
   },
   scrollHint: "Keep Scrolling",
+  heroCubeFaces: [
+    `${assetBase}/hero-photo.png`,
+    `${assetBase}/hero-photo-2.png`,
+    `${assetBase}/hero-photo-3.png`,
+    `${assetBase}/hero-photo-4.png`,
+  ],
   assets: {
     heroPhoto: `${assetBase}/hero-photo.png`,
     sectionLine: `${assetBase}/section-line.svg`,
