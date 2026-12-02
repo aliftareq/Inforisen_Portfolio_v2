@@ -5,8 +5,10 @@ import {
   SectionMetaRow,
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
+import { ProjectsBackgroundHeading } from "@/components/pages/homepage/projects-background-heading";
 import { ProjectsScrollHintLabel } from "@/components/pages/homepage/projects-scroll-hint-label";
 import { ProjectsScrollHintMouse } from "@/components/pages/homepage/projects-scroll-hint-mouse";
+import { ProjectsScrollHintPhase } from "@/components/pages/homepage/projects-scroll-hint-phase";
 import { ProjectsHeroCube } from "@/components/pages/homepage/projects-hero-cube";
 import { projectsData } from "@/data/home/projects";
 import { projectsPinHeightClass } from "@/lib/home/projects-cube";
@@ -42,12 +44,7 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
 
           {/* 26086:32194 — background type + hero card */}
           <div className="relative w-full min-w-0">
-            <p
-              className="pointer-events-none absolute top-[clamp(3rem,18vw,141px)] left-1/2 z-0 w-full -translate-x-1/2 bg-gradient-to-b from-white/[0.26] to-white/[0.03] bg-clip-text text-center text-[clamp(3.5rem,14vw,178px)] leading-[1.1] font-[510] text-transparent whitespace-nowrap select-none"
-              aria-hidden
-            >
-              {backgroundHeading}
-            </p>
+            <ProjectsBackgroundHeading text={backgroundHeading} />
 
             <div className="relative z-10 mx-auto mt-0 w-full max-w-[778px]">
               <ProjectsHeroCube faceSrcs={heroCubeFaces} />
@@ -90,11 +87,11 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* 26086:32207 — scroll hint */}
-        <div className="flex flex-col items-center gap-2">
+        {/* 26086:32207 — scroll hint (visible during cube phase) */}
+        <ProjectsScrollHintPhase>
           <ProjectsScrollHintMouse src={assets.scrollMouse} />
           <ProjectsScrollHintLabel text={scrollHint} />
-        </div>
+        </ProjectsScrollHintPhase>
       </div>
     </SectionScrollProvider>
   );
