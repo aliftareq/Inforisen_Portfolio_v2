@@ -6,6 +6,7 @@ export const whyChooseUsData: WhyChooseUsData = {
   header: {
     index: "005",
     title: "WHY CHOOSE US",
+    tag: "#Client Success",
   },
   headline: {
     lineOne: "Real Stories From",

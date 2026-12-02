@@ -1,6 +1,7 @@
 export type HumanXAiSectionHeader = {
   index: string;
   title: string;
+  tag: string;
 };
 
 export type HumanXAiData = {

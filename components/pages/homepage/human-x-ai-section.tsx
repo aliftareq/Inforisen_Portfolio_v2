@@ -1,5 +1,9 @@
 import Image from "next/image";
 
+import {
+  SectionMetaRow,
+  SectionScrollProvider,
+} from "@/components/shared/section-scroll-meta";
 import { humanXAiData } from "@/data/home/human-x-ai";
 import { cn } from "@/lib/utils";
 
@@ -11,39 +15,17 @@ export function HumanXAiSection({ className }: HumanXAiSectionProps) {
   const { header, headline, description, assets } = humanXAiData;
 
   return (
-    <section
+    <SectionScrollProvider
       className={cn("relative w-full bg-white text-[#222e48]", className)}
       aria-labelledby="human-x-ai-title"
     >
       <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-[100px] lg:gap-16">
-        {/* 26086:31070 — header + intro */}
         <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
-          <div className="flex w-full min-w-0 flex-wrap items-end justify-between gap-4 border-b border-dashed border-[#c1c4cc] pb-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-[41px] w-0 items-center justify-center">
-                <span className="relative block h-0 w-[41px] rotate-90">
-                  <Image
-                    src={assets.sectionLine}
-                    alt=""
-                    width={41}
-                    height={2}
-                    className="block size-full max-w-none"
-                  />
-                </span>
-              </span>
-              <div className="flex flex-col items-start gap-1">
-                <span className="text-sm leading-[1.35] font-[510] text-[#4f586d]">
-                  {header.index}
-                </span>
-                <span
-                  id="human-x-ai-title"
-                  className="text-base leading-[1.35] font-[510] text-brand"
-                >
-                  {header.title}
-                </span>
-              </div>
-            </div>
-          </div>
+          <SectionMetaRow
+            header={header}
+            sectionLineSrc={assets.sectionLine}
+            titleId="human-x-ai-title"
+          />
 
           <div className="flex w-full min-w-0 flex-col items-start justify-between gap-8 lg:flex-row lg:gap-10">
             <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.15] font-[510] text-black">
@@ -98,6 +80,6 @@ export function HumanXAiSection({ className }: HumanXAiSectionProps) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionScrollProvider>
   );
 }

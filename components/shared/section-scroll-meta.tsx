@@ -19,7 +19,7 @@ import {
   useScroll,
 } from "motion/react";
 
-import type { AboutData } from "@/types/home/about";
+import type { SectionMetaHeader } from "@/types/shared/section-meta";
 import { cn } from "@/lib/utils";
 
 const CENTER_CLUSTER_GAP_PX = 24;
@@ -29,24 +29,24 @@ type CenterOffsets = {
   right: number;
 };
 
-const AboutSectionScrollRefContext =
+const SectionScrollRefContext =
   createContext<RefObject<HTMLElement | null> | null>(null);
 
-type AboutSectionScrollProviderProps = {
+type SectionScrollProviderProps = {
   children: ReactNode;
   className?: string;
   "aria-labelledby"?: string;
 };
 
-export function AboutSectionScrollProvider({
+export function SectionScrollProvider({
   children,
   className,
   "aria-labelledby": ariaLabelledby,
-}: AboutSectionScrollProviderProps) {
+}: SectionScrollProviderProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <AboutSectionScrollRefContext.Provider value={sectionRef}>
+    <SectionScrollRefContext.Provider value={sectionRef}>
       <section
         ref={sectionRef}
         className={className}
@@ -54,14 +54,19 @@ export function AboutSectionScrollProvider({
       >
         {children}
       </section>
-    </AboutSectionScrollRefContext.Provider>
+    </SectionScrollRefContext.Provider>
   );
 }
 
-type AboutSectionHeaderProps = {
-  header: AboutData["header"];
+export type SectionMetaRowProps = {
+  header: SectionMetaHeader;
   sectionLineSrc: string;
+  titleId: string;
   className?: string;
+  borderClassName?: string;
+  indexClassName?: string;
+  titleClassName?: string;
+  tagClassName?: string;
 };
 
 function progressToOffsets(progress: number, offsets: CenterOffsets) {
@@ -72,13 +77,18 @@ function progressToOffsets(progress: number, offsets: CenterOffsets) {
   };
 }
 
-export function AboutSectionHeader({
+export function SectionMetaRow({
   header,
   sectionLineSrc,
+  titleId,
   className,
-}: AboutSectionHeaderProps) {
+  borderClassName = "border-[#c1c4cc]",
+  indexClassName = "text-[#4f586d]",
+  titleClassName = "text-brand",
+  tagClassName = "text-black",
+}: SectionMetaRowProps) {
   const reduceMotion = useReducedMotion();
-  const sectionRef = useContext(AboutSectionScrollRefContext);
+  const sectionRef = useContext(SectionScrollRefContext);
 
   const rowRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
@@ -163,7 +173,8 @@ export function AboutSectionHeader({
     <div
       ref={rowRef}
       className={cn(
-        "flex w-full min-w-0 flex-nowrap items-end justify-between gap-4 border-b border-dashed border-[#c1c4cc] pb-4",
+        "flex w-full min-w-0 flex-nowrap items-end justify-between gap-4 border-b border-dashed pb-4",
+        borderClassName,
         className,
       )}
     >
@@ -184,12 +195,20 @@ export function AboutSectionHeader({
           </span>
         </span>
         <div className="flex flex-col items-start gap-1">
-          <span className="text-sm leading-[1.35] font-[510] text-[#4f586d]">
+          <span
+            className={cn(
+              "text-sm leading-[1.35] font-[510]",
+              indexClassName,
+            )}
+          >
             {header.index}
           </span>
           <span
-            id="about-section-title"
-            className="text-base leading-[1.35] font-[510] text-brand"
+            id={titleId}
+            className={cn(
+              "text-base leading-[1.35] font-[510]",
+              titleClassName,
+            )}
           >
             {header.title}
           </span>
@@ -198,7 +217,10 @@ export function AboutSectionHeader({
 
       <motion.p
         ref={rightRef}
-        className="shrink-0 text-base leading-[1.35] font-[510] whitespace-nowrap text-black will-change-transform"
+        className={cn(
+          "shrink-0 text-base leading-[1.35] font-[510] whitespace-nowrap will-change-transform",
+          tagClassName,
+        )}
         style={{ x: rightX }}
       >
         {header.tag}

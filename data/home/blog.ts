@@ -15,6 +15,7 @@ export const blogData: BlogData = {
   header: {
     index: "0011",
     title: "Blog",
+    tag: "#Insights & Ideas",
   },
   headline: {
     lineOne: "Explore Our Latest Articles",

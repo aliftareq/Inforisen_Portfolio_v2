@@ -6,6 +6,7 @@ export const servicesData: ServicesData = {
   header: {
     index: "004",
     title: "Services",
+    tag: "#Digital Solutions",
   },
   headline: {
     lineOne: "Digital Services Built for",

@@ -1,6 +1,7 @@
 export type WhyChooseUsSectionHeader = {
   index: string;
   title: string;
+  tag: string;
 };
 
 export type WhyChooseUsData = {

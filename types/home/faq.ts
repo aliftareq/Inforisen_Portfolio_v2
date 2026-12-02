@@ -1,6 +1,7 @@
 export type FaqSectionHeader = {
   index: string;
   title: string;
+  tag: string;
 };
 
 export type FaqItem = {

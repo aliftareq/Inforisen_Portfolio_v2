@@ -1,6 +1,7 @@
 export type ServicesSectionHeader = {
   index: string;
   title: string;
+  tag: string;
 };
 
 export type ServiceItem = {

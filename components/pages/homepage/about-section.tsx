@@ -1,10 +1,10 @@
 import Image from "next/image";
 
-import {
-  AboutSectionHeader,
-  AboutSectionScrollProvider,
-} from "@/components/pages/homepage/about-section-header";
 import { LinkTo } from "@/components/shared/link-to";
+import {
+  SectionMetaRow,
+  SectionScrollProvider,
+} from "@/components/shared/section-scroll-meta";
 import { aboutData } from "@/data/home/about";
 import type { AboutFloatingBadge, AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
@@ -47,12 +47,16 @@ export function AboutSection({ className }: AboutSectionProps) {
   const [leftBadge, rightBadge] = floatingBadges;
 
   return (
-    <AboutSectionScrollProvider
+    <SectionScrollProvider
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
       <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-20">
-        <AboutSectionHeader header={header} sectionLineSrc={assets.sectionLine} />
+        <SectionMetaRow
+          header={header}
+          sectionLineSrc={assets.sectionLine}
+          titleId="about-section-title"
+        />
 
         <div className="flex w-full min-w-0 flex-col items-center gap-12">
           {/* 26086:32183 — copy + CTA (max 1028 inside 1320 info column) */}
@@ -133,6 +137,6 @@ export function AboutSection({ className }: AboutSectionProps) {
           </div>
         </div>
       </div>
-    </AboutSectionScrollProvider>
+    </SectionScrollProvider>
   );
 }

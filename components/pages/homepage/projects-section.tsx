@@ -1,6 +1,10 @@
 import Image from "next/image";
 
 import { LinkTo } from "@/components/shared/link-to";
+import {
+  SectionMetaRow,
+  SectionScrollProvider,
+} from "@/components/shared/section-scroll-meta";
 import { projectsData } from "@/data/home/projects";
 import { cn } from "@/lib/utils";
 
@@ -12,42 +16,20 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
   const { header, backgroundHeading, cta, scrollHint, assets } = projectsData;
 
   return (
-    <section
+    <SectionScrollProvider
       className={cn("relative w-full bg-black text-white", className)}
       aria-labelledby="projects-section-title"
     >
       <div className="info_container flex w-full min-w-0 flex-col items-center gap-[52px] overflow-x-clip py-20 sm:gap-[84px]">
         <div className="flex w-full min-w-0 flex-col items-center gap-[52px] sm:gap-[84px]">
-          {/* 26086:32187 — section meta */}
-          <div className="flex w-full min-w-0 flex-wrap items-end justify-between gap-4 border-b border-dashed border-[#4f586d] pb-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-[41px] w-0 items-center justify-center">
-                <span className="relative block h-0 w-[41px] rotate-90">
-                  <Image
-                    src={assets.sectionLine}
-                    alt=""
-                    width={41}
-                    height={2}
-                    className="block size-full max-w-none"
-                  />
-                </span>
-              </span>
-              <div className="flex flex-col items-start gap-1">
-                <span className="text-sm leading-[1.35] font-[510] text-white">
-                  {header.index}
-                </span>
-                <span
-                  id="projects-section-title"
-                  className="text-base leading-[1.35] font-[510] text-brand"
-                >
-                  {header.title}
-                </span>
-              </div>
-            </div>
-            <p className="text-base leading-[1.35] font-[510] text-white whitespace-nowrap">
-              {header.tag}
-            </p>
-          </div>
+          <SectionMetaRow
+            header={header}
+            sectionLineSrc={assets.sectionLine}
+            titleId="projects-section-title"
+            borderClassName="border-[#4f586d]"
+            indexClassName="text-white"
+            tagClassName="text-white"
+          />
 
           {/* 26086:32194 — background type + hero card */}
           <div className="relative w-full min-w-0">
@@ -124,6 +106,6 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
           </p>
         </div>
       </div>
-    </section>
+    </SectionScrollProvider>
   );
 }

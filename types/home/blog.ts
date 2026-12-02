@@ -1,6 +1,7 @@
 export type BlogSectionHeader = {
   index: string;
   title: string;
+  tag: string;
 };
 
 export type BlogPostPreview = {

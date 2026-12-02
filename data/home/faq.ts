@@ -6,6 +6,7 @@ export const faqData: FaqData = {
   header: {
     index: "009",
     title: "FAQ'S",
+    tag: "#Support & Clarity",
   },
   headline: {
     lineOne: "Find the Answers You're",

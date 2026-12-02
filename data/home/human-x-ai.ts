@@ -6,6 +6,7 @@ export const humanXAiData: HumanXAiData = {
   header: {
     index: "007",
     title: "Human Expertise × AI Innovation",
+    tag: "#AI Innovation",
   },
   headline: {
     lineOne: "Where Human Ideas Meet",
