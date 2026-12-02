@@ -24,12 +24,18 @@ type AboutDescriptionRevealProps = {
   rightBadge: AboutFloatingBadge;
 };
 
-function wordVisualState(wordProgress: number, isSecondary: boolean) {
-  if (wordProgress >= 1) {
-    return { kind: "revealed" as const };
+const GRADIENT_TRAIL_WORDS = 4;
+
+const GRADIENT_WORD_CLASS =
+  "inline-block bg-gradient-to-r from-[#222e48] via-[#7b4dad] to-[#c9b8dc] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]";
+
+function wordVisualState(wordIndex: number, revealFront: number) {
+  const depth = revealFront - wordIndex;
+  if (depth <= 0) {
+    return { kind: "hidden" as const };
   }
-  if (wordProgress <= 0.02) {
-    return { kind: "idle" as const, isSecondary };
+  if (depth > GRADIENT_TRAIL_WORDS) {
+    return { kind: "revealed" as const };
   }
   return { kind: "revealing" as const };
 }
@@ -97,25 +103,21 @@ export function AboutDescriptionReveal({
 
   return (
     <div ref={copyRef} className="relative w-full">
-      <p className="relative z-[1] mx-auto w-full min-w-0 max-w-full [word-break:break-word] text-center text-xl leading-[1.5] font-[590] text-[#222e48] sm:text-2xl lg:text-[32px]">
+      <p className="relative z-[1] mx-auto w-full min-w-0 max-w-full [word-break:break-word] text-center text-xl leading-[1.5] font-[590] sm:text-2xl lg:text-[32px]">
         {words.map((word, index) => {
-          const wordProgress = Math.min(
-            1,
-            Math.max(0, revealedFloat - index),
-          );
           const isSecondary = index >= primaryWordCount;
-          const visual = wordVisualState(wordProgress, isSecondary);
+          const visual = wordVisualState(index, revealedFloat);
 
           return (
             <span key={`${word}-${index}`} className="inline">
               <span
                 className={cn(
+                  visual.kind === "hidden" && "inline-block opacity-0",
                   visual.kind === "revealing" &&
-                    "bg-gradient-to-r from-[#222e48] via-[#7b4dad] to-[#c9b8dc] bg-clip-text text-transparent",
-                  (visual.kind === "idle" || visual.kind === "revealed") &&
-                    (isSecondary
-                      ? "text-[#222e48]/40"
-                      : "text-[#222e48]"),
+                    cn("opacity-100", GRADIENT_WORD_CLASS),
+                  visual.kind === "revealed" && "inline-block opacity-100",
+                  visual.kind === "revealed" &&
+                    (isSecondary ? "text-[#222e48]/40" : "text-[#222e48]"),
                 )}
               >
                 {word}
