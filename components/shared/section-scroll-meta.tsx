@@ -29,8 +29,12 @@ type CenterOffsets = {
   right: number;
 };
 
-const SectionScrollRefContext =
+export const SectionScrollRefContext =
   createContext<RefObject<HTMLElement | null> | null>(null);
+
+export function useSectionScrollRef() {
+  return useContext(SectionScrollRefContext);
+}
 
 type SectionScrollProviderProps = {
   children: ReactNode;

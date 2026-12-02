@@ -6,7 +6,8 @@ import {
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
 import { aboutData } from "@/data/home/about";
-import type { AboutFloatingBadge, AboutStat } from "@/types/home/about";
+import { AboutDescriptionReveal } from "@/components/pages/homepage/about-description-reveal";
+import type { AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
 
 type AboutSectionProps = {
@@ -21,24 +22,6 @@ function AboutStatBlock({ stat }: { stat: AboutStat }) {
         {stat.label}
       </p>
     </div>
-  );
-}
-
-function FloatingBadge({ badge, className }: { badge: AboutFloatingBadge; className?: string }) {
-  return (
-    <LinkTo
-      href={badge.href}
-      className={cn(
-        "absolute z-10 rounded-full px-5 py-2 text-sm leading-[1.35] font-[510] text-white whitespace-nowrap shadow-sm transition-opacity hover:opacity-90",
-        className,
-      )}
-      style={{
-        backgroundColor: badge.backgroundColor,
-        transform: `rotate(${badge.rotationDeg}deg)`,
-      }}
-    >
-      {badge.label}
-    </LinkTo>
   );
 }
 
@@ -61,18 +44,11 @@ export function AboutSection({ className }: AboutSectionProps) {
         <div className="flex w-full min-w-0 flex-col items-center gap-12">
           {/* 26086:32183 — copy + CTA (max 1028 inside 1320 info column) */}
           <div className="relative mx-auto w-full min-w-0 max-w-[1028px] overflow-x-clip px-1">
-            <p className="mx-auto max-w-full text-center text-xl leading-[1.5] font-semibold text-[#222e48] sm:text-2xl lg:text-[32px]">
-              {description.primary}
-              <span className="text-[#222e48]/40">{description.secondary}</span>
-            </p>
-
-            <FloatingBadge
-              badge={leftBadge}
-              className="top-16 left-0 hidden lg:block"
-            />
-            <FloatingBadge
-              badge={rightBadge}
-              className="-top-6 right-0 hidden lg:block"
+            <AboutDescriptionReveal
+              primary={description.primary}
+              secondary={description.secondary}
+              leftBadge={leftBadge}
+              rightBadge={rightBadge}
             />
 
             <div className="mt-8 flex justify-center">

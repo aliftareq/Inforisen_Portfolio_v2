@@ -53,15 +53,7 @@ export function Navbar({
         className,
       )}
     >
-      <div
-        className={cn(
-          "flex w-full max-w-[1320px] items-center justify-between lg:w-[1320px] lg:max-w-[1320px]",
-          !(sticky && isScrolled) && "lg:h-[54px]",
-          sticky &&
-            isScrolled &&
-            "min-h-[54px] rounded-2xl border border-white/50 bg-white/20 px-4 py-3 shadow-[0_8px_32px_rgba(15,23,42,0.08)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,backdrop-filter]",
-        )}
-      >
+      <div className="flex w-full max-w-[1320px] items-center justify-between lg:h-[54px] lg:w-[1320px] lg:max-w-[1320px]">
         {entranceMotion ? (
           <FadeSlideIn direction="left" delay={0.08} duration={0.8}>
             <LinkTo

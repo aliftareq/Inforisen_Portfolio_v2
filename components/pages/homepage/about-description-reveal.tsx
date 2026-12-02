@@ -1,0 +1,148 @@
+"use client";
+
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { FloatingBadge } from "@/components/pages/homepage/about-floating-badge";
+import type { AboutFloatingBadge } from "@/types/home/about";
+import { cn } from "@/lib/utils";
+
+const HIDDEN_COLOR = "rgb(34 46 72 / 0.22)";
+
+type AboutDescriptionRevealProps = {
+  primary: string;
+  secondary: string;
+  leftBadge: AboutFloatingBadge;
+  rightBadge: AboutFloatingBadge;
+};
+
+function wordVisualState(wordProgress: number) {
+  if (wordProgress >= 1) {
+    return { kind: "revealed" as const };
+  }
+  if (wordProgress <= 0.02) {
+    return { kind: "hidden" as const };
+  }
+  return { kind: "revealing" as const };
+}
+
+export function AboutDescriptionReveal({
+  primary,
+  secondary,
+  leftBadge,
+  rightBadge,
+}: AboutDescriptionRevealProps) {
+  const reduceMotion = useReducedMotion();
+  const copyRef = useRef<HTMLDivElement>(null);
+
+  const { words, primaryWordCount, secondaryWordCount } = useMemo(() => {
+    const primaryWords = primary.trim().split(/\s+/).filter(Boolean);
+    const secondaryWords = secondary.trim().split(/\s+/).filter(Boolean);
+    return {
+      words: [...primaryWords, ...secondaryWords],
+      primaryWordCount: primaryWords.length,
+      secondaryWordCount: secondaryWords.length,
+    };
+  }, [primary, secondary]);
+
+  const totalWords = Math.max(words.length, 1);
+
+  const { scrollYProgress } = useScroll({
+    target: copyRef,
+    offset: ["start 0.92", "start 0.35"],
+  });
+
+  const [revealProgress, setRevealProgress] = useState(
+    () => (reduceMotion ? 1 : 0),
+  );
+
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    setRevealProgress(reduceMotion ? 1 : value);
+  });
+
+  useEffect(() => {
+    setRevealProgress(reduceMotion ? 1 : scrollYProgress.get());
+  }, [reduceMotion, scrollYProgress]);
+
+  const revealedFloat = revealProgress * totalWords;
+  const rightBadgeThreshold = primaryWordCount / totalWords;
+  const leftBadgeThreshold =
+    (primaryWordCount + secondaryWordCount * 0.5) / totalWords;
+
+  const showRightBadge =
+    reduceMotion || revealProgress >= rightBadgeThreshold - 0.03;
+  const showLeftBadge =
+    reduceMotion || revealProgress >= leftBadgeThreshold - 0.03;
+
+  return (
+    <div ref={copyRef} className="relative w-full">
+      <p className="relative z-[1] mx-auto max-w-full text-center text-xl leading-[1.5] font-semibold sm:text-2xl lg:text-[32px]">
+        {words.map((word, index) => {
+          const wordProgress = Math.min(
+            1,
+            Math.max(0, revealedFloat - index),
+          );
+          const visual = wordVisualState(wordProgress);
+
+          return (
+            <span key={`${word}-${index}`} className="inline">
+              <span
+                className={cn(
+                  visual.kind === "revealed" && "text-[#222e48]",
+                  visual.kind === "revealing" &&
+                    "bg-gradient-to-r from-[#222e48] via-[#7b4dad] to-[#c9b8dc] bg-clip-text text-transparent",
+                  visual.kind === "hidden" && "text-[#222e48]/22",
+                )}
+                style={
+                  visual.kind === "hidden" ? { color: HIDDEN_COLOR } : undefined
+                }
+              >
+                {word}
+              </span>
+              {index < words.length - 1 ? "\u00a0" : null}
+            </span>
+          );
+        })}
+      </p>
+
+      <motion.div
+        className="absolute -top-6 right-0 z-[2] hidden lg:block"
+        initial={false}
+        animate={{
+          opacity: showRightBadge ? 1 : 0,
+          scale: showRightBadge ? 1 : 0.9,
+          y: showRightBadge ? 0 : 10,
+        }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        style={{
+          pointerEvents: showRightBadge ? "auto" : "none",
+          rotate: `${rightBadge.rotationDeg}deg`,
+        }}
+      >
+        <FloatingBadge badge={rightBadge} applyRotation={false} />
+      </motion.div>
+
+      <motion.div
+        className="absolute top-16 left-0 z-[2] hidden lg:block"
+        initial={false}
+        animate={{
+          opacity: showLeftBadge ? 1 : 0,
+          scale: showLeftBadge ? 1 : 0.9,
+          y: showLeftBadge ? 0 : 10,
+        }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        style={{
+          pointerEvents: showLeftBadge ? "auto" : "none",
+          rotate: `${leftBadge.rotationDeg}deg`,
+        }}
+      >
+        <FloatingBadge badge={leftBadge} applyRotation={false} />
+      </motion.div>
+    </div>
+  );
+}
