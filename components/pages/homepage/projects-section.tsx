@@ -5,6 +5,8 @@ import {
   SectionMetaRow,
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
+import { ProjectsScrollHintLabel } from "@/components/pages/homepage/projects-scroll-hint-label";
+import { ProjectsScrollHintMouse } from "@/components/pages/homepage/projects-scroll-hint-mouse";
 import { projectsData } from "@/data/home/projects";
 import { cn } from "@/lib/utils";
 
@@ -92,18 +94,8 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
 
         {/* 26086:32207 — scroll hint */}
         <div className="flex flex-col items-center gap-2">
-          <div className="relative size-8">
-            <Image
-              src={assets.scrollMouse}
-              alt=""
-              width={32}
-              height={32}
-              className="block size-full max-w-none"
-            />
-          </div>
-          <p className="text-center text-sm leading-[1.35] font-[510] text-[#ebecef] uppercase">
-            {scrollHint}
-          </p>
+          <ProjectsScrollHintMouse src={assets.scrollMouse} />
+          <ProjectsScrollHintLabel text={scrollHint} />
         </div>
       </div>
     </SectionScrollProvider>
