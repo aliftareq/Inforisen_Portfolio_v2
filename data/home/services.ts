@@ -20,7 +20,7 @@ export const servicesData: ServicesData = {
     title: "Full Stack Development",
     description:
       "We specialize in custom software development, SaaS platforms, UI/UX design,",
-    tags: ["Blog Writing", "Blog Writing", "Blog Writing"],
+    tags: ["SaaS Platforms", "Web & Mobile", "Custom APIs"],
     previewImageSrc: `${assetBase}/featured-cards/full-stack.jpg`,
     cta: {
       label: "View Details",
@@ -34,7 +34,7 @@ export const servicesData: ServicesData = {
       title: "Full Stack Development",
       description:
         "We specialize in custom software development, SaaS platforms, UI/UX design,",
-      tags: ["Blog Writing", "Blog Writing", "Blog Writing"],
+      tags: ["SaaS Platforms", "Web & Mobile", "Custom APIs"],
       previewImageSrc: `${assetBase}/featured-cards/full-stack.jpg`,
       cta: { label: "View Details", href: "/services" },
     },

@@ -107,7 +107,7 @@ function ServiceCopyBlockInner({
         copyClass,
         !isActive && "pointer-events-none max-lg:pointer-events-auto",
       )}
-      aria-hidden={!isActive ? true : undefined}
+      aria-hidden={!isActive && copyClass === "" ? true : undefined}
     >
       <div className="flex flex-col gap-[18px]">
         <div className="flex flex-col gap-6">

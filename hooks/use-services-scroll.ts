@@ -11,12 +11,10 @@ import {
   SERVICES_ACTIVE_INDEX_3,
   SERVICES_SCROLL_SCRUB,
   SERVICES_TIMELINE_DURATION,
-  SERVICES_TL_COPY_1_OUT_AT,
-  SERVICES_TL_COPY_2_IN_AT,
-  SERVICES_TL_COPY_2_OUT_AT,
-  SERVICES_TL_COPY_3_IN_AT,
   SERVICES_TL_HOLD_3_AT,
   SERVICES_TL_HOLD_3_DUR,
+  SERVICES_TL_TRANS_1_2_AT,
+  SERVICES_TL_TRANS_2_3_AT,
   SERVICES_TL_TRANS_DUR,
 } from "@/lib/home/services-scroll";
 
@@ -77,9 +75,19 @@ export function useServicesScroll({
 
         if (!copy1 || !copy2 || !copy3 || !layerFront || !layerMid) return;
 
-        gsap.set(copy1, { autoAlpha: 1, yPercent: 0 });
-        gsap.set(copy2, { autoAlpha: 0, yPercent: 100 });
-        gsap.set(copy3, { autoAlpha: 0, yPercent: 100 });
+        gsap.set(copy1, { autoAlpha: 1, yPercent: 0, force3D: true });
+        gsap.set(copy2, {
+          autoAlpha: 0,
+          yPercent: 100,
+          visibility: "hidden",
+          force3D: true,
+        });
+        gsap.set(copy3, {
+          autoAlpha: 0,
+          yPercent: 100,
+          visibility: "hidden",
+          force3D: true,
+        });
         gsap.set([layerFront, layerMid], { autoAlpha: 1, xPercent: 0 });
 
         const tl = gsap.timeline({
@@ -98,74 +106,71 @@ export function useServicesScroll({
         });
 
         const transEase = "none";
+        const beat = {
+          duration: SERVICES_TL_TRANS_DUR,
+          ease: transEase,
+        };
 
+        /* 1st copy ↔ 1st card: exit up while 2nd copy enters — same beat */
+        tl.add("trans_1_2", SERVICES_TL_TRANS_1_2_AT);
         tl.fromTo(
           copy1,
           { autoAlpha: 1, yPercent: 0 },
+          { autoAlpha: 0, yPercent: -100, ...beat, force3D: true },
+          "trans_1_2",
+        );
+        tl.fromTo(
+          copy2,
+          { autoAlpha: 0, yPercent: 100, visibility: "hidden" },
           {
-            autoAlpha: 0,
-            yPercent: -150,
-            duration: SERVICES_TL_TRANS_DUR,
-            ease: transEase,
+            autoAlpha: 1,
+            yPercent: 0,
+            visibility: "visible",
+            ...beat,
+            immediateRender: false,
+            force3D: true,
           },
-          SERVICES_TL_COPY_1_OUT_AT,
+          "trans_1_2",
         );
         tl.fromTo(
           layerFront,
           { autoAlpha: 1, xPercent: 0 },
-          {
-            autoAlpha: 0,
-            xPercent: -100,
-            duration: SERVICES_TL_TRANS_DUR,
-            ease: transEase,
-          },
-          SERVICES_TL_COPY_1_OUT_AT,
-        );
-        tl.fromTo(
-          copy2,
-          { autoAlpha: 0, yPercent: 100 },
-          {
-            autoAlpha: 1,
-            yPercent: 0,
-            duration: SERVICES_TL_TRANS_DUR,
-            ease: transEase,
-          },
-          SERVICES_TL_COPY_2_IN_AT,
+          { autoAlpha: 0, xPercent: -100, ...beat },
+          "trans_1_2",
         );
 
+        /* 2nd copy ↔ 2nd card: exit while 3rd copy enters — same beat */
+        tl.add("trans_2_3", SERVICES_TL_TRANS_2_3_AT);
         tl.fromTo(
           copy2,
           { autoAlpha: 1, yPercent: 0 },
           {
             autoAlpha: 0,
-            yPercent: -150,
-            duration: SERVICES_TL_TRANS_DUR,
-            ease: transEase,
+            yPercent: -100,
+            ...beat,
             immediateRender: false,
+            force3D: true,
           },
-          SERVICES_TL_COPY_2_OUT_AT,
+          "trans_2_3",
+        );
+        tl.fromTo(
+          copy3,
+          { autoAlpha: 0, yPercent: 100, visibility: "hidden" },
+          {
+            autoAlpha: 1,
+            yPercent: 0,
+            visibility: "visible",
+            ...beat,
+            immediateRender: false,
+            force3D: true,
+          },
+          "trans_2_3",
         );
         tl.fromTo(
           layerMid,
           { autoAlpha: 1, xPercent: 0 },
-          {
-            autoAlpha: 0,
-            xPercent: 100,
-            duration: SERVICES_TL_TRANS_DUR,
-            ease: transEase,
-          },
-          SERVICES_TL_COPY_2_OUT_AT,
-        );
-        tl.fromTo(
-          copy3,
-          { autoAlpha: 0, yPercent: 100 },
-          {
-            autoAlpha: 1,
-            yPercent: 0,
-            duration: SERVICES_TL_TRANS_DUR,
-            ease: transEase,
-          },
-          SERVICES_TL_COPY_3_IN_AT,
+          { autoAlpha: 0, xPercent: 100, ...beat },
+          "trans_2_3",
         );
 
         tl.to({}, { duration: SERVICES_TL_HOLD_3_DUR }, SERVICES_TL_HOLD_3_AT);

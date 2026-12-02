@@ -5,28 +5,30 @@ export const SERVICES_SECTION_PIN_CLASS = "lg:h-[320vh] max-lg:h-auto";
 export const SERVICES_SCROLL_SCRUB = 1.15;
 
 /** GSAP timeline total duration (position space) */
-export const SERVICES_TIMELINE_DURATION = 1.85;
+export const SERVICES_TIMELINE_DURATION = 1.5;
 
-/** Dwell + exit/enter beat length (copy + matching card slide) */
-export const SERVICES_TL_TRANS_DUR = 0.35;
+/**
+ * One shared beat length — copy 1↔2↔3 and matching card layer exits
+ * always share start time + duration (scroll-synced pairs).
+ */
+export const SERVICES_TL_TRANS_DUR = 0.4;
 
-/** Service 1 rests */
-export const SERVICES_TL_HOLD_1_END = 0.15;
+/** Service 1 + front card (image 1) */
+export const SERVICES_TL_HOLD_1_END = 0.12;
 
-/** Copy 1 exits + front card slides — then copy 2 enters (sequential, no overlap) */
-export const SERVICES_TL_COPY_1_OUT_AT = 0.15;
-export const SERVICES_TL_COPY_2_IN_AT = 0.5;
+/**
+ * Service 1 → 2: copy1 out + copy2 in + front card out — all parallel.
+ * Maps: copy1 ↔ front, then copy2 ↔ mid.
+ */
+export const SERVICES_TL_TRANS_1_2_AT = 0.12;
 
-/** Service 2 rests at full layout */
-export const SERVICES_TL_COPY_2_OUT_AT = 1;
+/** Service 2 + mid card (image 2) dwell */
+export const SERVICES_TL_TRANS_2_3_AT = 0.7;
 
-/** Copy 2 exits + mid card slides — then copy 3 enters */
-export const SERVICES_TL_COPY_3_IN_AT = 1.35;
+/** Service 3 + back card (image 3) dwell to pin end */
+export const SERVICES_TL_HOLD_3_AT = 1.1;
+export const SERVICES_TL_HOLD_3_DUR = 0.4;
 
-/** Service 3 rests through end of pin */
-export const SERVICES_TL_HOLD_3_AT = 1.7;
-export const SERVICES_TL_HOLD_3_DUR = 0.15;
-
-/** Active service thresholds (progress * TIMELINE_DURATION) */
-export const SERVICES_ACTIVE_INDEX_2 = 0.85;
-export const SERVICES_ACTIVE_INDEX_3 = 1.7;
+/** Switch active copy as soon as the paired crossfade starts */
+export const SERVICES_ACTIVE_INDEX_2 = SERVICES_TL_TRANS_1_2_AT;
+export const SERVICES_ACTIVE_INDEX_3 = SERVICES_TL_TRANS_2_3_AT;
