@@ -27,7 +27,8 @@ type AboutDescriptionRevealProps = {
 
 const TRAIL_WORDS = 6;
 const PIN_SCROLL_START = 0.14;
-const PIN_SCROLL_END = 0.58;
+/** Wider window = copy reveal needs more pinned scroll (same pin height as before). */
+const PIN_SCROLL_END = 0.96;
 
 const TRAIL_GRADIENT_CLASS =
   "bg-[linear-gradient(90deg,#222e48_0%,#7b4dad_50%,#c9b8dc_100%)] bg-clip-text [-webkit-background-clip:text] text-transparent [-webkit-text-fill-color:transparent]";
