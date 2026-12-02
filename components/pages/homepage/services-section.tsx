@@ -123,6 +123,9 @@ export function ServicesSection({ className }: ServicesSectionProps) {
 
   return (
     <SectionScrollProvider
+      pin
+      pinHeightClass="h-[240vh]"
+      pinStickyClassName="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-white text-[#222e48]"
       className={cn("relative w-full bg-white text-[#222e48]", className)}
       aria-labelledby="services-section-title"
     >
