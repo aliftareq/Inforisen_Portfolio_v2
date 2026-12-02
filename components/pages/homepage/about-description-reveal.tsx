@@ -1,16 +1,17 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { FloatingBadge } from "@/components/pages/homepage/about-floating-badge";
 import {
-  segmentScrollProgress,
   useSectionScrollPin,
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
@@ -24,20 +25,45 @@ type AboutDescriptionRevealProps = {
   rightBadge: AboutFloatingBadge;
 };
 
-const GRADIENT_TRAIL_WORDS = 4;
+const TRAIL_WORDS = 6;
+const PIN_SCROLL_START = 0.14;
+const PIN_SCROLL_END = 0.58;
 
-const GRADIENT_WORD_CLASS =
-  "inline-block bg-gradient-to-r from-[#222e48] via-[#7b4dad] to-[#c9b8dc] bg-clip-text text-transparent [-webkit-text-fill-color:transparent]";
+const TRAIL_GRADIENT_CLASS =
+  "bg-[linear-gradient(90deg,#222e48_0%,#7b4dad_50%,#c9b8dc_100%)] bg-clip-text [-webkit-background-clip:text] text-transparent [-webkit-text-fill-color:transparent]";
 
-function wordVisualState(wordIndex: number, revealFront: number) {
+type WordSegmentKind =
+  | "hidden"
+  | "trail"
+  | "revealed-primary"
+  | "revealed-secondary";
+
+function splitWordsKeepingTrailingSpaces(text: string): string[] {
+  return text.match(/\S+\s*/g) ?? [];
+}
+
+function pinScrollProgress(section: HTMLElement): number {
+  const rect = section.getBoundingClientRect();
+  const runway = Math.max(1, section.offsetHeight - window.innerHeight);
+  const raw =
+    rect.top > 0 ? 0 : Math.min(1, Math.max(0, -rect.top / runway));
+
+  if (raw <= PIN_SCROLL_START) return 0;
+  if (raw >= PIN_SCROLL_END) return 1;
+  return (raw - PIN_SCROLL_START) / (PIN_SCROLL_END - PIN_SCROLL_START);
+}
+
+function wordSegmentKind(
+  wordIndex: number,
+  revealFront: number,
+  isSecondary: boolean,
+): WordSegmentKind {
   const depth = revealFront - wordIndex;
-  if (depth <= 0) {
-    return { kind: "hidden" as const };
+  if (depth <= 0) return "hidden";
+  if (depth > TRAIL_WORDS) {
+    return isSecondary ? "revealed-secondary" : "revealed-primary";
   }
-  if (depth > GRADIENT_TRAIL_WORDS) {
-    return { kind: "revealed" as const };
-  }
-  return { kind: "revealing" as const };
+  return "trail";
 }
 
 export function AboutDescriptionReveal({
@@ -51,47 +77,68 @@ export function AboutDescriptionReveal({
   const sectionRef = useSectionScrollRef();
   const pin = useSectionScrollPin();
 
-  const { words, primaryWordCount, secondaryWordCount } = useMemo(() => {
-    const primaryWords = primary.trim().split(/\s+/).filter(Boolean);
-    const secondaryWords = secondary.trim().split(/\s+/).filter(Boolean);
-    return {
-      words: [...primaryWords, ...secondaryWords],
-      primaryWordCount: primaryWords.length,
-      secondaryWordCount: secondaryWords.length,
-    };
-  }, [primary, secondary]);
+  const { words, primaryWordCount, secondaryWordCount, fullPlainText } =
+    useMemo(() => {
+      const primaryWords = splitWordsKeepingTrailingSpaces(primary);
+      const secondaryWords = splitWordsKeepingTrailingSpaces(secondary);
+      const all = [...primaryWords, ...secondaryWords];
+      return {
+        words: all,
+        primaryWordCount: primaryWords.length,
+        secondaryWordCount: secondaryWords.length,
+        fullPlainText: all.join("").trim(),
+      };
+    }, [primary, secondary]);
 
   const totalWords = Math.max(words.length, 1);
-
-  const { scrollYProgress } = useScroll({
-    target: pin ? (sectionRef ?? undefined) : copyRef,
-    offset: pin
-      ? ["start start", "end start"]
-      : ["start 0.92", "start 0.35"],
-  });
-
-  const [revealProgress, setRevealProgress] = useState(
-    () => (reduceMotion ? 1 : 0),
+  const revealFrontRef = useRef(reduceMotion ? totalWords : 0);
+  const rafIdRef = useRef<number | null>(null);
+  const [revealFront, setRevealFront] = useState(() =>
+    reduceMotion ? totalWords : 0,
   );
 
-  const mapScrollToReveal = (value: number) => {
-    if (pin) {
-      return segmentScrollProgress(value, 0.14, 0.58);
+  const measureReveal = useCallback(() => {
+    if (reduceMotion) {
+      revealFrontRef.current = totalWords;
+      setRevealFront(totalWords);
+      return;
     }
-    return value;
-  };
 
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setRevealProgress(reduceMotion ? 1 : mapScrollToReveal(value));
-  });
+    const section = sectionRef?.current;
+    if (!section) return;
+
+    const progress = pin ? pinScrollProgress(section) : 0;
+    // Extra trail runway so the last words can leave gradient and lock to solid color
+    const front = progress * (totalWords + TRAIL_WORDS);
+
+    if (Math.abs(front - revealFrontRef.current) < 0.0005) return;
+    revealFrontRef.current = front;
+    setRevealFront(front);
+  }, [pin, reduceMotion, sectionRef, totalWords]);
 
   useEffect(() => {
-    setRevealProgress(
-      reduceMotion ? 1 : mapScrollToReveal(scrollYProgress.get()),
-    );
-  }, [pin, reduceMotion, scrollYProgress]);
+    const schedule = () => {
+      if (rafIdRef.current !== null) return;
+      rafIdRef.current = window.requestAnimationFrame(() => {
+        rafIdRef.current = null;
+        measureReveal();
+      });
+    };
 
-  const revealedFloat = revealProgress * totalWords;
+    measureReveal();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, [measureReveal]);
+
+  const revealProgress = Math.min(1, revealFront / (totalWords + TRAIL_WORDS));
   const rightBadgeThreshold = primaryWordCount / totalWords;
   const leftBadgeThreshold =
     (primaryWordCount + secondaryWordCount * 0.5) / totalWords;
@@ -101,31 +148,65 @@ export function AboutDescriptionReveal({
   const showLeftBadge =
     reduceMotion || revealProgress >= leftBadgeThreshold - 0.03;
 
+  const wordSegments = useMemo(() => {
+    const nodes: ReactNode[] = [];
+    let index = 0;
+
+    while (index < words.length) {
+      const isSecondary = index >= primaryWordCount;
+      const kind = wordSegmentKind(index, revealFront, isSecondary);
+      let end = index;
+
+      while (end + 1 < words.length) {
+        const nextSecondary = end + 1 >= primaryWordCount;
+        const nextKind = wordSegmentKind(end + 1, revealFront, nextSecondary);
+        if (nextKind !== kind) break;
+        end += 1;
+      }
+
+      const chunk = words.slice(index, end + 1).join("");
+      const key = `${kind}-${index}-${end}`;
+
+      if (kind === "trail") {
+        nodes.push(
+          <span key={key} className={TRAIL_GRADIENT_CLASS} aria-hidden="true">
+            {chunk}
+          </span>,
+        );
+      } else if (kind === "hidden") {
+        nodes.push(
+          <span key={key} className="opacity-0" aria-hidden="true">
+            {chunk}
+          </span>,
+        );
+      } else {
+        nodes.push(
+          <span key={key} className="text-[#222e48]">
+            {chunk}
+          </span>,
+        );
+      }
+
+      index = end + 1;
+    }
+
+    return nodes;
+  }, [primaryWordCount, revealFront, words]);
+
   return (
     <div ref={copyRef} className="relative w-full">
-      <p className="relative z-[1] mx-auto w-full min-w-0 max-w-full [word-break:break-word] text-center text-xl leading-[1.5] font-[590] sm:text-2xl lg:text-[32px]">
-        {words.map((word, index) => {
-          const isSecondary = index >= primaryWordCount;
-          const visual = wordVisualState(index, revealedFloat);
-
-          return (
-            <span key={`${word}-${index}`} className="inline">
-              <span
-                className={cn(
-                  visual.kind === "hidden" && "inline-block opacity-0",
-                  visual.kind === "revealing" &&
-                    cn("opacity-100", GRADIENT_WORD_CLASS),
-                  visual.kind === "revealed" && "inline-block opacity-100",
-                  visual.kind === "revealed" &&
-                    (isSecondary ? "text-[#222e48]/40" : "text-[#222e48]"),
-                )}
-              >
-                {word}
-              </span>
-              {index < words.length - 1 ? "\u00a0" : null}
-            </span>
-          );
-        })}
+      <p
+        aria-label={fullPlainText}
+        className="relative z-[1] mx-auto w-full min-w-0 max-w-full whitespace-pre-wrap break-words text-center text-[clamp(20px,4vw,32px)] leading-[1.5] font-[590]"
+      >
+        {reduceMotion ? (
+          <>
+            <span className="text-[#222e48]">{primary}</span>
+            <span className="text-[#222e48]/40">{secondary}</span>
+          </>
+        ) : (
+          wordSegments
+        )}
       </p>
 
       <motion.div
