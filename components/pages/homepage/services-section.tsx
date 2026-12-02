@@ -5,102 +5,25 @@ import {
   SectionMetaRow,
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
+import { ServicesFeaturedPanel } from "@/components/pages/homepage/services-featured-panel";
 import { servicesData } from "@/data/home/services";
+import { SERVICES_SECTION_PIN_CLASS } from "@/lib/home/services-scroll";
 import { cn } from "@/lib/utils";
 
 type ServicesSectionProps = {
   className?: string;
 };
 
-function ServicePillCta({
-  href,
-  label,
-  arrowSrc,
-  buttonBgSrc,
-  labelClassName,
-}: {
-  href: string;
-  label: string;
-  arrowSrc: string;
-  buttonBgSrc: string;
-  labelClassName: string;
-}) {
-  return (
-    <LinkTo
-      href={href}
-      className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
-    >
-      <span className="relative col-1 row-1 h-[52px] w-[59.289px]">
-        <span className="absolute inset-[-11.54%_-30.46%_-34.62%_-20.24%]">
-          <Image
-            src={arrowSrc}
-            alt=""
-            width={59}
-            height={52}
-            className="block size-full max-w-none"
-          />
-        </span>
-      </span>
-      <span className="relative col-1 row-1 ml-[47.08px] h-[52px] w-[163.917px]">
-        <span className="absolute top-0 left-[6.91px] flex h-[52px] w-[157px] items-center justify-center">
-          <span className="pointer-events-none absolute inset-[-11.54%_-7.64%_-34.62%_-6%]">
-            <Image
-              src={buttonBgSrc}
-              alt=""
-              width={157}
-              height={52}
-              className="block size-full max-w-none"
-            />
-          </span>
-          <span
-            className={cn(
-              "relative z-10 whitespace-nowrap text-base leading-[1.35] font-[510]",
-              labelClassName,
-            )}
-          >
-            {label}
-          </span>
-        </span>
-      </span>
-    </LinkTo>
-  );
-}
-
-function StackedCardPreview({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "relative mx-auto h-[326px] w-full max-w-[520px] shrink-0",
-        className,
-      )}
-      aria-hidden
-    >
-      <div className="absolute top-[17px] left-0 flex h-[326px] w-full max-w-[502px] items-center justify-center">
-        <div className="h-[296px] w-[min(484px,92%)] rotate-[3.58deg] rounded-xl border border-white bg-white" />
-      </div>
-      <div className="absolute top-[17px] left-1 flex h-[317px] w-full max-w-[505px] items-center justify-center">
-        <div className="h-[296px] w-[min(492px,94%)] -rotate-[2.5deg] rounded-xl border border-white bg-white" />
-      </div>
-      <div className="absolute top-0 left-[19px] flex h-[326px] w-full max-w-[502px] items-center justify-center">
-        <div className="h-[296px] w-[min(484px,92%)] rotate-[3.58deg] rounded-xl border border-white bg-white" />
-      </div>
-    </div>
-  );
-}
-
 export function ServicesSection({ className }: ServicesSectionProps) {
   const {
     header,
     headline,
     description,
-    featured,
+    featuredServices,
     marquee,
     exploreCta,
     assets,
   } = servicesData;
-
-  const positionLabel = String(featured.position).padStart(2, "0");
-  const totalLabel = String(featured.total);
 
   const marqueeItems = Array.from({ length: marquee.repeatCount }, (_, index) => (
     <span key={`marquee-${index}`} className="flex shrink-0 items-center gap-6">
@@ -124,8 +47,8 @@ export function ServicesSection({ className }: ServicesSectionProps) {
   return (
     <SectionScrollProvider
       pin
-      pinHeightClass="h-[240vh]"
-      pinStickyClassName="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-white text-[#222e48]"
+      pinHeightClass={SERVICES_SECTION_PIN_CLASS}
+      pinStickyClassName="max-lg:static max-lg:min-h-0 lg:sticky lg:top-0 flex min-h-svh w-full flex-col justify-start bg-white text-[#222e48]"
       className={cn("relative w-full bg-white text-[#222e48]", className)}
       aria-labelledby="services-section-title"
     >
@@ -152,51 +75,11 @@ export function ServicesSection({ className }: ServicesSectionProps) {
             </div>
           </div>
 
-          <div className="flex w-full min-w-0 flex-col items-stretch justify-between gap-10 rounded-[24px] bg-black p-6 sm:p-[34px] lg:flex-row lg:items-center lg:gap-8">
-            <div className="flex w-full min-w-0 max-w-[433px] flex-col gap-8">
-              <div className="flex flex-col gap-[18px]">
-                <div className="flex flex-col gap-6">
-                  <p className="font-jakarta text-[28px] leading-none font-semibold text-white">
-                    <span>{positionLabel}</span>
-                    <span className="text-lg text-white/45"> / </span>
-                    <span className="text-lg">{totalLabel}</span>
-                  </p>
-                  <div className="flex flex-col gap-3">
-                    <h3
-                      id="featured-service-title"
-                      className="font-jakarta text-[28px] leading-[1.5] font-semibold text-white"
-                    >
-                      {featured.title}
-                    </h3>
-                    <p className="text-base leading-[1.5] font-normal text-[#e3e3e3]">
-                      {featured.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  {featured.tags.map((tag, tagIndex) => (
-                    <span
-                      key={`${tag}-${tagIndex}`}
-                      className="rounded-lg border border-white/8 bg-[rgba(242,242,242,0.21)] px-[14px] py-2 text-base leading-[1.5] font-[510] text-white backdrop-blur-[25px]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <ServicePillCta
-                href={featured.cta.href}
-                label={featured.cta.label}
-                arrowSrc={assets.featuredCtaArrow}
-                buttonBgSrc={assets.featuredCtaButtonBg}
-                labelClassName="text-black"
-              />
-            </div>
-
-            <StackedCardPreview />
-          </div>
+          <ServicesFeaturedPanel
+            services={featuredServices}
+            ctaArrowSrc={assets.featuredCtaArrow}
+            ctaButtonBgSrc={assets.featuredCtaButtonBg}
+          />
         </div>
       </div>
 

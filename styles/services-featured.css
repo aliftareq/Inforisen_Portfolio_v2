@@ -1,0 +1,115 @@
+/* Services featured card — BEM (layout helpers; Tailwind handles outer shell) */
+
+.services-featured-card__copy-stack {
+  display: grid;
+  width: 100%;
+  max-width: 433px;
+  min-width: 0;
+}
+
+.services-featured-card__copy {
+  grid-area: 1 / 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .services-featured-card__copy--2,
+  .services-featured-card__copy--3 {
+    opacity: 0;
+  }
+}
+
+.services-featured-card__headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.services-featured-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-featured-card__tag {
+  display: inline-block;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(242, 242, 242, 0.21);
+  padding: 0.5rem 0.875rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 510;
+  color: #fff;
+  backdrop-filter: blur(25px);
+}
+
+.stacked-card-preview {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  height: 326px;
+  width: 100%;
+  max-width: 520px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.stacked-card-preview__layer {
+  position: absolute;
+  display: flex;
+  height: 326px;
+  width: 100%;
+  max-width: 502px;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.stacked-card-preview__layer--back {
+  top: 17px;
+  left: 0;
+  z-index: 2;
+}
+
+.stacked-card-preview__layer--mid {
+  top: 17px;
+  left: 4px;
+  z-index: 3;
+}
+
+.stacked-card-preview__layer--front {
+  top: 0;
+  left: 19px;
+  z-index: 5;
+}
+
+.stacked-card-preview__card {
+  height: 296px;
+  width: min(484px, 92%);
+  border-radius: 0.75rem;
+  border: 1px solid #fff;
+  background: #fff;
+}
+
+.stacked-card-preview__card--tilt-a {
+  transform: rotate(3.58deg);
+}
+
+.stacked-card-preview__card--tilt-b {
+  width: min(492px, 94%);
+  transform: rotate(-2.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-featured-card__copy--2,
+  .services-featured-card__copy--3 {
+    opacity: 1;
+  }
+}

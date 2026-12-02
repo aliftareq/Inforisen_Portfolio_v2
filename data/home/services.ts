@@ -26,6 +26,35 @@ export const servicesData: ServicesData = {
       href: "/services",
     },
   },
+  featuredServices: [
+    {
+      position: 1,
+      total: 3,
+      title: "Full Stack Development",
+      description:
+        "We specialize in custom software development, SaaS platforms, UI/UX design,",
+      tags: ["Blog Writing", "Blog Writing", "Blog Writing"],
+      cta: { label: "View Details", href: "/services" },
+    },
+    {
+      position: 2,
+      total: 3,
+      title: "TODO: Service 2 title",
+      description:
+        "TODO: Short description for the second service offering.",
+      tags: ["Tag one", "Tag two", "Tag three"],
+      cta: { label: "View Details", href: "/services" },
+    },
+    {
+      position: 3,
+      total: 3,
+      title: "TODO: Service 3 title",
+      description:
+        "TODO: Short description for the third service offering.",
+      tags: ["Tag one", "Tag two", "Tag three"],
+      cta: { label: "View Details", href: "/services" },
+    },
+  ],
   marquee: {
     phrase: "Got an Idea",
     repeatCount: 4,

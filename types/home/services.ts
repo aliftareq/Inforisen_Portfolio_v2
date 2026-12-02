@@ -24,6 +24,7 @@ export type ServicesData = {
   };
   description: string;
   featured: ServiceItem;
+  featuredServices: ServiceItem[];
   marquee: {
     phrase: string;
     repeatCount: number;
