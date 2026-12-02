@@ -3,7 +3,7 @@
 export const PROJECTS_HEADING_SLIDE_START = 0;
 export const PROJECTS_HEADING_SLIDE_END = 0.64;
 /** Brief hold with heading settled before cube */
-export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.06;
+export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.04;
 
 export const PROJECTS_CUBE_ROTATE_START =
   PROJECTS_HEADING_SLIDE_END + PROJECTS_HEADING_SETTLE_AFTER_SLIDE;
@@ -17,7 +17,10 @@ export const PROJECTS_CUBE_SCROLL_PX_PER_FACE = 115;
 export const PROJECTS_CUBE_FACE_COUNT = 4;
 
 /** Pin scroll after 270° before sticky releases (face 4 flat) */
-export const PROJECTS_CUBE_POST_ROTATE_HOLD_RATIO = 0.1;
+export const PROJECTS_CUBE_POST_ROTATE_HOLD_RATIO = 0.07;
+
+/** >1: less rotation degrees per scroll px (still reaches 270° at runway end) */
+export const PROJECTS_CUBE_ROTATION_SCROLL_POWER = 1.55;
 
 export function projectsCubeRotationScrollSpanPx() {
   return PROJECTS_CUBE_SCROLL_PX_PER_FACE * PROJECTS_CUBE_FACE_COUNT;
@@ -28,7 +31,7 @@ export const PROJECTS_CUBE_SCROLL_VH_PER_FACE = 100;
 
 /** Tailwind must see full class names at build time */
 const PROJECTS_PIN_HEIGHT_BY_FACES: Record<number, string> = {
-  4: "h-[760vh]",
+  4: "h-[980vh]",
   5: "h-[780vh]",
   6: "h-[860vh]",
 };
@@ -221,7 +224,8 @@ export function projectsCubeRotationProgressFromScroll(
   const span = Math.max(1, rotationEndScroll - rotationStartScroll);
   if (scrollY < rotationStartScroll) return 0;
   const raw = gsapClamp01((scrollY - rotationStartScroll) / span);
-  return projectsHeadingScrollLinkedProgress(raw);
+  const slowed = Math.pow(raw, PROJECTS_CUBE_ROTATION_SCROLL_POWER);
+  return projectsHeadingScrollLinkedProgress(slowed);
 }
 
 function gsapClamp01(value: number) {
@@ -236,10 +240,11 @@ export function projectsCubeRotateDegrees(progress: number) {
   const p = Math.min(1, Math.max(0, progress));
   const q = Math.min(3, Math.floor(p * 4));
   const local = p * 4 - q;
+  const localEased = easeProjectsCube(local);
   const deg =
     PROJECTS_CUBE_ROTATE_DIR *
     90 *
-    (q + local);
+    (q + localEased);
   const signed =
     PROJECTS_CUBE_ROTATE_DIR < 0
       ? Math.max(-PROJECTS_CUBE_ROTATE_MAX_DEG, deg)
