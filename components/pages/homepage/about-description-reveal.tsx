@@ -31,7 +31,7 @@ const PIN_SCROLL_START = 0.14;
 const PIN_SCROLL_END = 0.96;
 
 const TRAIL_GRADIENT_CLASS =
-  "bg-[linear-gradient(90deg,#222e48_0%,#7b4dad_50%,#c9b8dc_100%)] bg-clip-text [-webkit-background-clip:text] text-transparent [-webkit-text-fill-color:transparent]";
+  "bg-[linear-gradient(90deg,#222e48_0%,#013887_20%,#1687ff_42%,#4693e9_65%,#a5d8ff_85%,#dcf0ff_100%)] bg-clip-text [-webkit-background-clip:text] text-transparent [-webkit-text-fill-color:transparent]";
 
 type WordSegmentKind =
   | "hidden"
