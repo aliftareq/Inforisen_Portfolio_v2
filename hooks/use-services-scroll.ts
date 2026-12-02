@@ -7,23 +7,23 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, type RefObject } from "react";
 
 import {
-  SERVICES_ACTIVE_INDEX_2,
-  SERVICES_ACTIVE_INDEX_3,
+  ACTIVE_INDEX_2,
+  ACTIVE_INDEX_3,
   SERVICES_SCROLL_SCRUB,
-  SERVICES_TIMELINE_DURATION,
-  SERVICES_TL_HOLD_3_AT,
-  SERVICES_TL_HOLD_3_DUR,
-  SERVICES_TL_TRANS_1_2_AT,
-  SERVICES_TL_TRANS_2_3_AT,
-  SERVICES_TL_TRANS_DUR,
+  T_DUR,
+  T_ENTER_2_AT,
+  T_ENTER_3_AT,
+  T_EXIT_1_AT,
+  T_EXIT_2_AT,
+  T_HOLD_3_AT,
+  T_HOLD_3_DUR,
 } from "@/lib/home/services-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function servicesActiveIndexFromProgress(progress: number) {
-  const t = progress * SERVICES_TIMELINE_DURATION;
-  if (t < SERVICES_ACTIVE_INDEX_2) return 0;
-  if (t < SERVICES_ACTIVE_INDEX_3) return 1;
+  if (progress < ACTIVE_INDEX_2) return 0;
+  if (progress < ACTIVE_INDEX_3) return 1;
   return 2;
 }
 
@@ -75,19 +75,8 @@ export function useServicesScroll({
 
         if (!copy1 || !copy2 || !copy3 || !layerFront || !layerMid) return;
 
-        gsap.set(copy1, { autoAlpha: 1, yPercent: 0, force3D: true });
-        gsap.set(copy2, {
-          autoAlpha: 0,
-          yPercent: 100,
-          visibility: "hidden",
-          force3D: true,
-        });
-        gsap.set(copy3, {
-          autoAlpha: 0,
-          yPercent: 100,
-          visibility: "hidden",
-          force3D: true,
-        });
+        gsap.set(copy1, { autoAlpha: 1, yPercent: 0 });
+        gsap.set([copy2, copy3], { autoAlpha: 0, yPercent: 100 });
         gsap.set([layerFront, layerMid], { autoAlpha: 1, xPercent: 0 });
 
         const tl = gsap.timeline({
@@ -105,75 +94,60 @@ export function useServicesScroll({
           },
         });
 
-        const transEase = "none";
-        const beat = {
-          duration: SERVICES_TL_TRANS_DUR,
-          ease: transEase,
-        };
+        tl.addLabel("exit1", T_EXIT_1_AT)
+          .to(
+            copy1,
+            { yPercent: -100, autoAlpha: 0, duration: T_DUR },
+            "exit1",
+          )
+          .to(
+            layerFront,
+            { xPercent: -100, autoAlpha: 0, duration: T_DUR },
+            "exit1",
+          );
 
-        /* 1st copy ↔ 1st card: exit up while 2nd copy enters — same beat */
-        tl.add("trans_1_2", SERVICES_TL_TRANS_1_2_AT);
-        tl.fromTo(
-          copy1,
-          { autoAlpha: 1, yPercent: 0 },
-          { autoAlpha: 0, yPercent: -100, ...beat, force3D: true },
-          "trans_1_2",
-        );
-        tl.fromTo(
+        tl.addLabel("enter2", T_ENTER_2_AT).fromTo(
           copy2,
-          { autoAlpha: 0, yPercent: 100, visibility: "hidden" },
+          { yPercent: 100, autoAlpha: 0 },
           {
-            autoAlpha: 1,
             yPercent: 0,
-            visibility: "visible",
-            ...beat,
+            autoAlpha: 1,
+            duration: T_DUR,
             immediateRender: false,
-            force3D: true,
           },
-          "trans_1_2",
-        );
-        tl.fromTo(
-          layerFront,
-          { autoAlpha: 1, xPercent: 0 },
-          { autoAlpha: 0, xPercent: -100, ...beat },
-          "trans_1_2",
+          "enter2",
         );
 
-        /* 2nd copy ↔ 2nd card: exit while 3rd copy enters — same beat */
-        tl.add("trans_2_3", SERVICES_TL_TRANS_2_3_AT);
-        tl.fromTo(
-          copy2,
-          { autoAlpha: 1, yPercent: 0 },
-          {
-            autoAlpha: 0,
-            yPercent: -100,
-            ...beat,
-            immediateRender: false,
-            force3D: true,
-          },
-          "trans_2_3",
-        );
-        tl.fromTo(
+        tl.addLabel("exit2", T_EXIT_2_AT)
+          .to(
+            copy2,
+            {
+              yPercent: -100,
+              autoAlpha: 0,
+              duration: T_DUR,
+              immediateRender: false,
+            },
+            "exit2",
+          )
+          .to(
+            layerMid,
+            { xPercent: 100, autoAlpha: 0, duration: T_DUR },
+            "exit2",
+          );
+
+        tl.addLabel("enter3", T_ENTER_3_AT).fromTo(
           copy3,
-          { autoAlpha: 0, yPercent: 100, visibility: "hidden" },
+          { yPercent: 100, autoAlpha: 0 },
           {
-            autoAlpha: 1,
             yPercent: 0,
-            visibility: "visible",
-            ...beat,
+            autoAlpha: 1,
+            duration: T_DUR,
             immediateRender: false,
-            force3D: true,
           },
-          "trans_2_3",
-        );
-        tl.fromTo(
-          layerMid,
-          { autoAlpha: 1, xPercent: 0 },
-          { autoAlpha: 0, xPercent: 100, ...beat },
-          "trans_2_3",
+          "enter3",
         );
 
-        tl.to({}, { duration: SERVICES_TL_HOLD_3_DUR }, SERVICES_TL_HOLD_3_AT);
+        tl.to({}, { duration: T_HOLD_3_DUR }, T_HOLD_3_AT);
 
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener("resize", refresh, { passive: true });

@@ -1,34 +1,36 @@
 /** Pin runway for desktop Services scroll sequence */
-export const SERVICES_SECTION_PIN_CLASS = "lg:h-[320vh] max-lg:h-auto";
+export const SERVICES_SECTION_PIN_CLASS = "lg:h-[360vh] max-lg:h-auto";
 
 /** ScrollTrigger scrub smoothing (seconds) — higher = slower, softer follow */
 export const SERVICES_SCROLL_SCRUB = 1.15;
 
-/** GSAP timeline total duration (position space) */
-export const SERVICES_TIMELINE_DURATION = 1.5;
+/** Duration of every exit / enter tween (timeline seconds) */
+export const T_DUR = 0.3;
 
-/**
- * One shared beat length — copy 1↔2↔3 and matching card layer exits
- * always share start time + duration (scroll-synced pairs).
- */
-export const SERVICES_TL_TRANS_DUR = 0.4;
+/** Idle before first exit */
+export const T_HOLD_1 = 0.15;
 
-/** Service 1 + front card (image 1) */
-export const SERVICES_TL_HOLD_1_END = 0.12;
+/** Copy 1 + front pic exit (0.15 → 0.45) */
+export const T_EXIT_1_AT = 0.15;
 
-/**
- * Service 1 → 2: copy1 out + copy2 in + front card out — all parallel.
- * Maps: copy1 ↔ front, then copy2 ↔ mid.
- */
-export const SERVICES_TL_TRANS_1_2_AT = 0.12;
+/** Copy 2 enters — strictly after exit 1 (0.45 → 0.75) */
+export const T_ENTER_2_AT = 0.45;
 
-/** Service 2 + mid card (image 2) dwell */
-export const SERVICES_TL_TRANS_2_3_AT = 0.7;
+/** Copy 2 + mid pic exit (0.90 → 1.20) */
+export const T_EXIT_2_AT = 0.9;
 
-/** Service 3 + back card (image 3) dwell to pin end */
-export const SERVICES_TL_HOLD_3_AT = 1.1;
-export const SERVICES_TL_HOLD_3_DUR = 0.4;
+/** Copy 3 enters — strictly after exit 2 (1.20 → 1.50) */
+export const T_ENTER_3_AT = 1.2;
 
-/** Switch active copy as soon as the paired crossfade starts */
-export const SERVICES_ACTIVE_INDEX_2 = SERVICES_TL_TRANS_1_2_AT;
-export const SERVICES_ACTIVE_INDEX_3 = SERVICES_TL_TRANS_2_3_AT;
+/** Timeline end — hold 3 pads here */
+export const T_END = 1.8;
+
+export const SERVICES_TIMELINE_DURATION = T_END;
+
+/** Active index thresholds (ScrollTrigger progress 0..1) */
+export const ACTIVE_INDEX_2 = T_ENTER_2_AT / T_END;
+export const ACTIVE_INDEX_3 = T_ENTER_3_AT / T_END;
+
+/** Hold 3 padding tween */
+export const T_HOLD_3_DUR = T_END - (T_ENTER_3_AT + T_DUR);
+export const T_HOLD_3_AT = T_ENTER_3_AT + T_DUR;
