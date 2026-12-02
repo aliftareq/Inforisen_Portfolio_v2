@@ -96,7 +96,7 @@ export function ProjectsBackgroundHeading({
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-0 overflow-visible [perspective:1400px] [perspective-origin:50%_38%]"
+      className="pointer-events-none absolute inset-0 z-0 overflow-visible [perspective:1800px] [perspective-origin:50%_36%]"
       aria-hidden
     >
       <p
