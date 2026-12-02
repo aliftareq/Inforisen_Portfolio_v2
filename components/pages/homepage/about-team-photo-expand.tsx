@@ -55,54 +55,60 @@ export function AboutTeamPhotoExpand({
     return growCenterRef.current ?? { cx: vw / 2, cy: vh / 2 };
   };
 
+  const layoutFromGrow = (g: number, linear: number) => {
+    if (linear <= 0) {
+      growCenterRef.current = null;
+      return { top: 0, left: 0, width: 0, height: 0 };
+    }
+
+    const { cx, cy } = resolveGrowCenter();
+    const { width: vw, height: vh } = viewportSize();
+    const anchor = readAnchorRect();
+    const compactW = anchor?.width ?? 300;
+    const compactH = anchor?.height ?? 140;
+    const halfWStart = (compactW * EMERGE_SCALE_START) / 2;
+    const halfHStart = (compactH * EMERGE_SCALE_START) / 2;
+    const halfWEnd = Math.max(cx, vw - cx);
+    const halfHEnd = Math.max(cy, vh - cy);
+    const halfW = halfWStart + (halfWEnd - halfWStart) * g;
+    const halfH = halfHStart + (halfHEnd - halfHStart) * g;
+
+    return {
+      top: cy - halfH,
+      left: cx - halfW,
+      width: halfW * 2,
+      height: halfH * 2,
+    };
+  };
+
   const opacity = useTransform([growLinear, photoOpacity], (values) => {
     const linear = typeof values[0] === "number" ? values[0] : 0;
     if (linear <= 0) return 0;
     return typeof values[1] === "number" ? values[1] : 0;
   });
 
-  const width = useTransform(grow, (g) => {
-    const { width: vw } = viewportSize();
-    const compactW = readAnchorRect()?.width ?? 300;
-    const tinyW = compactW * EMERGE_SCALE_START;
-    return tinyW + (vw - tinyW) * g;
-  });
-
-  const height = useTransform(grow, (g) => {
-    const { height: vh } = viewportSize();
-    const compactH = readAnchorRect()?.height ?? 140;
-    const tinyH = compactH * EMERGE_SCALE_START;
-    return tinyH + (vh - tinyH) * g;
-  });
-
-  const top = useTransform([grow, height, growLinear], (values) => {
+  const width = useTransform([grow, growLinear], (values) => {
     const g = typeof values[0] === "number" ? values[0] : 0;
-    const h = typeof values[1] === "number" ? values[1] : 0;
-    const linear = typeof values[2] === "number" ? values[2] : 0;
-    if (linear <= 0) {
-      growCenterRef.current = null;
-      return 0;
-    }
-    const { cy } = resolveGrowCenter();
-    const centeredTop = cy - h / 2;
-    if (g >= 1) return 0;
-    const snap = Math.max(0, (g - 0.96) / 0.04);
-    return centeredTop + (0 - centeredTop) * snap;
+    const linear = typeof values[1] === "number" ? values[1] : 0;
+    return layoutFromGrow(g, linear).width;
   });
 
-  const left = useTransform([grow, width, growLinear], (values) => {
+  const height = useTransform([grow, growLinear], (values) => {
     const g = typeof values[0] === "number" ? values[0] : 0;
-    const w = typeof values[1] === "number" ? values[1] : 0;
-    const linear = typeof values[2] === "number" ? values[2] : 0;
-    if (linear <= 0) {
-      growCenterRef.current = null;
-      return 0;
-    }
-    const { cx } = resolveGrowCenter();
-    const centeredLeft = cx - w / 2;
-    if (g >= 1) return 0;
-    const snap = Math.max(0, (g - 0.96) / 0.04);
-    return centeredLeft + (0 - centeredLeft) * snap;
+    const linear = typeof values[1] === "number" ? values[1] : 0;
+    return layoutFromGrow(g, linear).height;
+  });
+
+  const top = useTransform([grow, growLinear], (values) => {
+    const g = typeof values[0] === "number" ? values[0] : 0;
+    const linear = typeof values[1] === "number" ? values[1] : 0;
+    return layoutFromGrow(g, linear).top;
+  });
+
+  const left = useTransform([grow, growLinear], (values) => {
+    const g = typeof values[0] === "number" ? values[0] : 0;
+    const linear = typeof values[1] === "number" ? values[1] : 0;
+    return layoutFromGrow(g, linear).left;
   });
 
   const borderRadius = useTransform(grow, (g) => 16 * (1 - g));
