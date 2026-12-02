@@ -17,6 +17,7 @@ import {
   SERVICES_TL_COPY_2_OUT,
   SERVICES_TL_COPY_3_IN,
   SERVICES_TL_HOLD,
+  SERVICES_TL_LAYER_BEAT_DUR,
 } from "@/lib/home/services-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -111,7 +112,11 @@ export function useServicesScroll({
         tl.fromTo(
           layerFront,
           { opacity: 1, xPercent: 0 },
-          { opacity: 0, xPercent: -100, duration: SERVICES_TL_BEAT_DUR },
+          {
+            opacity: 0,
+            xPercent: -100,
+            duration: SERVICES_TL_LAYER_BEAT_DUR,
+          },
           SERVICES_TL_COPY_1_OUT,
         );
 
@@ -135,7 +140,11 @@ export function useServicesScroll({
         tl.fromTo(
           layerMid,
           { opacity: 1, xPercent: 0 },
-          { opacity: 0, xPercent: 100, duration: SERVICES_TL_BEAT_DUR },
+          {
+            opacity: 0,
+            xPercent: 100,
+            duration: SERVICES_TL_LAYER_BEAT_DUR,
+          },
           SERVICES_TL_COPY_2_OUT,
         );
 
