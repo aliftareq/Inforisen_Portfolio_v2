@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { motion, useMotionValueEvent, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
-import { useAboutPhotoGrow } from "@/hooks/use-about-photo-grow";
+import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
 import { cn } from "@/lib/utils";
 
 const EMERGE_SCALE_START = 0.22;
@@ -32,9 +33,14 @@ export function AboutTeamPhotoExpand({
   className,
 }: AboutTeamPhotoExpandProps) {
   const { grow, growLinear, photoOpacity, reduceMotion } = useAboutPhotoGrow();
+  const [overlayRoot, setOverlayRoot] = useState<HTMLElement | null>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
   const growCenterRef = useRef<{ cx: number; cy: number } | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    setOverlayRoot(document.body);
+  }, []);
 
   const readAnchorRect = (): Rect | null => {
     if (typeof document === "undefined") return null;
@@ -143,6 +149,40 @@ export function AboutTeamPhotoExpand({
     );
   }
 
+  const videoOverlay = (
+    <motion.div
+      className="pointer-events-none isolate overflow-hidden bg-neutral-900"
+      style={{
+        position: "fixed",
+        top,
+        left,
+        width,
+        height,
+        opacity,
+        borderRadius,
+        zIndex,
+      }}
+      aria-label={alt}
+      role="img"
+    >
+      <div className="absolute top-1/2 left-1/2 h-[100vh] w-[100vw] -translate-x-1/2 -translate-y-1/2">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster={posterSrc}
+          className="size-full object-cover object-center"
+          onLoadedData={() => syncVideoPlayback(growLinear.get())}
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      </div>
+    </motion.div>
+  );
+
   return (
     <>
       <div
@@ -154,38 +194,7 @@ export function AboutTeamPhotoExpand({
         aria-hidden
       />
 
-      <motion.div
-        className="pointer-events-none isolate overflow-hidden bg-neutral-900"
-        style={{
-          position: "fixed",
-          top,
-          left,
-          width,
-          height,
-          opacity,
-          borderRadius,
-          zIndex,
-        }}
-        aria-label={alt}
-        role="img"
-      >
-        {/* Viewport-sized layer centered in the growing box — scroll enlarges the clip, revealing video */}
-        <div className="absolute top-1/2 left-1/2 h-[100vh] w-[100vw] -translate-x-1/2 -translate-y-1/2">
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster={posterSrc}
-            className="size-full object-cover object-center"
-            onLoadedData={() => syncVideoPlayback(growLinear.get())}
-          >
-            <source src={videoSrc} type="video/mp4" />
-          </video>
-        </div>
-      </motion.div>
+      {overlayRoot ? createPortal(videoOverlay, overlayRoot) : null}
     </>
   );
 }

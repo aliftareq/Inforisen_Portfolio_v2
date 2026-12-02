@@ -1,5 +1,6 @@
 "use client";
 
+import type { MotionValue } from "motion/react";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 
 import {
@@ -12,12 +13,20 @@ import {
   ABOUT_PHOTO_EXPAND_END,
 } from "@/lib/home/about-stat-reveal";
 
+export type AboutPhotoGrowValue = {
+  growLinear: MotionValue<number>;
+  grow: MotionValue<number>;
+  photoOpacity: MotionValue<number>;
+  chromeOpacity: MotionValue<number>;
+  reduceMotion: boolean | null;
+};
+
 export function easeAboutPhotoGrow(linear: number) {
   const t = Math.min(1, Math.max(0, linear));
   return t * t * (3 - 2 * t);
 }
 
-export function useAboutPhotoGrow() {
+export function useAboutPhotoGrowMotion(): AboutPhotoGrowValue {
   const reduceMotion = useReducedMotion();
   const sectionRef = useSectionScrollRef();
   const pin = useSectionScrollPin();
@@ -44,10 +53,8 @@ export function useAboutPhotoGrow() {
 
   const photoOpacity = useTransform(grow, (g) => 0.1 + 0.9 * g);
 
-  const chromeOpacity = useTransform(growLinear, (linear) => {
-    if (linear <= 0) return 1;
-    return 1 - easeAboutPhotoGrow(linear);
-  });
+  /** Fades pin chrome in lockstep with the eased box grow (1 → 0). */
+  const chromeOpacity = useTransform(grow, (g) => (g <= 0 ? 1 : 1 - g));
 
   return { growLinear, grow, photoOpacity, chromeOpacity, reduceMotion };
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useTransform } from "motion/react";
 import type { ReactNode } from "react";
 
-import { useAboutPhotoGrow } from "@/hooks/use-about-photo-grow";
+import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
 import { cn } from "@/lib/utils";
 
 type AboutPinChromeDimProps = {
@@ -15,7 +15,11 @@ export function AboutPinChromeDim({
   children,
   className,
 }: AboutPinChromeDimProps) {
-  const { chromeOpacity, reduceMotion } = useAboutPhotoGrow();
+  const { chromeOpacity, grow, reduceMotion } = useAboutPhotoGrow();
+
+  const pointerEvents = useTransform(grow, (g) =>
+    g >= 0.12 ? "none" : "auto",
+  );
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
@@ -24,7 +28,7 @@ export function AboutPinChromeDim({
   return (
     <motion.div
       className={cn("will-change-[opacity]", className)}
-      style={{ opacity: chromeOpacity }}
+      style={{ opacity: chromeOpacity, pointerEvents }}
     >
       {children}
     </motion.div>
