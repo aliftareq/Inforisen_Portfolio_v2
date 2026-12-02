@@ -1,5 +1,9 @@
 import Image from "next/image";
 
+import {
+  AboutSectionHeader,
+  AboutSectionScrollProvider,
+} from "@/components/pages/homepage/about-section-header";
 import { LinkTo } from "@/components/shared/link-to";
 import { aboutData } from "@/data/home/about";
 import type { AboutFloatingBadge, AboutStat } from "@/types/home/about";
@@ -43,41 +47,12 @@ export function AboutSection({ className }: AboutSectionProps) {
   const [leftBadge, rightBadge] = floatingBadges;
 
   return (
-    <section
+    <AboutSectionScrollProvider
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
       <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-20">
-        {/* 26086:32183 — section meta row */}
-        <div className="flex w-full min-w-0 flex-wrap items-end justify-between gap-4 border-b border-dashed border-[#c1c4cc] pb-4">
-          <div className="flex items-center gap-3">
-            <span className="flex h-[41px] w-0 items-center justify-center">
-              <span className="relative block h-0 w-[41px] rotate-90">
-                <Image
-                  src={assets.sectionLine}
-                  alt=""
-                  width={41}
-                  height={2}
-                  className="block size-full max-w-none"
-                />
-              </span>
-            </span>
-            <div className="flex flex-col items-start gap-1">
-              <span className="text-sm leading-[1.35] font-[510] text-[#4f586d]">
-                {header.index}
-              </span>
-              <span
-                id="about-section-title"
-                className="text-base leading-[1.35] font-[510] text-brand"
-              >
-                {header.title}
-              </span>
-            </div>
-          </div>
-          <p className="text-base leading-[1.35] font-[510] text-black whitespace-nowrap">
-            {header.tag}
-          </p>
-        </div>
+        <AboutSectionHeader header={header} sectionLineSrc={assets.sectionLine} />
 
         <div className="flex w-full min-w-0 flex-col items-center gap-12">
           {/* 26086:32183 — copy + CTA (max 1028 inside 1320 info column) */}
@@ -158,6 +133,6 @@ export function AboutSection({ className }: AboutSectionProps) {
           </div>
         </div>
       </div>
-    </section>
+    </AboutSectionScrollProvider>
   );
 }
