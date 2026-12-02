@@ -18,3 +18,7 @@ export const ABOUT_CHROME_FADE_COMPLETE_AT_GROW = 0.34;
 
 /** Video stack order once grow begins (above stat columns at z-20). */
 export const ABOUT_VIDEO_GROW_Z_INDEX = 40;
+
+/** After fullscreen (expand end), fade body-portaled video so pin sticky can release. */
+export const ABOUT_PIN_OVERLAY_FADE_START = ABOUT_PHOTO_EXPAND_END;
+export const ABOUT_PIN_OVERLAY_FADE_END = 0.96;

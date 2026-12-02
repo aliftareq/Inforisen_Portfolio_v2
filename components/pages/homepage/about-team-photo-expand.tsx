@@ -35,7 +35,9 @@ export function AboutTeamPhotoExpand({
   alt,
   className,
 }: AboutTeamPhotoExpandProps) {
-  const { grow, growLinear, photoOpacity, reduceMotion } = useAboutPhotoGrow();
+  const { grow, growLinear, photoOpacity, pinReleaseOpacity, reduceMotion } =
+    useAboutPhotoGrow();
+  const [showPortalOverlay, setShowPortalOverlay] = useState(false);
   const [overlayRoot, setOverlayRoot] = useState<HTMLElement | null>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
   const growCenterRef = useRef<{ cx: number; cy: number } | null>(null);
@@ -106,11 +108,33 @@ export function AboutTeamPhotoExpand({
 
   useMotionValueEvent(growLinear, "change", syncVideoPlayback);
 
-  const opacity = useTransform([growLinear, photoOpacity], (values) => {
-    const linear = typeof values[0] === "number" ? values[0] : 0;
-    if (linear <= 0) return 0;
-    return typeof values[1] === "number" ? values[1] : 0;
+  useMotionValueEvent(pinReleaseOpacity, "change", (release) => {
+    if (release <= 0) {
+      syncVideoPlayback(0);
+    } else if (growLinear.get() > 0) {
+      syncVideoPlayback(growLinear.get());
+    }
   });
+
+  const syncPortalVisibility = () => {
+    setShowPortalOverlay(
+      growLinear.get() > 0 && pinReleaseOpacity.get() > 0,
+    );
+  };
+
+  useMotionValueEvent(growLinear, "change", syncPortalVisibility);
+  useMotionValueEvent(pinReleaseOpacity, "change", syncPortalVisibility);
+
+  const opacity = useTransform(
+    [growLinear, photoOpacity, pinReleaseOpacity],
+    (values) => {
+      const linear = typeof values[0] === "number" ? values[0] : 0;
+      if (linear <= 0) return 0;
+      const photo = typeof values[1] === "number" ? values[1] : 0;
+      const release = typeof values[2] === "number" ? values[2] : 1;
+      return photo * release;
+    },
+  );
 
   const width = useTransform([grow, growLinear], (values) => {
     const g = typeof values[0] === "number" ? values[0] : 0;
@@ -200,7 +224,9 @@ export function AboutTeamPhotoExpand({
         aria-hidden
       />
 
-      {overlayRoot ? createPortal(videoOverlay, overlayRoot) : null}
+      {overlayRoot && showPortalOverlay
+        ? createPortal(videoOverlay, overlayRoot)
+        : null}
     </>
   );
 }
