@@ -52,7 +52,7 @@ export function ServicesSection({ className }: ServicesSectionProps) {
       className={cn("relative w-full bg-white text-[#222e48]", className)}
       aria-labelledby="services-section-title"
     >
-      <div className="info_container flex w-full min-w-0 flex-col items-center gap-12 overflow-x-clip pt-[100px] pb-12">
+      <div className="info_container flex w-full min-w-0 flex-col items-center gap-12 overflow-x-clip pt-10 pb-12 lg:pt-11">
         <div className="flex w-full min-w-0 flex-col gap-12 lg:gap-16">
           <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
             <SectionMetaRow
