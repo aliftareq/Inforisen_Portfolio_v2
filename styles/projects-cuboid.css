@@ -1,21 +1,47 @@
-/* Webflow-style scroll cuboid (face-one … face-four on X-axis) */
+/* Richard-style scroll cube (Projects hero) */
+
+:root {
+  --cube-size: min(30vw, 480px);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --cube-size: 44vw;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --cube-size: 64vw;
+  }
+}
+
+.projects-hero-block__card {
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+}
 
 ._3d-container {
   position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   height: 100%;
-  perspective: 1200px;
-  perspective-origin: 50% 50%;
-  overflow: hidden;
+  perspective: 2000px;
+  overflow: visible;
 }
 
 ._3d-wrapper {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: var(--cube-size);
+  height: var(--cube-size);
   transform-style: preserve-3d;
-  container-type: size;
   will-change: transform;
+  transform: translate3d(0, 0, calc(var(--cube-size) / -3))
+    rotateX(var(--cube-rx, 0deg));
 }
 
 ._3d-wrapper .face-one,
@@ -23,13 +49,33 @@
 ._3d-wrapper .face-three,
 ._3d-wrapper .face-four {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0 auto auto 0;
+  width: var(--cube-size);
+  height: var(--cube-size);
   overflow: hidden;
   backface-visibility: hidden;
+  transform-origin: 50% 100%;
   transform-style: preserve-3d;
-  border-radius: 18px;
+  border-radius: 0;
+}
+
+.face-one {
+  transform: translate3d(0, 0, calc(var(--cube-size) / 2));
+  transform-origin: 50% 50%;
+}
+
+.face-two {
+  transform: translate3d(0, 0, calc(var(--cube-size) / -2)) rotateX(-90deg);
+}
+
+.face-three {
+  transform: translate3d(0, calc(var(--cube-size) * -1), calc(var(--cube-size) / 2))
+    rotateX(90deg);
+}
+
+.face-four {
+  transform: translate3d(0, calc(var(--cube-size) * -1), calc(var(--cube-size) / -2))
+    rotateX(180deg);
 }
 
 ._3d-image {
@@ -39,24 +85,14 @@
   object-fit: cover;
 }
 
-.face-one {
-  transform: rotateX(0deg) translateZ(var(--cuboid-z, 50cqb));
-}
+@media (prefers-reduced-motion: reduce) {
+  ._3d-wrapper .face-two,
+  ._3d-wrapper .face-three,
+  ._3d-wrapper .face-four {
+    display: none;
+  }
 
-.face-two {
-  transform: rotateX(90deg) translateZ(var(--cuboid-z, 50cqb));
-}
-
-.face-three {
-  transform: rotateX(180deg) translateZ(var(--cuboid-z, 50cqb));
-}
-
-.face-four {
-  transform: rotateX(270deg) translateZ(var(--cuboid-z, 50cqb));
-}
-
-@media (max-width: 640px) {
-  ._3d-container {
-    perspective: 900px;
+  ._3d-wrapper {
+    transform: none;
   }
 }

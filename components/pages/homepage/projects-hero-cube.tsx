@@ -5,25 +5,34 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { useSectionScrollRef } from "@/components/shared/section-scroll-meta";
 import {
   PROJECTS_CUBE_ROTATE_END,
   PROJECTS_CUBE_ROTATE_START,
-  easeProjectsCube,
+  projectsCubeRotateDegrees,
 } from "@/lib/home/projects-cube";
 import { cn } from "@/lib/utils";
 import "@/styles/projects-cuboid.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FACE_CLASS = ["face-one", "face-two", "face-three", "face-four"] as const;
-
 type ProjectsHeroCubeProps = {
   faceSrcs: string[];
   className?: string;
 };
+
+/**
+ * Richard template face order (scroll: front → bottom → back → top):
+ * heroCubeFaces[0] → face-one, [1] → face-two, [2] → face-four, [3] → face-three
+ */
+const FACE_RENDER_ORDER = [
+  { className: "face-one", faceIndex: 0 },
+  { className: "face-two", faceIndex: 1 },
+  { className: "face-four", faceIndex: 2 },
+  { className: "face-three", faceIndex: 3 },
+] as const;
 
 export function ProjectsHeroCube({
   faceSrcs,
@@ -35,33 +44,18 @@ export function ProjectsHeroCube({
   const containerRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const imageFaces = (() => {
+  const sources = (() => {
     const faces = faceSrcs.slice(0, 4);
     while (faces.length < 4 && faceSrcs[0]) faces.push(faceSrcs[0]);
     return faces;
   })();
 
-  useLayoutEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const syncZ = () => {
-      const z = Math.round(container.clientHeight / 2);
-      container.style.setProperty("--cuboid-z", `${z}px`);
-    };
-
-    syncZ();
-    const ro = new ResizeObserver(syncZ);
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
   useEffect(() => {
-    imageFaces.forEach((src) => {
+    sources.forEach((src) => {
       const img = new window.Image();
       img.src = src;
     });
-  }, [imageFaces]);
+  }, [sources]);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -70,15 +64,10 @@ export function ProjectsHeroCube({
     const wrapper = wrapperRef.current;
     if (!section || !wrapper) return;
 
+    wrapper.style.setProperty("--cube-rx", "0deg");
+
     const onLenisScroll = () => ScrollTrigger.update();
     lenis?.on("scroll", onLenisScroll);
-
-    gsap.set(wrapper, {
-      transformStyle: "preserve-3d",
-      transformOrigin: "50% 50%",
-      force3D: true,
-      rotateX: 0,
-    });
 
     const trigger = ScrollTrigger.create({
       trigger: section,
@@ -87,18 +76,18 @@ export function ProjectsHeroCube({
       scrub: 0.45,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        const raw = self.progress;
+        // `self.progress` is scrub-smoothed; scroll position keeps rotation in sync with pin.
+        const span = self.end - self.start;
+        const raw =
+          span > 0 ? gsap.utils.clamp(0, 1, (self.scroll() - self.start) / span) : 0;
         const linear = gsap.utils.clamp(
           0,
           1,
           (raw - PROJECTS_CUBE_ROTATE_START) /
             (PROJECTS_CUBE_ROTATE_END - PROJECTS_CUBE_ROTATE_START),
         );
-        const eased = easeProjectsCube(linear);
-        gsap.set(wrapper, {
-          rotateX: eased * -360,
-          force3D: true,
-        });
+        const deg = projectsCubeRotateDegrees(linear);
+        wrapper.style.setProperty("--cube-rx", `${deg}deg`);
       },
     });
 
@@ -115,7 +104,7 @@ export function ProjectsHeroCube({
       ro.disconnect();
       trigger.kill();
     };
-  }, [imageFaces.length, lenis, reduceMotion, sectionRef]);
+  }, [lenis, reduceMotion, sectionRef, sources.length]);
 
   if (reduceMotion) {
     return (
@@ -126,7 +115,7 @@ export function ProjectsHeroCube({
         )}
       >
         <Image
-          src={imageFaces[0]}
+          src={sources[0]}
           alt=""
           fill
           sizes="(max-width: 768px) 100vw, 778px"
@@ -141,25 +130,22 @@ export function ProjectsHeroCube({
     <div
       ref={containerRef}
       className={cn(
-        "projects-hero-block__card _3d-container relative aspect-[778/509] w-full max-w-full rounded-[18px] bg-black",
+        "projects-hero-block__card _3d-container relative aspect-[778/509] w-full max-w-full",
         className,
       )}
-      data-cube-faces={imageFaces.length}
+      data-cube-faces="4"
     >
       <div ref={wrapperRef} className="_3d-wrapper projects-cube">
-        {imageFaces.map((src, index) => (
-          <div
-            key={`${FACE_CLASS[index]}-${src}`}
-            className={FACE_CLASS[index]}
-          >
+        {FACE_RENDER_ORDER.map(({ className: faceClass, faceIndex }) => (
+          <div key={faceClass} className={faceClass}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={src}
+              src={sources[faceIndex]}
               alt=""
               className="_3d-image"
               width={778}
               height={509}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading={faceIndex === 0 ? "eager" : "lazy"}
               decoding="async"
               draggable={false}
             />
