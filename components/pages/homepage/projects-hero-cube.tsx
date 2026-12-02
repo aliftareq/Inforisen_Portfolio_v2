@@ -10,7 +10,8 @@ import { useEffect, useRef } from "react";
 import { useSectionScrollRef } from "@/components/shared/section-scroll-meta";
 import {
   projectsCubeRotateDegrees,
-  projectsCubeRotationProgress,
+  projectsCubeRotationProgressFromScroll,
+  projectsCubeRotationStartScroll,
 } from "@/lib/home/projects-cube";
 import { cn } from "@/lib/utils";
 import "@/styles/projects-cuboid.css";
@@ -74,11 +75,18 @@ export function ProjectsHeroCube({
       end: "bottom top",
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        // `self.progress` is scrub-smoothed; scroll position keeps rotation in sync with pin.
         const span = self.end - self.start;
-        const raw =
-          span > 0 ? gsap.utils.clamp(0, 1, (self.scroll() - self.start) / span) : 0;
-        const linear = projectsCubeRotationProgress(raw);
+        if (span < 1) return;
+
+        const scroll = self.scroll();
+        const rotationStart = projectsCubeRotationStartScroll(
+          self.start,
+          span,
+        );
+        const linear = projectsCubeRotationProgressFromScroll(
+          scroll,
+          rotationStart,
+        );
         const deg = projectsCubeRotateDegrees(linear);
         wrapper.style.setProperty("--cube-rx", `${deg}deg`);
       },

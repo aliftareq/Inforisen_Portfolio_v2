@@ -7,16 +7,27 @@ export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.06;
 
 export const PROJECTS_CUBE_ROTATE_START =
   PROJECTS_HEADING_SLIDE_END + PROJECTS_HEADING_SETTLE_AFTER_SLIDE;
-export const PROJECTS_CUBE_ROTATE_END = 0.88;
+/**
+ * Pin progress after rotation is done (hold face 4). Rotation itself uses px budget below.
+ */
+export const PROJECTS_CUBE_ROTATE_END = 0.97;
+
+/** ~one mouse wheel notch (deltaY) → one face / 90° */
+export const PROJECTS_CUBE_SCROLL_PX_PER_FACE = 115;
+export const PROJECTS_CUBE_FACE_COUNT = 4;
+
+export function projectsCubeRotationScrollSpanPx() {
+  return PROJECTS_CUBE_SCROLL_PX_PER_FACE * PROJECTS_CUBE_FACE_COUNT;
+}
 
 /** Pin runway: 1 viewport hold + per-face scroll (vh) before sticky exits */
 export const PROJECTS_CUBE_SCROLL_VH_PER_FACE = 100;
 
 /** Tailwind must see full class names at build time */
 const PROJECTS_PIN_HEIGHT_BY_FACES: Record<number, string> = {
-  4: "h-[500vh]",
-  5: "h-[600vh]",
-  6: "h-[700vh]",
+  4: "h-[700vh]",
+  5: "h-[780vh]",
+  6: "h-[860vh]",
 };
 
 export function projectsPinHeightClass(faceCount: number) {
@@ -174,17 +185,41 @@ export function projectsHeadingSlideY(pinProgress: number) {
 
 export function projectsCubeRotationProgress(pinProgress: number) {
   if (pinProgress < PROJECTS_CUBE_ROTATE_START) return 0;
-  return projectsPinSegmentProgress(
+  const raw = projectsPinSegmentProgress(
     pinProgress,
     PROJECTS_CUBE_ROTATE_START,
     PROJECTS_CUBE_ROTATE_END,
   );
+  return projectsHeadingScrollLinkedProgress(raw);
+}
+
+/** Scroll offset within pinned section where cube rotation starts (px). */
+export function projectsCubeRotationStartScroll(
+  sectionStartScroll: number,
+  pinRunwayPx: number,
+) {
+  return sectionStartScroll + PROJECTS_CUBE_ROTATE_START * pinRunwayPx;
+}
+
+/** 0–1 rotation from absolute scroll; one wheel notch ≈ one quarter */
+export function projectsCubeRotationProgressFromScroll(
+  scrollY: number,
+  rotationStartScroll: number,
+) {
+  const span = projectsCubeRotationScrollSpanPx();
+  if (span < 1) return 0;
+  const raw = gsapClamp01((scrollY - rotationStartScroll) / span);
+  return projectsHeadingScrollLinkedProgress(raw);
+}
+
+function gsapClamp01(value: number) {
+  return Math.min(1, Math.max(0, value));
 }
 
 /** +1: bottom face rolls toward viewer (content moves up on scroll down). */
 export const PROJECTS_CUBE_ROTATE_DIR = 1;
 
-/** Quarter-based rotation with smoothstep per 90° segment (dwell / snap feel). */
+/** Quarter-based rotation — softer local easing, synced scroll feel */
 export function projectsCubeRotateDegrees(progress: number) {
   const p = Math.min(1, Math.max(0, progress));
   const q = Math.min(3, Math.floor(p * 4));
@@ -192,7 +227,7 @@ export function projectsCubeRotateDegrees(progress: number) {
   const deg =
     PROJECTS_CUBE_ROTATE_DIR *
     90 *
-    (q + easeProjectsCube(local));
+    (q + local);
   const signed =
     PROJECTS_CUBE_ROTATE_DIR < 0
       ? Math.max(-PROJECTS_CUBE_ROTATE_MAX_DEG, deg)
