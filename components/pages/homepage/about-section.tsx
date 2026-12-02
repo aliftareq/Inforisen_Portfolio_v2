@@ -9,6 +9,7 @@ import { aboutData } from "@/data/home/about";
 import { AboutDescriptionReveal } from "@/components/pages/homepage/about-description-reveal";
 import { AboutScrollReveal } from "@/components/pages/homepage/about-scroll-reveal";
 import { AboutStatSurfaceReveal } from "@/components/pages/homepage/about-stat-surface-reveal";
+import { AboutTeamPhotoExpand } from "@/components/pages/homepage/about-team-photo-expand";
 import {
   ABOUT_STATS_REVEAL_END,
   ABOUT_STATS_REVEAL_START,
@@ -26,7 +27,7 @@ export function AboutSection({ className }: AboutSectionProps) {
   return (
     <SectionScrollProvider
       pin
-      pinHeightClass="h-[450vh]"
+      pinHeightClass="h-[900vh]"
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
@@ -84,7 +85,7 @@ export function AboutSection({ className }: AboutSectionProps) {
           </div>
 
           {/* 26086:32183 — one row: (40% · 99%) · 394×184 · (96% · 8K%) */}
-          <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
+          <div className="relative z-[1] flex w-full min-w-0 flex-col items-center gap-10 overflow-visible xl:flex-row xl:items-center xl:justify-between xl:gap-0">
             <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
               {stats.left.map((stat, index) => (
                 <AboutStatSurfaceReveal
@@ -96,22 +97,10 @@ export function AboutSection({ className }: AboutSectionProps) {
               ))}
             </div>
 
-            <AboutScrollReveal
-              revealStart={ABOUT_STATS_REVEAL_START}
-              revealEnd={ABOUT_STATS_REVEAL_END}
-              risePx={92}
-              className="relative h-[184px] w-full max-w-[394px] shrink-0 overflow-hidden rounded-2xl xl:w-[394px]"
-            >
-              <div className="relative h-full w-full">
-                <Image
-                  src={assets.teamPhoto}
-                  alt="Team collaborating during a client workshop"
-                  fill
-                  sizes="394px"
-                  className="object-cover"
-                />
-              </div>
-            </AboutScrollReveal>
+            <AboutTeamPhotoExpand
+              src={assets.teamPhoto}
+              alt="Team collaborating during a client workshop"
+            />
 
             <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
               {stats.right.map((stat, index) => (

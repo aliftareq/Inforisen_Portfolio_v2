@@ -13,6 +13,10 @@ import {
   useSectionScrollPin,
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
+import {
+  ABOUT_STATS_FADE_END,
+  ABOUT_STATS_FADE_START,
+} from "@/lib/home/about-stat-reveal";
 import type { AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +52,20 @@ function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
     return easeSurface(linear);
   });
 
-  const opacity: MotionValue<number> = useTransform(progress, [0, 1], [0, 1]);
+  const fadeExpand = useTransform(scrollYProgress, (raw) => {
+    if (reduceMotion) return 0;
+    if (!pin) return 0;
+    return segmentScrollProgress(raw, ABOUT_STATS_FADE_START, ABOUT_STATS_FADE_END);
+  });
+
+  const opacity: MotionValue<number> = useTransform(
+    [progress, fadeExpand],
+    (values) => {
+      const reveal = typeof values[0] === "number" ? values[0] : 0;
+      const dim = typeof values[1] === "number" ? values[1] : 0;
+      return reveal * (1 - dim * 0.92);
+    },
+  );
   const y: MotionValue<number> = useTransform(
     progress,
     [0, 1],
