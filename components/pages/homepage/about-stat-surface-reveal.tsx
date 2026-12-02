@@ -18,6 +18,9 @@ import type { AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
 
 const SURFACE_RISE_PX = 92;
+/** Unified gray at rise start — value + label darken together while sliding up. */
+const STAT_RISE_GRAY = "rgba(0,0,0,0.38)";
+const STAT_RISE_BLACK = "rgba(0,0,0,1)";
 
 type AboutStatSurfaceRevealProps = {
   stat: AboutStat;
@@ -51,10 +54,9 @@ function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
     return easeSmoothstep(linear);
   });
 
-  const revealOpacity: MotionValue<number> = useTransform(
-    progress,
-    [0, 1],
-    [0, 1],
+  /** Snap visible once reveal begins — stay gray at bottom, no opacity fade-in. */
+  const revealOpacity: MotionValue<number> = useTransform(progress, (p) =>
+    p <= 0 ? 0 : 1,
   );
   const opacity: MotionValue<number> = useTransform(
     [revealOpacity, chromeOpacity],
@@ -69,15 +71,16 @@ function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
     [0, 1],
     [SURFACE_RISE_PX, 0],
   );
+  /** Same progress as `y`: gray at start of slide → full black when settled. */
   const valueColor = useTransform(
     progress,
     [0, 1],
-    ["rgba(0,0,0,0.1)", "rgba(0,0,0,0.4)"],
+    [STAT_RISE_GRAY, STAT_RISE_BLACK],
   );
   const labelColor = useTransform(
     progress,
     [0, 1],
-    ["rgba(0,0,0,0.22)", "rgba(0,0,0,1)"],
+    [STAT_RISE_GRAY, STAT_RISE_BLACK],
   );
 
   return {
@@ -106,7 +109,7 @@ export function AboutStatSurfaceReveal({
           className,
         )}
       >
-        <p className="text-[64px] leading-[0.9] font-[510] text-black/40">
+        <p className="text-[64px] leading-[0.9] font-[510] text-black">
           {stat.value}
         </p>
         <p className="max-w-[12rem] text-base leading-[1.35] font-[510] text-black">
