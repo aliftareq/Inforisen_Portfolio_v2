@@ -8,6 +8,7 @@ export const aboutData: AboutData = {
     title: "About Us",
     tag: "#Technology & AI",
   },
+  /** Figma 26086:32183 → 25633:3136 */
   description: {
     primary:
       "At Inforisen, we combine software engineering, AI, and digital product design to build scalable SaaS platforms, ",

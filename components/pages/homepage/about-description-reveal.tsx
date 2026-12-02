@@ -97,7 +97,7 @@ export function AboutDescriptionReveal({
 
   return (
     <div ref={copyRef} className="relative w-full">
-      <p className="relative z-[1] mx-auto max-w-full text-center text-xl leading-[1.5] font-semibold sm:text-2xl lg:text-[32px]">
+      <p className="relative z-[1] mx-auto w-full min-w-0 max-w-full [word-break:break-word] text-center text-xl leading-[1.5] font-[590] text-[#222e48] sm:text-2xl lg:text-[32px]">
         {words.map((word, index) => {
           const wordProgress = Math.min(
             1,
@@ -127,7 +127,7 @@ export function AboutDescriptionReveal({
       </p>
 
       <motion.div
-        className="absolute -top-6 right-0 z-[2] hidden lg:block"
+        className="absolute top-[-30px] left-[min(772px,72%)] z-[2] hidden lg:block"
         initial={false}
         animate={{
           opacity: showRightBadge ? 1 : 0,
@@ -144,7 +144,7 @@ export function AboutDescriptionReveal({
       </motion.div>
 
       <motion.div
-        className="absolute top-16 left-0 z-[2] hidden lg:block"
+        className="absolute top-[79px] -left-9 z-[2] hidden lg:block"
         initial={false}
         animate={{
           opacity: showLeftBadge ? 1 : 0,

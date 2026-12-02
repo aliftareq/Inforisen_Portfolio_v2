@@ -23,6 +23,8 @@ import type { SectionMetaHeader } from "@/types/shared/section-meta";
 import { cn } from "@/lib/utils";
 
 const CENTER_CLUSTER_GAP_PX = 24;
+/** About sticky panel top padding (~pt-1.5rem); meta slide finishes as row reaches here */
+const PIN_META_ROW_VIEWPORT_LINE = 0.04;
 
 type CenterOffsets = {
   left: number;
@@ -79,7 +81,7 @@ export function SectionScrollProvider({
           aria-labelledby={ariaLabelledby}
         >
           {pin ? (
-            <div className="sticky top-0 flex min-h-svh w-full flex-col justify-center bg-white pt-[max(4.5rem,env(safe-area-inset-top))] pb-16">
+            <div className="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-white pt-[max(1.5rem,env(safe-area-inset-top))] pb-16">
               {children}
             </div>
           ) : (
@@ -102,8 +104,13 @@ export type SectionMetaRowProps = {
   tagClassName?: string;
 };
 
-function progressToOffsets(progress: number, offsets: CenterOffsets) {
-  const eased = 1 - Math.pow(1 - progress, 1.12);
+function progressToOffsets(
+  progress: number,
+  offsets: CenterOffsets,
+  gentle = false,
+) {
+  const ease = gentle ? 1.65 : 1.12;
+  const eased = 1 - Math.pow(1 - progress, ease);
   return {
     left: offsets.left * (1 - eased),
     right: offsets.right * (1 - eased),
@@ -140,11 +147,15 @@ export function SectionMetaRow({
         rightX.set(0);
         return;
       }
-      const { left, right } = progressToOffsets(progress, offsetsRef.current);
+      const { left, right } = progressToOffsets(
+        progress,
+        offsetsRef.current,
+        pin,
+      );
       leftX.set(left);
       rightX.set(right);
     },
-    [leftX, rightX, reduceMotion],
+    [leftX, pin, rightX, reduceMotion],
   );
 
   const measureCenterOffsets = useCallback(() => {
@@ -174,16 +185,15 @@ export function SectionMetaRow({
   }, [applyProgress]);
 
   const { scrollYProgress } = useScroll({
-    target: sectionRef ?? undefined,
+    target: pin ? rowRef : (sectionRef ?? undefined),
     offset: pin
-      ? ["start start", "end start"]
+      ? ["start end", `start ${PIN_META_ROW_VIEWPORT_LINE}`]
       : ["start end", "start 0.15"],
   });
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const mapped = pin ? segmentScrollProgress(progress, 0, 0.22) : progress;
-    scrollProgressRef.current = mapped;
-    applyProgress(mapped);
+    scrollProgressRef.current = progress;
+    applyProgress(progress);
   });
 
   useLayoutEffect(() => {
@@ -203,10 +213,9 @@ export function SectionMetaRow({
   }, [measureCenterOffsets]);
 
   useEffect(() => {
-    const raw = scrollYProgress.get();
-    const mapped = pin ? segmentScrollProgress(raw, 0, 0.22) : raw;
-    applyProgress(mapped);
-  }, [applyProgress, pin, scrollYProgress]);
+    scrollProgressRef.current = scrollYProgress.get();
+    applyProgress(scrollYProgress.get());
+  }, [applyProgress, scrollYProgress]);
 
   return (
     <div

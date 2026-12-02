@@ -36,7 +36,7 @@ export function AboutSection({ className }: AboutSectionProps) {
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
-      <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-12 lg:py-16">
+      <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip pb-12 lg:pb-16">
         <SectionMetaRow
           header={header}
           sectionLineSrc={assets.sectionLine}
@@ -45,7 +45,7 @@ export function AboutSection({ className }: AboutSectionProps) {
 
         <div className="flex w-full min-w-0 flex-col items-center gap-12">
           {/* 26086:32183 — copy + CTA (max 1028 inside 1320 info column) */}
-          <div className="relative mx-auto w-full min-w-0 max-w-[1028px] px-1">
+          <div className="relative mx-auto flex w-full min-w-0 max-w-[1028px] flex-col items-center gap-8 px-1">
             <AboutDescriptionReveal
               primary={description.primary}
               secondary={description.secondary}
@@ -53,7 +53,7 @@ export function AboutSection({ className }: AboutSectionProps) {
               rightBadge={rightBadge}
             />
 
-            <AboutScrollReveal revealStart={0.48} revealEnd={0.62} className="mt-8 flex justify-center">
+            <AboutScrollReveal revealStart={0.48} revealEnd={0.62} className="flex justify-center">
               <LinkTo
                 href={cta.href}
                 className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
