@@ -1,7 +1,7 @@
 /** Pin timeline: heading rises → rests in place → cube rotates → hold → unpin */
 /** No lead-in: motion starts the first scroll px after sticky locks */
 export const PROJECTS_HEADING_SLIDE_START = 0;
-export const PROJECTS_HEADING_SLIDE_END = 0.42;
+export const PROJECTS_HEADING_SLIDE_END = 0.54;
 /** Brief hold with heading settled before cube */
 export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.06;
 
@@ -55,32 +55,37 @@ export function projectsHeadingTravelPx() {
   return projectsHeadingSlideOffsetPx();
 }
 
-/** Back→front (Z, fade, scale) uses this share of the heading scroll window */
-export const PROJECTS_HEADING_DEPTH_AT = 0.72;
+/** Back→front completes (tiny + deep → full size at camera plane) */
+export const PROJECTS_HEADING_DEPTH_AT = 0.78;
 
-/** Upward slide begins after depth has mostly finished */
-export const PROJECTS_HEADING_RISE_START = 0.58;
+/** Hold at full size in slide slot — “atke gese”, then lift */
+export const PROJECTS_HEADING_DWELL_END = 0.87;
+export const PROJECTS_HEADING_RISE_START = PROJECTS_HEADING_DWELL_END;
 
 /** @deprecated Use PROJECTS_HEADING_DEPTH_AT */
 export const PROJECTS_HEADING_VISIBILITY_AT = PROJECTS_HEADING_DEPTH_AT;
 
-/** Y lags — slow ease once the lift segment starts */
-export const PROJECTS_HEADING_RISE_POWER = 1.72;
+/** Gradual beye-beye upward slide after dwell */
+export const PROJECTS_HEADING_RISE_POWER = 2.55;
+
+/** Slower growth while still in the back */
+export const PROJECTS_HEADING_DEPTH_POWER = 1.52;
 
 export function easeProjectsHeadingRise(seg: number) {
   const t = Math.min(1, Math.max(0, seg));
   const delayed = Math.pow(t, PROJECTS_HEADING_RISE_POWER);
-  return easeProjectsCube(easeProjectsCube(delayed));
+  const a = easeProjectsCube(delayed);
+  return easeProjectsCube(easeProjectsCube(a));
 }
 
 /** Z at rest; negative = deeper in the scene behind the cube plane */
 export function projectsHeadingDepthStartZ() {
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-  return -Math.min(1040, Math.max(560, vh * 0.72));
+  return -Math.min(1200, Math.max(640, vh * 0.88));
 }
 
 /** Tiny in the back; reaches 1 at the camera plane */
-export const PROJECTS_HEADING_SCALE_MIN = 0.13;
+export const PROJECTS_HEADING_SCALE_MIN = 0.09;
 
 export function projectsHeadingDepthScale(
   towardCamera: number,
@@ -137,15 +142,16 @@ export function projectsHeadingMotion(
     };
   }
 
+  const depthRaw = Math.min(1, seg / PROJECTS_HEADING_DEPTH_AT);
   const towardCamera = easeProjectsCube(
-    Math.min(1, seg / PROJECTS_HEADING_DEPTH_AT),
+    easeProjectsCube(Math.pow(depthRaw, PROJECTS_HEADING_DEPTH_POWER)),
   );
 
   let rise = 0;
-  if (seg > PROJECTS_HEADING_RISE_START) {
+  if (seg > PROJECTS_HEADING_DWELL_END) {
     const riseWindow =
-      (seg - PROJECTS_HEADING_RISE_START) /
-      Math.max(1e-6, 1 - PROJECTS_HEADING_RISE_START);
+      (seg - PROJECTS_HEADING_DWELL_END) /
+      Math.max(1e-6, 1 - PROJECTS_HEADING_DWELL_END);
     rise = easeProjectsHeadingRise(riseWindow);
   }
 
