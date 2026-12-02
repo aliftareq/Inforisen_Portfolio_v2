@@ -61,6 +61,13 @@
   overflow: visible;
 }
 
+@media (min-width: 1024px) {
+  .services-featured-card .stacked-card-preview {
+    margin-right: 0;
+    translate: -100px 0;
+  }
+}
+
 .stacked-card-preview__layer {
   position: absolute;
   display: flex;
