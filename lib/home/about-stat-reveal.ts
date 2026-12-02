@@ -1,0 +1,2 @@
+export const ABOUT_STATS_REVEAL_START = 0.65;
+export const ABOUT_STATS_REVEAL_END = 0.94;

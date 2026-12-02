@@ -8,23 +8,16 @@ import {
 import { aboutData } from "@/data/home/about";
 import { AboutDescriptionReveal } from "@/components/pages/homepage/about-description-reveal";
 import { AboutScrollReveal } from "@/components/pages/homepage/about-scroll-reveal";
-import type { AboutStat } from "@/types/home/about";
+import { AboutStatSurfaceReveal } from "@/components/pages/homepage/about-stat-surface-reveal";
+import {
+  ABOUT_STATS_REVEAL_END,
+  ABOUT_STATS_REVEAL_START,
+} from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
 type AboutSectionProps = {
   className?: string;
 };
-
-function AboutStatBlock({ stat }: { stat: AboutStat }) {
-  return (
-    <div className="flex flex-col items-center gap-4 text-center">
-      <p className="text-[64px] leading-[0.9] font-[510] text-black/40">{stat.value}</p>
-      <p className="max-w-[12rem] text-base leading-[1.35] font-[510] text-black">
-        {stat.label}
-      </p>
-    </div>
-  );
-}
 
 export function AboutSection({ className }: AboutSectionProps) {
   const { header, description, floatingBadges, cta, stats, assets } = aboutData;
@@ -91,15 +84,25 @@ export function AboutSection({ className }: AboutSectionProps) {
           </div>
 
           {/* 26086:32183 — one row: (40% · 99%) · 394×184 · (96% · 8K%) */}
-          <AboutScrollReveal revealStart={0.66} revealEnd={0.86}>
-            <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
-              <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
-                {stats.left.map((stat) => (
-                  <AboutStatBlock key={stat.value} stat={stat} />
-                ))}
-              </div>
+          <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
+              {stats.left.map((stat, index) => (
+                <AboutStatSurfaceReveal
+                  key={`${stat.value}-left-${index}`}
+                  stat={stat}
+                  revealStart={ABOUT_STATS_REVEAL_START}
+                  revealEnd={ABOUT_STATS_REVEAL_END}
+                />
+              ))}
+            </div>
 
-              <div className="relative h-[184px] w-full max-w-[394px] shrink-0 overflow-hidden rounded-2xl xl:w-[394px]">
+            <AboutScrollReveal
+              revealStart={ABOUT_STATS_REVEAL_START}
+              revealEnd={ABOUT_STATS_REVEAL_END}
+              risePx={92}
+              className="relative h-[184px] w-full max-w-[394px] shrink-0 overflow-hidden rounded-2xl xl:w-[394px]"
+            >
+              <div className="relative h-full w-full">
                 <Image
                   src={assets.teamPhoto}
                   alt="Team collaborating during a client workshop"
@@ -108,14 +111,19 @@ export function AboutSection({ className }: AboutSectionProps) {
                   className="object-cover"
                 />
               </div>
+            </AboutScrollReveal>
 
-              <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
-                {stats.right.map((stat) => (
-                  <AboutStatBlock key={stat.value} stat={stat} />
-                ))}
-              </div>
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
+              {stats.right.map((stat, index) => (
+                <AboutStatSurfaceReveal
+                  key={`${stat.value}-right-${index}`}
+                  stat={stat}
+                  revealStart={ABOUT_STATS_REVEAL_START}
+                  revealEnd={ABOUT_STATS_REVEAL_END}
+                />
+              ))}
             </div>
-          </AboutScrollReveal>
+          </div>
         </div>
       </div>
     </SectionScrollProvider>

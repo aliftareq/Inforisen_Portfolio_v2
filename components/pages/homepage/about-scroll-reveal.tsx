@@ -16,6 +16,8 @@ type AboutScrollRevealProps = {
   revealStart?: number;
   /** Segment of pinned section progress when fade-in completes (0–1). */
   revealEnd?: number;
+  /** Vertical travel while fading in (px). */
+  risePx?: number;
 };
 
 export function AboutScrollReveal({
@@ -23,6 +25,7 @@ export function AboutScrollReveal({
   className,
   revealStart = 0.5,
   revealEnd = 0.72,
+  risePx = 24,
 }: AboutScrollRevealProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useSectionScrollRef();
@@ -41,7 +44,7 @@ export function AboutScrollReveal({
     return segmentScrollProgress(value, revealStart, revealEnd);
   });
 
-  const y = useTransform(opacity, [0, 1], [24, 0]);
+  const y = useTransform(opacity, [0, 1], [risePx, 0]);
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
