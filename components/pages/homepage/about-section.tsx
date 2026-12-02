@@ -26,7 +26,7 @@ export function AboutSection({ className }: AboutSectionProps) {
   return (
     <SectionScrollProvider
       pin
-      pinHeightClass="h-[380vh]"
+      pinHeightClass="h-[450vh]"
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
