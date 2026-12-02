@@ -56,6 +56,9 @@ export function segmentScrollProgress(
   return (progress - start) / (end - start);
 }
 
+const DEFAULT_PIN_STICKY_CLASS =
+  "sticky top-0 flex min-h-svh w-full flex-col justify-start bg-white pt-[max(1.5rem,env(safe-area-inset-top))] pb-16";
+
 type SectionScrollProviderProps = {
   children: ReactNode;
   className?: string;
@@ -63,6 +66,8 @@ type SectionScrollProviderProps = {
   /** Extra scroll runway; inner panel stays sticky while scroll-driven UI plays out */
   pin?: boolean;
   pinHeightClass?: string;
+  /** Sticky panel chrome when `pin` (default matches About) */
+  pinStickyClassName?: string;
 };
 
 export function SectionScrollProvider({
@@ -71,6 +76,7 @@ export function SectionScrollProvider({
   "aria-labelledby": ariaLabelledby,
   pin = false,
   pinHeightClass = "h-[220vh]",
+  pinStickyClassName = DEFAULT_PIN_STICKY_CLASS,
 }: SectionScrollProviderProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -83,9 +89,7 @@ export function SectionScrollProvider({
           aria-labelledby={ariaLabelledby}
         >
           {pin ? (
-            <div className="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-white pt-[max(1.5rem,env(safe-area-inset-top))] pb-16">
-              {children}
-            </div>
+            <div className={cn(pinStickyClassName)}>{children}</div>
           ) : (
             children
           )}

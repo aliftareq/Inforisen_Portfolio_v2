@@ -19,6 +19,9 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
 
   return (
     <SectionScrollProvider
+      pin
+      pinHeightClass="h-[220vh]"
+      pinStickyClassName="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-black text-white"
       className={cn("relative w-full bg-black text-white", className)}
       aria-labelledby="projects-section-title"
     >
