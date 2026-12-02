@@ -10,6 +10,5 @@ export const ABOUT_STATS_SLIDE_OFFSET_PX = 200;
 export const ABOUT_PHOTO_EMERGE_START = ABOUT_STATS_SLIDE_START;
 export const ABOUT_PHOTO_EMERGE_END = ABOUT_STATS_SLIDE_END;
 
-/** Phase 3 — compact photo → fullscreen. */
-export const ABOUT_PHOTO_EXPAND_START = 0.82;
+/** End of unified photo grow (gap origin → fullscreen); hold until pin = 1. */
 export const ABOUT_PHOTO_EXPAND_END = 0.93;

@@ -15,14 +15,11 @@ import {
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
 import {
-  ABOUT_PHOTO_EMERGE_END,
   ABOUT_PHOTO_EMERGE_START,
   ABOUT_PHOTO_EXPAND_END,
-  ABOUT_PHOTO_EXPAND_START,
 } from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
-/** Emerge scale at center of stat gap (not surfacing from behind). */
 const EMERGE_SCALE_START = 0.22;
 
 type Rect = { top: number; left: number; width: number; height: number };
@@ -33,8 +30,8 @@ type AboutTeamPhotoExpandProps = {
   className?: string;
 };
 
-/** smoothstep — slow start & end, no sudden zoom burst */
-function easeExpand(linear: number) {
+/** Same easing for the whole grow — gap → fullscreen. */
+function easeGrow(linear: number) {
   const t = Math.min(1, Math.max(0, linear));
   return t * t * (3 - 2 * t);
 }
@@ -55,7 +52,7 @@ export function AboutTeamPhotoExpand({
   const sectionRef = useSectionScrollRef();
   const pin = useSectionScrollPin();
   const anchorRef = useRef<HTMLDivElement>(null);
-  const expandOriginRef = useRef<Rect | null>(null);
+  const growCenterRef = useRef<{ cx: number; cy: number } | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef ?? undefined,
@@ -64,38 +61,18 @@ export function AboutTeamPhotoExpand({
       : ["start 0.75", "start 0.35"],
   });
 
-  const emergeLinear = useTransform(scrollYProgress, (raw) => {
+  const growLinear = useTransform(scrollYProgress, (raw) => {
     if (reduceMotion) return 1;
     if (!pin) return 0;
     if (raw < ABOUT_PHOTO_EMERGE_START) return 0;
     return segmentScrollProgress(
       raw,
       ABOUT_PHOTO_EMERGE_START,
-      ABOUT_PHOTO_EMERGE_END,
+      ABOUT_PHOTO_EXPAND_END,
     );
   });
 
-  const emerge = useTransform(emergeLinear, (v) => easeExpand(v));
-
-  const expandLinear = useTransform(scrollYProgress, (raw) => {
-    if (reduceMotion) return 0;
-    if (!pin) return 0;
-    return segmentScrollProgress(raw, ABOUT_PHOTO_EXPAND_START, ABOUT_PHOTO_EXPAND_END);
-  });
-
-  const expand = useTransform(expandLinear, (v) => easeExpand(v));
-
-  const opacity = useTransform(emergeLinear, (v) => {
-    if (v <= 0) return 0;
-    return Math.min(1, 0.35 + easeExpand(v) * 0.65);
-  });
-  const emergeScale = useTransform(emerge, [0, 1], [EMERGE_SCALE_START, 1]);
-  const scale = useTransform([emergeScale, expand], (values) => {
-    const s = typeof values[0] === "number" ? values[0] : 1;
-    const ex = typeof values[1] === "number" ? values[1] : 0;
-    if (ex > 0.001) return 1;
-    return s;
-  });
+  const grow = useTransform(growLinear, (v) => easeGrow(v));
 
   const readAnchorRect = (): Rect | null => {
     if (typeof document === "undefined") return null;
@@ -105,45 +82,71 @@ export function AboutTeamPhotoExpand({
     return { top: r.top, left: r.left, width: r.width, height: r.height };
   };
 
-  const top = useTransform(expand, (t) => {
-    const current = readAnchorRect();
-    if (t <= 0) {
-      expandOriginRef.current = null;
-      return current?.top ?? 0;
+  const resolveGrowCenter = () => {
+    if (!growCenterRef.current) {
+      const anchor = readAnchorRect();
+      if (anchor) {
+        growCenterRef.current = {
+          cx: anchor.left + anchor.width / 2,
+          cy: anchor.top + anchor.height / 2,
+        };
+      }
     }
-    if (!expandOriginRef.current) {
-      expandOriginRef.current = current;
+    const { width: vw, height: vh } = viewportSize();
+    return growCenterRef.current ?? { cx: vw / 2, cy: vh / 2 };
+  };
+
+  const opacity = useTransform(growLinear, (v) => {
+    if (v <= 0) return 0;
+    return Math.min(1, 0.35 + easeGrow(v) * 0.65);
+  });
+
+  const width = useTransform(grow, (g) => {
+    const { width: vw } = viewportSize();
+    const compactW = readAnchorRect()?.width ?? 300;
+    const tinyW = compactW * EMERGE_SCALE_START;
+    return tinyW + (vw - tinyW) * g;
+  });
+
+  const height = useTransform(grow, (g) => {
+    const { height: vh } = viewportSize();
+    const compactH = readAnchorRect()?.height ?? 140;
+    const tinyH = compactH * EMERGE_SCALE_START;
+    return tinyH + (vh - tinyH) * g;
+  });
+
+  const top = useTransform([grow, height, growLinear], (values) => {
+    const g = typeof values[0] === "number" ? values[0] : 0;
+    const h = typeof values[1] === "number" ? values[1] : 0;
+    const linear = typeof values[2] === "number" ? values[2] : 0;
+    if (linear <= 0) {
+      growCenterRef.current = null;
+      return 0;
     }
-    const s = expandOriginRef.current ?? current ?? { top: 0, left: 0, width: 300, height: 140 };
-    return s.top + (0 - s.top) * t;
+    const { cy } = resolveGrowCenter();
+    const centeredTop = cy - h / 2;
+    if (g >= 1) return 0;
+    const snap = Math.max(0, (g - 0.96) / 0.04);
+    return centeredTop + (0 - centeredTop) * snap;
   });
 
-  const left = useTransform(expand, (t) => {
-    if (t <= 0) return readAnchorRect()?.left ?? 0;
-    const s = expandOriginRef.current ?? readAnchorRect();
-    if (!s) return 0;
-    return s.left + (0 - s.left) * t;
+  const left = useTransform([grow, width, growLinear], (values) => {
+    const g = typeof values[0] === "number" ? values[0] : 0;
+    const w = typeof values[1] === "number" ? values[1] : 0;
+    const linear = typeof values[2] === "number" ? values[2] : 0;
+    if (linear <= 0) {
+      growCenterRef.current = null;
+      return 0;
+    }
+    const { cx } = resolveGrowCenter();
+    const centeredLeft = cx - w / 2;
+    if (g >= 1) return 0;
+    const snap = Math.max(0, (g - 0.96) / 0.04);
+    return centeredLeft + (0 - centeredLeft) * snap;
   });
 
-  const width = useTransform(expand, (t) => {
-    const fullW = viewportSize().width;
-    if (t <= 0) return readAnchorRect()?.width ?? 300;
-    const s = expandOriginRef.current ?? readAnchorRect();
-    if (!s) return 300;
-    return s.width + (fullW - s.width) * t;
-  });
-
-  const height = useTransform(expand, (t) => {
-    const fullH = viewportSize().height;
-    if (t <= 0) return readAnchorRect()?.height ?? 140;
-    const s = expandOriginRef.current ?? readAnchorRect();
-    if (!s) return 140;
-    return s.height + (fullH - s.height) * t;
-  });
-
-  const borderRadius = useTransform(expand, [0, 1], [16, 0]);
-  /** Visible in the stat gap while emerging; rises on top near fullscreen. */
-  const zIndex = useTransform(expand, [0, 0.72, 0.92, 1], [16, 18, 28, 50]);
+  const borderRadius = useTransform(grow, (g) => 16 * (1 - g));
+  const zIndex = useTransform(grow, [0, 0.35, 0.85, 1], [16, 18, 28, 50]);
 
   if (reduceMotion) {
     return (
@@ -178,8 +181,6 @@ export function AboutTeamPhotoExpand({
           width,
           height,
           opacity,
-          scale,
-          transformOrigin: "center center",
           borderRadius,
           zIndex,
         }}
