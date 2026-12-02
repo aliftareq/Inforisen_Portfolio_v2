@@ -13,10 +13,6 @@ import {
   useSectionScrollPin,
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
-import {
-  ABOUT_STATS_FADE_END,
-  ABOUT_STATS_FADE_START,
-} from "@/lib/home/about-stat-reveal";
 import type { AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
 
@@ -29,8 +25,9 @@ type AboutStatSurfaceRevealProps = {
   className?: string;
 };
 
-function easeSurface(linear: number) {
-  return 1 - (1 - linear) ** 2.05;
+function easeSmoothstep(linear: number) {
+  const t = Math.min(1, Math.max(0, linear));
+  return t * t * (3 - 2 * t);
 }
 
 function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
@@ -49,23 +46,10 @@ function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
     if (reduceMotion) return 1;
     if (!pin) return Math.min(1, Math.max(0, raw));
     const linear = segmentScrollProgress(raw, revealStart, revealEnd);
-    return easeSurface(linear);
+    return easeSmoothstep(linear);
   });
 
-  const fadeExpand = useTransform(scrollYProgress, (raw) => {
-    if (reduceMotion) return 0;
-    if (!pin) return 0;
-    return segmentScrollProgress(raw, ABOUT_STATS_FADE_START, ABOUT_STATS_FADE_END);
-  });
-
-  const opacity: MotionValue<number> = useTransform(
-    [progress, fadeExpand],
-    (values) => {
-      const reveal = typeof values[0] === "number" ? values[0] : 0;
-      const dim = typeof values[1] === "number" ? values[1] : 0;
-      return reveal * (1 - dim * 0.92);
-    },
-  );
+  const opacity: MotionValue<number> = useTransform(progress, [0, 1], [0, 1]);
   const y: MotionValue<number> = useTransform(
     progress,
     [0, 1],

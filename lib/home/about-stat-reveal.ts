@@ -1,9 +1,15 @@
-export const ABOUT_STATS_REVEAL_START = 0.65;
-export const ABOUT_STATS_REVEAL_END = 0.78;
+/** Phase 1 — four stats surface (photo hidden). */
+export const ABOUT_STATS_REVEAL_START = 0.62;
+export const ABOUT_STATS_REVEAL_END = 0.7;
 
-/** Grow finishes by 0.88; scroll 0.88–1 = fullscreen hold, then pin releases. */
-export const ABOUT_PHOTO_EXPAND_START = 0.78;
-export const ABOUT_PHOTO_EXPAND_END = 0.88;
+/** Phase 2 — columns drift apart; photo emerges small → compact in the gap. */
+export const ABOUT_STATS_SLIDE_START = 0.7;
+export const ABOUT_STATS_SLIDE_END = 0.82;
+export const ABOUT_STATS_SLIDE_OFFSET_PX = 260;
 
-export const ABOUT_STATS_FADE_START = 0.78;
-export const ABOUT_STATS_FADE_END = 0.86;
+export const ABOUT_PHOTO_EMERGE_START = ABOUT_STATS_SLIDE_START;
+export const ABOUT_PHOTO_EMERGE_END = ABOUT_STATS_SLIDE_END;
+
+/** Phase 3 — compact photo → fullscreen. */
+export const ABOUT_PHOTO_EXPAND_START = 0.82;
+export const ABOUT_PHOTO_EXPAND_END = 0.93;

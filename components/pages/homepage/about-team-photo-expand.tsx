@@ -15,10 +15,10 @@ import {
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
 import {
+  ABOUT_PHOTO_EMERGE_END,
+  ABOUT_PHOTO_EMERGE_START,
   ABOUT_PHOTO_EXPAND_END,
   ABOUT_PHOTO_EXPAND_START,
-  ABOUT_STATS_REVEAL_END,
-  ABOUT_STATS_REVEAL_START,
 } from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
@@ -32,12 +32,10 @@ type AboutTeamPhotoExpandProps = {
   className?: string;
 };
 
-function easeSurface(linear: number) {
-  return 1 - (1 - linear) ** 2.05;
-}
-
+/** smoothstep — slow start & end, no sudden zoom burst */
 function easeExpand(linear: number) {
-  return 1 - (1 - linear) ** 2.1;
+  const t = Math.min(1, Math.max(0, linear));
+  return t * t * (3 - 2 * t);
 }
 
 function viewportSize() {
@@ -65,13 +63,18 @@ export function AboutTeamPhotoExpand({
       : ["start 0.75", "start 0.35"],
   });
 
-  const revealLinear = useTransform(scrollYProgress, (raw) => {
+  const emergeLinear = useTransform(scrollYProgress, (raw) => {
     if (reduceMotion) return 1;
-    if (!pin) return Math.min(1, Math.max(0, raw));
-    return segmentScrollProgress(raw, ABOUT_STATS_REVEAL_START, ABOUT_STATS_REVEAL_END);
+    if (!pin) return 0;
+    if (raw < ABOUT_PHOTO_EMERGE_START) return 0;
+    return segmentScrollProgress(
+      raw,
+      ABOUT_PHOTO_EMERGE_START,
+      ABOUT_PHOTO_EMERGE_END,
+    );
   });
 
-  const reveal = useTransform(revealLinear, (v) => easeSurface(v));
+  const emerge = useTransform(emergeLinear, (v) => easeExpand(v));
 
   const expandLinear = useTransform(scrollYProgress, (raw) => {
     if (reduceMotion) return 0;
@@ -81,8 +84,17 @@ export function AboutTeamPhotoExpand({
 
   const expand = useTransform(expandLinear, (v) => easeExpand(v));
 
-  const opacity = useTransform(reveal, [0, 1], [0, 1]);
-  const riseY = useTransform(reveal, [0, 1], [SURFACE_RISE_PX, 0]);
+  const opacity = useTransform(emergeLinear, (v) =>
+    v <= 0 ? 0 : easeExpand(v),
+  );
+  const riseY = useTransform(emerge, [0, 1], [48, 0]);
+  const emergeScale = useTransform(emerge, [0, 1], [0.58, 1]);
+  const scale = useTransform([emergeScale, expand], (values) => {
+    const s = typeof values[0] === "number" ? values[0] : 1;
+    const ex = typeof values[1] === "number" ? values[1] : 0;
+    if (ex > 0.001) return 1;
+    return s;
+  });
 
   const readAnchorRect = (): Rect | null => {
     if (typeof document === "undefined") return null;
@@ -131,8 +143,8 @@ export function AboutTeamPhotoExpand({
   });
 
   const borderRadius = useTransform(expand, [0, 1], [16, 0]);
-  const zIndex = useTransform(expand, [0, 0.05, 1], [8, 45, 55]);
-  const scrimOpacity = useTransform(expand, [0, 0.06, 1], [0, 1, 1]);
+  /** Behind section copy/stats while growing; only on top at full viewport. */
+  const zIndex = useTransform(expand, [0, 0.72, 0.92, 1], [1, 4, 12, 50]);
 
   if (reduceMotion) {
     return (
@@ -152,16 +164,10 @@ export function AboutTeamPhotoExpand({
       <div
         ref={anchorRef}
         className={cn(
-          "relative mx-auto h-[140px] w-full max-w-[300px] shrink-0 xl:max-w-[300px]",
+          "relative z-10 mx-auto h-[140px] w-full max-w-[300px] shrink-0 xl:max-w-[300px]",
           className,
         )}
         aria-hidden
-      />
-
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 bg-white"
-        style={{ opacity: scrimOpacity, zIndex: 40 }}
       />
 
       <motion.div
@@ -173,6 +179,8 @@ export function AboutTeamPhotoExpand({
           width,
           height,
           opacity,
+          scale,
+          transformOrigin: "center center",
           borderRadius,
           zIndex,
         }}

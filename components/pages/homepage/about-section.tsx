@@ -8,6 +8,7 @@ import {
 import { aboutData } from "@/data/home/about";
 import { AboutDescriptionReveal } from "@/components/pages/homepage/about-description-reveal";
 import { AboutScrollReveal } from "@/components/pages/homepage/about-scroll-reveal";
+import { AboutStatsColumnSlide } from "@/components/pages/homepage/about-stats-column-slide";
 import { AboutStatSurfaceReveal } from "@/components/pages/homepage/about-stat-surface-reveal";
 import { AboutTeamPhotoExpand } from "@/components/pages/homepage/about-team-photo-expand";
 import {
@@ -32,15 +33,17 @@ export function AboutSection({ className }: AboutSectionProps) {
       aria-labelledby="about-section-title"
     >
       <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip pb-12 lg:pb-16">
-        <SectionMetaRow
-          header={header}
-          sectionLineSrc={assets.sectionLine}
-          titleId="about-section-title"
-        />
+        <div className="relative z-20">
+          <SectionMetaRow
+            header={header}
+            sectionLineSrc={assets.sectionLine}
+            titleId="about-section-title"
+          />
+        </div>
 
         <div className="flex w-full min-w-0 flex-col items-center gap-12">
           {/* 26086:32183 — copy + CTA (max 1028 inside 1320 info column) */}
-          <div className="relative mx-auto flex w-full min-w-0 max-w-[1028px] flex-col items-center gap-8 px-1">
+          <div className="relative z-20 mx-auto flex w-full min-w-0 max-w-[1028px] flex-col items-center gap-8 px-1">
             <AboutDescriptionReveal
               primary={description.primary}
               secondary={description.secondary}
@@ -86,7 +89,10 @@ export function AboutSection({ className }: AboutSectionProps) {
 
           {/* 26086:32183 — one row: (40% · 99%) · 394×184 · (96% · 8K%) */}
           <div className="relative z-[1] flex w-full min-w-0 flex-col items-center gap-10 overflow-visible xl:flex-row xl:items-center xl:justify-between xl:gap-0">
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
+            <AboutStatsColumnSlide
+              direction="left"
+              className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]"
+            >
               {stats.left.map((stat, index) => (
                 <AboutStatSurfaceReveal
                   key={`${stat.value}-left-${index}`}
@@ -95,14 +101,17 @@ export function AboutSection({ className }: AboutSectionProps) {
                   revealEnd={ABOUT_STATS_REVEAL_END}
                 />
               ))}
-            </div>
+            </AboutStatsColumnSlide>
 
             <AboutTeamPhotoExpand
               src={assets.teamPhoto}
               alt="Team collaborating during a client workshop"
             />
 
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
+            <AboutStatsColumnSlide
+              direction="right"
+              className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]"
+            >
               {stats.right.map((stat, index) => (
                 <AboutStatSurfaceReveal
                   key={`${stat.value}-right-${index}`}
@@ -111,7 +120,7 @@ export function AboutSection({ className }: AboutSectionProps) {
                   revealEnd={ABOUT_STATS_REVEAL_END}
                 />
               ))}
-            </div>
+            </AboutStatsColumnSlide>
           </div>
         </div>
       </div>
