@@ -10,6 +10,7 @@ export type ServiceItem = {
   title: string;
   description: string;
   tags: string[];
+  previewImageSrc: string;
   cta: {
     label: string;
     href: string;

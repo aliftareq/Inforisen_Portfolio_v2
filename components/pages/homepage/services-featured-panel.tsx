@@ -151,21 +151,106 @@ function ServiceCopyBlockInner({
   );
 }
 
-function StackedPreviewLayers({ className }: { className?: string }) {
+const FEATURED_PREVIEW_W = 484;
+const FEATURED_PREVIEW_H = 296;
+
+function StackedPreviewCard({
+  imageSrc,
+  title,
+  tiltClass,
+}: {
+  imageSrc: string;
+  title: string;
+  tiltClass: string;
+}) {
   return (
-    <div
-      className={cn("stacked-card-preview", className)}
-      aria-hidden
-    >
+    <div className={cn("stacked-card-preview__card-shell", tiltClass)}>
+      <div className="stacked-card-preview__card">
+        <Image
+          src={imageSrc}
+          alt=""
+          width={FEATURED_PREVIEW_W}
+          height={FEATURED_PREVIEW_H}
+          className="stacked-card-preview__card-img"
+          sizes="(max-width: 1024px) 92vw, 484px"
+          unoptimized
+          loading="eager"
+          decoding="async"
+        />
+        <span className="sr-only">{title}</span>
+      </div>
+    </div>
+  );
+}
+
+function StackedPreviewLayers({
+  services,
+  className,
+}: {
+  services: ServiceItem[];
+  className?: string;
+}) {
+  const [first, second, third] = services;
+
+  return (
+    <div className={cn("stacked-card-preview", className)} aria-hidden>
       <div className="stacked-card-preview__layer stacked-card-preview__layer--back">
-        <div className="stacked-card-preview__card stacked-card-preview__card--tilt-a" />
+        {third ? (
+          <StackedPreviewCard
+            imageSrc={third.previewImageSrc}
+            title={third.title}
+            tiltClass="stacked-card-preview__card-shell--tilt-a"
+          />
+        ) : null}
       </div>
       <div className="stacked-card-preview__layer stacked-card-preview__layer--mid">
-        <div className="stacked-card-preview__card stacked-card-preview__card--tilt-b" />
+        {second ? (
+          <StackedPreviewCard
+            imageSrc={second.previewImageSrc}
+            title={second.title}
+            tiltClass="stacked-card-preview__card-shell--tilt-b"
+          />
+        ) : null}
       </div>
       <div className="stacked-card-preview__layer stacked-card-preview__layer--front">
-        <div className="stacked-card-preview__card stacked-card-preview__card--tilt-a" />
+        {first ? (
+          <StackedPreviewCard
+            imageSrc={first.previewImageSrc}
+            title={first.title}
+            tiltClass="stacked-card-preview__card-shell--tilt-a"
+          />
+        ) : null}
       </div>
+    </div>
+  );
+}
+
+function MobilePreviewCard({
+  service,
+  className,
+}: {
+  service: ServiceItem;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative mx-auto h-[296px] w-full max-w-[484px] overflow-hidden rounded-xl border border-white",
+        className,
+      )}
+    >
+      <Image
+        src={service.previewImageSrc}
+        alt=""
+        width={FEATURED_PREVIEW_W}
+        height={FEATURED_PREVIEW_H}
+        className="size-full object-cover"
+        sizes="(max-width: 1024px) 92vw, 484px"
+        unoptimized
+        loading="eager"
+        decoding="async"
+      />
+      <span className="sr-only">{service.title}</span>
     </div>
   );
 }
@@ -211,7 +296,7 @@ export function ServicesFeaturedPanel({
             ctaArrowSrc={ctaArrowSrc}
             ctaButtonBgSrc={ctaButtonBgSrc}
           />
-          <StackedPreviewLayers className="mx-auto" />
+          <MobilePreviewCard service={service} />
         </div>
       ))}
     </div>
@@ -241,7 +326,7 @@ export function ServicesFeaturedPanel({
             />
           ))}
         </div>
-        <StackedPreviewLayers />
+        <StackedPreviewLayers services={services} />
       </div>
 
       {mobileList}

@@ -21,6 +21,7 @@ export const servicesData: ServicesData = {
     description:
       "We specialize in custom software development, SaaS platforms, UI/UX design,",
     tags: ["Blog Writing", "Blog Writing", "Blog Writing"],
+    previewImageSrc: `${assetBase}/featured-cards/full-stack.jpg`,
     cta: {
       label: "View Details",
       href: "/services",
@@ -34,6 +35,7 @@ export const servicesData: ServicesData = {
       description:
         "We specialize in custom software development, SaaS platforms, UI/UX design,",
       tags: ["Blog Writing", "Blog Writing", "Blog Writing"],
+      previewImageSrc: `${assetBase}/featured-cards/full-stack.jpg`,
       cta: { label: "View Details", href: "/services" },
     },
     {
@@ -43,6 +45,7 @@ export const servicesData: ServicesData = {
       description:
         "We craft intuitive interfaces and design systems that improve usability, consistency, and conversion across web and mobile.",
       tags: ["UI/UX Design", "Design Systems", "Prototyping"],
+      previewImageSrc: `${assetBase}/featured-cards/ui-ux.jpg`,
       cta: { label: "View Details", href: "/services/ui-ux-design" },
     },
     {
@@ -52,6 +55,7 @@ export const servicesData: ServicesData = {
       description:
         "We build AI chatbots, automation, and smart features integrated into your products to scale support and operations.",
       tags: ["AI Chatbot", "Automation", "MVP Development"],
+      previewImageSrc: `${assetBase}/featured-cards/ai-solutions.jpg`,
       cta: { label: "View Details", href: "/services/ai-chatbot" },
     },
   ],
