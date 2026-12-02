@@ -1,6 +1,6 @@
 /** Pin timeline: heading rises → rests in place → cube rotates → hold → unpin */
-/** No lead-in: motion starts the first scroll px after sticky locks */
-export const PROJECTS_HEADING_SLIDE_START = 0;
+/** Scroll after sticky locks before RECENT WORKS begins */
+export const PROJECTS_HEADING_SLIDE_START = 0.052;
 export const PROJECTS_HEADING_SLIDE_END = 0.64;
 /** Brief hold with heading settled before cube */
 export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.04;
@@ -73,10 +73,13 @@ export function projectsHeadingTravelPx() {
 }
 
 /** Back→front completes (tiny + deep → full size at camera plane) */
-export const PROJECTS_HEADING_DEPTH_AT = 0.88;
+export const PROJECTS_HEADING_DEPTH_AT = 0.72;
+
+/** <1: appear phase runs a bit faster once it starts */
+export const PROJECTS_HEADING_APPEAR_ACCEL = 0.8;
 
 /** Hold at full size in slide slot — “atke gese”, then lift */
-export const PROJECTS_HEADING_DWELL_END = 0.91;
+export const PROJECTS_HEADING_DWELL_END = 0.88;
 export const PROJECTS_HEADING_RISE_START = PROJECTS_HEADING_DWELL_END;
 
 /** @deprecated Use PROJECTS_HEADING_DEPTH_AT */
@@ -161,7 +164,9 @@ export function projectsHeadingMotion(
   }
 
   const depthRaw = Math.min(1, seg / PROJECTS_HEADING_DEPTH_AT);
-  const towardCamera = projectsHeadingScrollLinkedProgress(depthRaw);
+  const towardCamera = projectsHeadingScrollLinkedProgress(
+    Math.pow(depthRaw, PROJECTS_HEADING_APPEAR_ACCEL),
+  );
 
   let rise = 0;
   if (seg > PROJECTS_HEADING_DWELL_END) {
