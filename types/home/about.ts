@@ -32,6 +32,7 @@ export type AboutData = {
     right: AboutStat[];
   };
   assets: {
+    teamVideo: string;
     teamPhoto: string;
     sectionLine: string;
     ctaArrow: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useTransform } from "motion/react";
 import { useRef } from "react";
 
 import { useAboutPhotoGrow } from "@/hooks/use-about-photo-grow";
@@ -12,7 +12,8 @@ const EMERGE_SCALE_START = 0.22;
 type Rect = { top: number; left: number; width: number; height: number };
 
 type AboutTeamPhotoExpandProps = {
-  src: string;
+  videoSrc: string;
+  posterSrc: string;
   alt: string;
   className?: string;
 };
@@ -25,13 +26,15 @@ function viewportSize() {
 }
 
 export function AboutTeamPhotoExpand({
-  src,
+  videoSrc,
+  posterSrc,
   alt,
   className,
 }: AboutTeamPhotoExpandProps) {
   const { grow, growLinear, photoOpacity, reduceMotion } = useAboutPhotoGrow();
   const anchorRef = useRef<HTMLDivElement>(null);
   const growCenterRef = useRef<{ cx: number; cy: number } | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const readAnchorRect = (): Rect | null => {
     if (typeof document === "undefined") return null;
@@ -81,6 +84,19 @@ export function AboutTeamPhotoExpand({
     };
   };
 
+  const syncVideoPlayback = (linear: number) => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (linear <= 0) {
+      el.pause();
+      el.currentTime = 0;
+      return;
+    }
+    void el.play().catch(() => undefined);
+  };
+
+  useMotionValueEvent(growLinear, "change", syncVideoPlayback);
+
   const opacity = useTransform([growLinear, photoOpacity], (values) => {
     const linear = typeof values[0] === "number" ? values[0] : 0;
     if (linear <= 0) return 0;
@@ -122,7 +138,7 @@ export function AboutTeamPhotoExpand({
           className,
         )}
       >
-        <Image src={src} alt={alt} fill sizes="300px" className="object-cover" />
+        <Image src={posterSrc} alt={alt} fill sizes="300px" className="object-cover" />
       </div>
     );
   }
@@ -139,7 +155,7 @@ export function AboutTeamPhotoExpand({
       />
 
       <motion.div
-        className="pointer-events-none overflow-hidden bg-neutral-200"
+        className="pointer-events-none isolate overflow-hidden bg-neutral-900"
         style={{
           position: "fixed",
           top,
@@ -150,8 +166,25 @@ export function AboutTeamPhotoExpand({
           borderRadius,
           zIndex,
         }}
+        aria-label={alt}
+        role="img"
       >
-        <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" />
+        {/* Viewport-sized layer centered in the growing box — scroll enlarges the clip, revealing video */}
+        <div className="absolute top-1/2 left-1/2 h-[100vh] w-[100vw] -translate-x-1/2 -translate-y-1/2">
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster={posterSrc}
+            className="size-full object-cover object-center"
+            onLoadedData={() => syncVideoPlayback(growLinear.get())}
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        </div>
       </motion.div>
     </>
   );

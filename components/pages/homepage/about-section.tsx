@@ -107,8 +107,9 @@ export function AboutSection({ className }: AboutSectionProps) {
             </AboutPinChromeDim>
 
             <AboutTeamPhotoExpand
-              src={assets.teamPhoto}
-              alt="Team collaborating during a client workshop"
+              videoSrc={assets.teamVideo}
+              posterSrc={assets.teamPhoto}
+              alt="Presenter in a mustard sweater — Inforisen team"
             />
 
             <AboutPinChromeDim>

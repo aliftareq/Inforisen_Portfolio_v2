@@ -1,6 +1,7 @@
 import type { AboutData } from "@/types/home/about";
 
 const assetBase = "/images/pages/home/about";
+const videoBase = "/videos/pages/home/about";
 
 export const aboutData: AboutData = {
   header: {
@@ -44,6 +45,7 @@ export const aboutData: AboutData = {
     ],
   },
   assets: {
+    teamVideo: `${videoBase}/presenter-mustard-sweater-2048x1080.mp4`,
     teamPhoto: `${assetBase}/team-photo.png`,
     sectionLine: `${assetBase}/section-line.svg`,
     ctaArrow: `${assetBase}/cta-arrow.svg`,
