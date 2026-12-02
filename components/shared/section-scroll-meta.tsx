@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 const CENTER_CLUSTER_GAP_PX = 24;
 /** About sticky panel top padding (~pt-1.5rem); meta slide finishes as row reaches here */
 const PIN_META_ROW_VIEWPORT_LINE = 0.04;
+/** Non-pin sections: slide completes when section top meets viewport top */
+const SECTION_META_SLIDE_END = "start start";
 
 type CenterOffsets = {
   left: number;
@@ -188,7 +190,7 @@ export function SectionMetaRow({
     target: pin ? rowRef : (sectionRef ?? undefined),
     offset: pin
       ? ["start end", `start ${PIN_META_ROW_VIEWPORT_LINE}`]
-      : ["start end", "start 0.15"],
+      : ["start end", SECTION_META_SLIDE_END],
   });
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
