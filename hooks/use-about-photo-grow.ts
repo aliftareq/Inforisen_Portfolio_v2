@@ -9,6 +9,7 @@ import {
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
 import {
+  ABOUT_CHROME_FADE_COMPLETE_AT_GROW,
   ABOUT_PHOTO_EMERGE_START,
   ABOUT_PHOTO_EXPAND_END,
 } from "@/lib/home/about-stat-reveal";
@@ -53,8 +54,15 @@ export function useAboutPhotoGrowMotion(): AboutPhotoGrowValue {
 
   const photoOpacity = useTransform(grow, (g) => 0.1 + 0.9 * g);
 
-  /** Fades pin chrome in lockstep with the eased box grow (1 → 0). */
-  const chromeOpacity = useTransform(grow, (g) => (g <= 0 ? 1 : 1 - g));
+  /**
+   * Chrome completes fade in the first segment of grow so stats/copy vanish
+   * before the clip horizontally overlaps the columns; box keeps growing after.
+   */
+  const chromeOpacity = useTransform(grow, (g) => {
+    if (g <= 0) return 1;
+    const t = Math.min(1, g / ABOUT_CHROME_FADE_COMPLETE_AT_GROW);
+    return 1 - easeAboutPhotoGrow(t);
+  });
 
   return { growLinear, grow, photoOpacity, chromeOpacity, reduceMotion };
 }

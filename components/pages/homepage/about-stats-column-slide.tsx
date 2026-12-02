@@ -13,6 +13,7 @@ import {
   ABOUT_STATS_SLIDE_OFFSET_PX,
   ABOUT_STATS_SLIDE_START,
 } from "@/lib/home/about-stat-reveal";
+import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
 import { cn } from "@/lib/utils";
 
 type AboutStatsColumnSlideProps = {
@@ -32,6 +33,7 @@ export function AboutStatsColumnSlide({
   className,
 }: AboutStatsColumnSlideProps) {
   const reduceMotion = useReducedMotion();
+  const { growLinear } = useAboutPhotoGrow();
   const sectionRef = useSectionScrollRef();
   const pin = useSectionScrollPin();
 
@@ -60,14 +62,16 @@ export function AboutStatsColumnSlide({
     return inwardX * (1 - easeSmoothstep(linear));
   });
 
+  const zIndex = useTransform(growLinear, (linear) => (linear > 0 ? 1 : 20));
+
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
   }
 
   return (
     <motion.div
-      className={cn("relative z-20 will-change-transform", className)}
-      style={{ x }}
+      className={cn("relative will-change-transform", className)}
+      style={{ x, zIndex }}
     >
       {children}
     </motion.div>

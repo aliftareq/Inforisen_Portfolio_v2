@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
+import {
+  ABOUT_VIDEO_GROW_Z_INDEX,
+} from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
 const EMERGE_SCALE_START = 0.22;
@@ -134,7 +137,10 @@ export function AboutTeamPhotoExpand({
   });
 
   const borderRadius = useTransform(grow, (g) => 16 * (1 - g));
-  const zIndex = useTransform(grow, [0, 0.35, 0.85, 1], [16, 18, 28, 50]);
+  const zIndex = useTransform(growLinear, (linear) => {
+    if (linear <= 0) return 15;
+    return ABOUT_VIDEO_GROW_Z_INDEX;
+  });
 
   if (reduceMotion) {
     return (

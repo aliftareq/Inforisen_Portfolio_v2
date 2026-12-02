@@ -40,11 +40,10 @@ export function AboutSection({ className }: AboutSectionProps) {
             header={header}
             sectionLineSrc={assets.sectionLine}
             titleId="about-section-title"
-            className="relative z-20"
           />
 
           <div className="flex w-full min-w-0 flex-col items-center gap-12">
-            <div className="relative z-20 mx-auto flex w-full min-w-0 max-w-[1028px] flex-col items-center gap-8 px-1">
+            <div className="relative mx-auto flex w-full min-w-0 max-w-[1028px] flex-col items-center gap-8 px-1">
               <AboutDescriptionReveal
                 primary={description.primary}
                 secondary={description.secondary}

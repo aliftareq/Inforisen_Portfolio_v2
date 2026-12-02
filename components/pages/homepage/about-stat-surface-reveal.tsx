@@ -13,6 +13,7 @@ import {
   useSectionScrollPin,
   useSectionScrollRef,
 } from "@/components/shared/section-scroll-meta";
+import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
 import type { AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,7 @@ function easeSmoothstep(linear: number) {
 
 function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
   const reduceMotion = useReducedMotion();
+  const { chromeOpacity } = useAboutPhotoGrow();
   const sectionRef = useSectionScrollRef();
   const pin = useSectionScrollPin();
 
@@ -49,7 +51,19 @@ function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
     return easeSmoothstep(linear);
   });
 
-  const opacity: MotionValue<number> = useTransform(progress, [0, 1], [0, 1]);
+  const revealOpacity: MotionValue<number> = useTransform(
+    progress,
+    [0, 1],
+    [0, 1],
+  );
+  const opacity: MotionValue<number> = useTransform(
+    [revealOpacity, chromeOpacity],
+    (values) => {
+      const reveal = typeof values[0] === "number" ? values[0] : 0;
+      const chrome = typeof values[1] === "number" ? values[1] : 1;
+      return reveal * chrome;
+    },
+  );
   const y: MotionValue<number> = useTransform(
     progress,
     [0, 1],

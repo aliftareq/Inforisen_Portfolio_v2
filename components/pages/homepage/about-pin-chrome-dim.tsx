@@ -4,6 +4,7 @@ import { motion, useTransform } from "motion/react";
 import type { ReactNode } from "react";
 
 import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
+import { ABOUT_CHROME_FADE_COMPLETE_AT_GROW } from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
 type AboutPinChromeDimProps = {
@@ -18,7 +19,7 @@ export function AboutPinChromeDim({
   const { chromeOpacity, grow, reduceMotion } = useAboutPhotoGrow();
 
   const pointerEvents = useTransform(grow, (g) =>
-    g >= 0.12 ? "none" : "auto",
+    g >= ABOUT_CHROME_FADE_COMPLETE_AT_GROW * 0.15 ? "none" : "auto",
   );
 
   if (reduceMotion) {

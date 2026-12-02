@@ -12,3 +12,9 @@ export const ABOUT_PHOTO_EMERGE_END = ABOUT_STATS_SLIDE_END;
 
 /** Fullscreen at ~87% of pin; remaining scroll holds before sticky exits. */
 export const ABOUT_PHOTO_EXPAND_END = 0.87;
+
+/** Pin chrome fully transparent by this fraction of eased grow (before clip overlaps stats). */
+export const ABOUT_CHROME_FADE_COMPLETE_AT_GROW = 0.34;
+
+/** Video stack order once grow begins (above stat columns at z-20). */
+export const ABOUT_VIDEO_GROW_Z_INDEX = 40;
