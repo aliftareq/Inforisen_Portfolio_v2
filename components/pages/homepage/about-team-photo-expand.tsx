@@ -1,23 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useTransform } from "motion/react";
 import { useRef } from "react";
 
-import {
-  segmentScrollProgress,
-  useSectionScrollPin,
-  useSectionScrollRef,
-} from "@/components/shared/section-scroll-meta";
-import {
-  ABOUT_PHOTO_EMERGE_START,
-  ABOUT_PHOTO_EXPAND_END,
-} from "@/lib/home/about-stat-reveal";
+import { useAboutPhotoGrow } from "@/hooks/use-about-photo-grow";
 import { cn } from "@/lib/utils";
 
 const EMERGE_SCALE_START = 0.22;
@@ -29,12 +16,6 @@ type AboutTeamPhotoExpandProps = {
   alt: string;
   className?: string;
 };
-
-/** Same easing for the whole grow — gap → fullscreen. */
-function easeGrow(linear: number) {
-  const t = Math.min(1, Math.max(0, linear));
-  return t * t * (3 - 2 * t);
-}
 
 function viewportSize() {
   if (typeof window === "undefined") {
@@ -48,31 +29,9 @@ export function AboutTeamPhotoExpand({
   alt,
   className,
 }: AboutTeamPhotoExpandProps) {
-  const reduceMotion = useReducedMotion();
-  const sectionRef = useSectionScrollRef();
-  const pin = useSectionScrollPin();
+  const { grow, growLinear, photoOpacity, reduceMotion } = useAboutPhotoGrow();
   const anchorRef = useRef<HTMLDivElement>(null);
   const growCenterRef = useRef<{ cx: number; cy: number } | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef ?? undefined,
-    offset: pin
-      ? ["start start", "end start"]
-      : ["start 0.75", "start 0.35"],
-  });
-
-  const growLinear = useTransform(scrollYProgress, (raw) => {
-    if (reduceMotion) return 1;
-    if (!pin) return 0;
-    if (raw < ABOUT_PHOTO_EMERGE_START) return 0;
-    return segmentScrollProgress(
-      raw,
-      ABOUT_PHOTO_EMERGE_START,
-      ABOUT_PHOTO_EXPAND_END,
-    );
-  });
-
-  const grow = useTransform(growLinear, (v) => easeGrow(v));
 
   const readAnchorRect = (): Rect | null => {
     if (typeof document === "undefined") return null;
@@ -96,9 +55,10 @@ export function AboutTeamPhotoExpand({
     return growCenterRef.current ?? { cx: vw / 2, cy: vh / 2 };
   };
 
-  const opacity = useTransform(growLinear, (v) => {
-    if (v <= 0) return 0;
-    return Math.min(1, 0.35 + easeGrow(v) * 0.65);
+  const opacity = useTransform([growLinear, photoOpacity], (values) => {
+    const linear = typeof values[0] === "number" ? values[0] : 0;
+    if (linear <= 0) return 0;
+    return typeof values[1] === "number" ? values[1] : 0;
   });
 
   const width = useTransform(grow, (g) => {
