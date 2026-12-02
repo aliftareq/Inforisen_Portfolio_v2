@@ -10,6 +10,7 @@ import { useEffect, useRef } from "react";
 import { useSectionScrollRef } from "@/components/shared/section-scroll-meta";
 import {
   projectsCubeRotateDegrees,
+  projectsCubeRotationEndScroll,
   projectsCubeRotationProgressFromScroll,
   projectsCubeRotationStartScroll,
 } from "@/lib/home/projects-cube";
@@ -83,9 +84,11 @@ export function ProjectsHeroCube({
           self.start,
           span,
         );
+        const rotationEnd = projectsCubeRotationEndScroll(self.end, span);
         const linear = projectsCubeRotationProgressFromScroll(
           scroll,
           rotationStart,
+          rotationEnd,
         );
         const deg = projectsCubeRotateDegrees(linear);
         wrapper.style.setProperty("--cube-rx", `${deg}deg`);

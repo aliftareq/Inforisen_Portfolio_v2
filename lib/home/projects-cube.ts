@@ -12,9 +12,12 @@ export const PROJECTS_CUBE_ROTATE_START =
  */
 export const PROJECTS_CUBE_ROTATE_END = 0.97;
 
-/** ~one mouse wheel notch (deltaY) → one face / 90° */
+/** ~one mouse wheel notch (deltaY) → one face / 90° (reference; runtime span fills pin) */
 export const PROJECTS_CUBE_SCROLL_PX_PER_FACE = 115;
 export const PROJECTS_CUBE_FACE_COUNT = 4;
+
+/** Pin scroll after 270° before sticky releases (face 4 flat) */
+export const PROJECTS_CUBE_POST_ROTATE_HOLD_RATIO = 0.1;
 
 export function projectsCubeRotationScrollSpanPx() {
   return PROJECTS_CUBE_SCROLL_PX_PER_FACE * PROJECTS_CUBE_FACE_COUNT;
@@ -25,7 +28,7 @@ export const PROJECTS_CUBE_SCROLL_VH_PER_FACE = 100;
 
 /** Tailwind must see full class names at build time */
 const PROJECTS_PIN_HEIGHT_BY_FACES: Record<number, string> = {
-  4: "h-[700vh]",
+  4: "h-[760vh]",
   5: "h-[780vh]",
   6: "h-[860vh]",
 };
@@ -201,13 +204,22 @@ export function projectsCubeRotationStartScroll(
   return sectionStartScroll + PROJECTS_CUBE_ROTATE_START * pinRunwayPx;
 }
 
-/** 0–1 rotation from absolute scroll; one wheel notch ≈ one quarter */
+export function projectsCubeRotationEndScroll(
+  sectionEndScroll: number,
+  pinRunwayPx: number,
+) {
+  const holdPx = pinRunwayPx * PROJECTS_CUBE_POST_ROTATE_HOLD_RATIO;
+  return sectionEndScroll - holdPx;
+}
+
+/** 0–1 over full rotate runway — finishes at rotationEnd, then hold, then unpin */
 export function projectsCubeRotationProgressFromScroll(
   scrollY: number,
   rotationStartScroll: number,
+  rotationEndScroll: number,
 ) {
-  const span = projectsCubeRotationScrollSpanPx();
-  if (span < 1) return 0;
+  const span = Math.max(1, rotationEndScroll - rotationStartScroll);
+  if (scrollY < rotationStartScroll) return 0;
   const raw = gsapClamp01((scrollY - rotationStartScroll) / span);
   return projectsHeadingScrollLinkedProgress(raw);
 }
