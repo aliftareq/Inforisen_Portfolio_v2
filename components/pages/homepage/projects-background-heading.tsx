@@ -30,7 +30,7 @@ export function ProjectsBackgroundHeading({
     if (reduceMotion) {
       const heading = headingRef.current;
       if (heading) {
-        heading.style.transform = "translate(-50%, 0px)";
+        heading.style.transform = "translate3d(-50%, 0px, 0px)";
         heading.style.opacity = "1";
         heading.style.filter = "none";
         heading.style.removeProperty("opacity");
@@ -43,9 +43,9 @@ export function ProjectsBackgroundHeading({
     if (!section || !heading) return;
 
     const applyMotion = (pinProgress: number) => {
-      const { y, opacity, blurPx, scale, brightness } =
+      const { y, z, opacity, blurPx, scale, brightness } =
         projectsHeadingMotion(pinProgress);
-      heading.style.transform = `translate(-50%, ${y}px) scale(${scale})`;
+      heading.style.transform = `translate3d(-50%, ${y}px, ${z}px) scale(${scale})`;
       heading.style.opacity = String(opacity);
       const filters: string[] = [];
       if (brightness < 0.995) {
@@ -95,15 +95,19 @@ export function ProjectsBackgroundHeading({
   }, [lenis, reduceMotion, sectionRef]);
 
   return (
-    <p
-      ref={headingRef}
-      className={cn(
-        "pointer-events-none absolute top-[clamp(3rem,18vw,141px)] left-1/2 z-0 w-full bg-gradient-to-b from-white/[0.26] to-white/[0.03] bg-clip-text text-center text-[clamp(3.5rem,14vw,178px)] leading-[1.1] font-[510] text-transparent whitespace-nowrap opacity-0 select-none will-change-[transform,opacity,filter]",
-        className,
-      )}
+    <div
+      className="pointer-events-none absolute inset-0 z-0 overflow-visible [perspective:1400px] [perspective-origin:50%_38%]"
       aria-hidden
     >
-      {text}
-    </p>
+      <p
+        ref={headingRef}
+        className={cn(
+          "absolute top-[clamp(3rem,18vw,141px)] left-1/2 z-0 w-full bg-gradient-to-b from-white/[0.26] to-white/[0.03] bg-clip-text text-center text-[clamp(3.5rem,14vw,178px)] leading-[1.1] font-[510] text-transparent whitespace-nowrap opacity-0 select-none will-change-[transform,opacity,filter] [transform-style:preserve-3d]",
+          className,
+        )}
+      >
+        {text}
+      </p>
+    </div>
   );
 }

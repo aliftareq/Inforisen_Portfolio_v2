@@ -61,8 +61,40 @@ export function projectsHeadingTravelPx() {
  */
 export const PROJECTS_HEADING_VISIBILITY_AT = 0.58;
 
+/** Y lags scroll — reveal stays as-is; lift eases in slowly then lands soft */
+export const PROJECTS_HEADING_RISE_POWER = 1.78;
+
+export function easeProjectsHeadingRise(seg: number) {
+  const t = Math.min(1, Math.max(0, seg));
+  const delayed = Math.pow(t, PROJECTS_HEADING_RISE_POWER);
+  return easeProjectsCube(easeProjectsCube(delayed));
+}
+
+/** Z at rest; negative = deeper in the scene behind the cube plane */
+export function projectsHeadingDepthStartZ() {
+  const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+  return -Math.min(480, Math.max(240, vh * 0.42));
+}
+
+/** Tiny in the back; reaches 1 as text reaches the camera plane */
+export const PROJECTS_HEADING_SCALE_MIN = 0.22;
+
+export function projectsHeadingDepthScale(
+  towardCamera: number,
+  rise: number,
+) {
+  const forward = easeProjectsCube(towardCamera);
+  const finish = 0.82 + 0.18 * rise;
+  const grow = Math.min(1, forward * finish);
+  return (
+    PROJECTS_HEADING_SCALE_MIN +
+    (1 - PROJECTS_HEADING_SCALE_MIN) * easeProjectsCube(grow)
+  );
+}
+
 export type ProjectsHeadingMotion = {
   y: number;
+  z: number;
   opacity: number;
   blurPx: number;
   scale: number;
@@ -74,6 +106,7 @@ export function projectsHeadingMotion(
 ): ProjectsHeadingMotion {
   const rest: ProjectsHeadingMotion = {
     y: 0,
+    z: 0,
     opacity: 1,
     blurPx: 0,
     scale: 1,
@@ -90,26 +123,33 @@ export function projectsHeadingMotion(
     PROJECTS_HEADING_SLIDE_END,
   );
 
+  const zDeep = projectsHeadingDepthStartZ();
+
   if (seg <= 0) {
     return {
       y: slideFrom,
+      z: zDeep,
       opacity: 0,
       blurPx: 6,
-      scale: 0.99,
+      scale: PROJECTS_HEADING_SCALE_MIN,
       brightness: 0,
     };
   }
 
-  const rise = easeProjectsCube(seg);
+  const rise = easeProjectsHeadingRise(seg);
   const visible = easeProjectsCube(
     Math.min(1, seg / PROJECTS_HEADING_VISIBILITY_AT),
   );
+  const towardCamera = visible;
+  const z = zDeep * (1 - towardCamera);
+  const depthScale = projectsHeadingDepthScale(towardCamera, rise);
 
   return {
     y: slideFrom * (1 - rise),
+    z,
     opacity: visible,
     blurPx: (1 - visible) * 5,
-    scale: 0.99 + 0.01 * rise,
+    scale: depthScale,
     brightness: visible,
   };
 }
