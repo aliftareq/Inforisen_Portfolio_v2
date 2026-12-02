@@ -33,6 +33,7 @@ export function AboutSection({ className }: AboutSectionProps) {
   return (
     <SectionScrollProvider
       pin
+      pinHeightClass="h-[380vh]"
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
@@ -53,7 +54,7 @@ export function AboutSection({ className }: AboutSectionProps) {
               rightBadge={rightBadge}
             />
 
-            <AboutScrollReveal revealStart={0.48} revealEnd={0.62} className="flex justify-center">
+            <AboutScrollReveal revealStart={0.52} revealEnd={0.64} className="flex justify-center">
               <LinkTo
                 href={cta.href}
                 className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
@@ -90,7 +91,7 @@ export function AboutSection({ className }: AboutSectionProps) {
           </div>
 
           {/* 26086:32183 — one row: (40% · 99%) · 394×184 · (96% · 8K%) */}
-          <AboutScrollReveal revealStart={0.58} revealEnd={0.88}>
+          <AboutScrollReveal revealStart={0.66} revealEnd={0.86}>
             <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
               <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
                 {stats.left.map((stat) => (
