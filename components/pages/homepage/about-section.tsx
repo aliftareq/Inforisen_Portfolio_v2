@@ -7,6 +7,7 @@ import {
 } from "@/components/shared/section-scroll-meta";
 import { aboutData } from "@/data/home/about";
 import { AboutDescriptionReveal } from "@/components/pages/homepage/about-description-reveal";
+import { AboutScrollReveal } from "@/components/pages/homepage/about-scroll-reveal";
 import type { AboutStat } from "@/types/home/about";
 import { cn } from "@/lib/utils";
 
@@ -31,10 +32,11 @@ export function AboutSection({ className }: AboutSectionProps) {
 
   return (
     <SectionScrollProvider
+      pin
       className={cn("relative w-full bg-white", className)}
       aria-labelledby="about-section-title"
     >
-      <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-20">
+      <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-12 lg:py-16">
         <SectionMetaRow
           header={header}
           sectionLineSrc={assets.sectionLine}
@@ -43,7 +45,7 @@ export function AboutSection({ className }: AboutSectionProps) {
 
         <div className="flex w-full min-w-0 flex-col items-center gap-12">
           {/* 26086:32183 — copy + CTA (max 1028 inside 1320 info column) */}
-          <div className="relative mx-auto w-full min-w-0 max-w-[1028px] overflow-x-clip px-1">
+          <div className="relative mx-auto w-full min-w-0 max-w-[1028px] px-1">
             <AboutDescriptionReveal
               primary={description.primary}
               secondary={description.secondary}
@@ -51,7 +53,7 @@ export function AboutSection({ className }: AboutSectionProps) {
               rightBadge={rightBadge}
             />
 
-            <div className="mt-8 flex justify-center">
+            <AboutScrollReveal revealStart={0.48} revealEnd={0.62} className="mt-8 flex justify-center">
               <LinkTo
                 href={cta.href}
                 className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
@@ -84,33 +86,35 @@ export function AboutSection({ className }: AboutSectionProps) {
                   </span>
                 </span>
               </LinkTo>
-            </div>
+            </AboutScrollReveal>
           </div>
 
           {/* 26086:32183 — one row: (40% · 99%) · 394×184 · (96% · 8K%) */}
-          <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
-              {stats.left.map((stat) => (
-                <AboutStatBlock key={stat.value} stat={stat} />
-              ))}
-            </div>
+          <AboutScrollReveal revealStart={0.58} revealEnd={0.88}>
+            <div className="flex w-full min-w-0 flex-col items-center gap-10 xl:flex-row xl:items-center xl:justify-between xl:gap-0">
+              <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-start xl:gap-[74px]">
+                {stats.left.map((stat) => (
+                  <AboutStatBlock key={stat.value} stat={stat} />
+                ))}
+              </div>
 
-            <div className="relative h-[184px] w-full max-w-[394px] shrink-0 overflow-hidden rounded-2xl xl:w-[394px]">
-              <Image
-                src={assets.teamPhoto}
-                alt="Team collaborating during a client workshop"
-                fill
-                sizes="394px"
-                className="object-cover"
-              />
-            </div>
+              <div className="relative h-[184px] w-full max-w-[394px] shrink-0 overflow-hidden rounded-2xl xl:w-[394px]">
+                <Image
+                  src={assets.teamPhoto}
+                  alt="Team collaborating during a client workshop"
+                  fill
+                  sizes="394px"
+                  className="object-cover"
+                />
+              </div>
 
-            <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
-              {stats.right.map((stat) => (
-                <AboutStatBlock key={stat.value} stat={stat} />
-              ))}
+              <div className="flex shrink-0 flex-wrap items-center justify-center gap-8 xl:flex-nowrap xl:justify-end xl:gap-[74px]">
+                {stats.right.map((stat) => (
+                  <AboutStatBlock key={stat.value} stat={stat} />
+                ))}
+              </div>
             </div>
-          </div>
+          </AboutScrollReveal>
         </div>
       </div>
     </SectionScrollProvider>

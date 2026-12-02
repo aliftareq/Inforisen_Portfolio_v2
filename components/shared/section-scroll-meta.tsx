@@ -32,32 +32,61 @@ type CenterOffsets = {
 export const SectionScrollRefContext =
   createContext<RefObject<HTMLElement | null> | null>(null);
 
+const SectionScrollPinContext = createContext(false);
+
 export function useSectionScrollRef() {
   return useContext(SectionScrollRefContext);
+}
+
+export function useSectionScrollPin() {
+  return useContext(SectionScrollPinContext);
+}
+
+export function segmentScrollProgress(
+  progress: number,
+  start: number,
+  end: number,
+) {
+  if (progress <= start) return 0;
+  if (progress >= end) return 1;
+  return (progress - start) / (end - start);
 }
 
 type SectionScrollProviderProps = {
   children: ReactNode;
   className?: string;
   "aria-labelledby"?: string;
+  /** Extra scroll runway; inner panel stays sticky while scroll-driven UI plays out */
+  pin?: boolean;
+  pinHeightClass?: string;
 };
 
 export function SectionScrollProvider({
   children,
   className,
   "aria-labelledby": ariaLabelledby,
+  pin = false,
+  pinHeightClass = "h-[220vh]",
 }: SectionScrollProviderProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   return (
     <SectionScrollRefContext.Provider value={sectionRef}>
-      <section
-        ref={sectionRef}
-        className={className}
-        aria-labelledby={ariaLabelledby}
-      >
-        {children}
-      </section>
+      <SectionScrollPinContext.Provider value={pin}>
+        <section
+          ref={sectionRef}
+          className={cn(pin && pinHeightClass, className)}
+          aria-labelledby={ariaLabelledby}
+        >
+          {pin ? (
+            <div className="sticky top-0 flex min-h-svh w-full flex-col justify-center bg-white pt-[max(4.5rem,env(safe-area-inset-top))] pb-16">
+              {children}
+            </div>
+          ) : (
+            children
+          )}
+        </section>
+      </SectionScrollPinContext.Provider>
     </SectionScrollRefContext.Provider>
   );
 }
@@ -93,6 +122,7 @@ export function SectionMetaRow({
 }: SectionMetaRowProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useContext(SectionScrollRefContext);
+  const pin = useSectionScrollPin();
 
   const rowRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
@@ -145,12 +175,15 @@ export function SectionMetaRow({
 
   const { scrollYProgress } = useScroll({
     target: sectionRef ?? undefined,
-    offset: ["start end", "start 0.15"],
+    offset: pin
+      ? ["start start", "end start"]
+      : ["start end", "start 0.15"],
   });
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    scrollProgressRef.current = progress;
-    applyProgress(progress);
+    const mapped = pin ? segmentScrollProgress(progress, 0, 0.22) : progress;
+    scrollProgressRef.current = mapped;
+    applyProgress(mapped);
   });
 
   useLayoutEffect(() => {
@@ -170,8 +203,10 @@ export function SectionMetaRow({
   }, [measureCenterOffsets]);
 
   useEffect(() => {
-    applyProgress(scrollYProgress.get());
-  }, [applyProgress, scrollYProgress]);
+    const raw = scrollYProgress.get();
+    const mapped = pin ? segmentScrollProgress(raw, 0, 0.22) : raw;
+    applyProgress(mapped);
+  }, [applyProgress, pin, scrollYProgress]);
 
   return (
     <div

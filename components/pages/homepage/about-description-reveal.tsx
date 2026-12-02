@@ -9,10 +9,13 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FloatingBadge } from "@/components/pages/homepage/about-floating-badge";
+import {
+  segmentScrollProgress,
+  useSectionScrollPin,
+  useSectionScrollRef,
+} from "@/components/shared/section-scroll-meta";
 import type { AboutFloatingBadge } from "@/types/home/about";
 import { cn } from "@/lib/utils";
-
-const HIDDEN_COLOR = "rgb(34 46 72 / 0.22)";
 
 type AboutDescriptionRevealProps = {
   primary: string;
@@ -21,12 +24,12 @@ type AboutDescriptionRevealProps = {
   rightBadge: AboutFloatingBadge;
 };
 
-function wordVisualState(wordProgress: number) {
+function wordVisualState(wordProgress: number, isSecondary: boolean) {
   if (wordProgress >= 1) {
     return { kind: "revealed" as const };
   }
   if (wordProgress <= 0.02) {
-    return { kind: "hidden" as const };
+    return { kind: "idle" as const, isSecondary };
   }
   return { kind: "revealing" as const };
 }
@@ -39,6 +42,8 @@ export function AboutDescriptionReveal({
 }: AboutDescriptionRevealProps) {
   const reduceMotion = useReducedMotion();
   const copyRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useSectionScrollRef();
+  const pin = useSectionScrollPin();
 
   const { words, primaryWordCount, secondaryWordCount } = useMemo(() => {
     const primaryWords = primary.trim().split(/\s+/).filter(Boolean);
@@ -53,21 +58,32 @@ export function AboutDescriptionReveal({
   const totalWords = Math.max(words.length, 1);
 
   const { scrollYProgress } = useScroll({
-    target: copyRef,
-    offset: ["start 0.92", "start 0.35"],
+    target: pin ? (sectionRef ?? undefined) : copyRef,
+    offset: pin
+      ? ["start start", "end start"]
+      : ["start 0.92", "start 0.35"],
   });
 
   const [revealProgress, setRevealProgress] = useState(
     () => (reduceMotion ? 1 : 0),
   );
 
+  const mapScrollToReveal = (value: number) => {
+    if (pin) {
+      return segmentScrollProgress(value, 0.14, 0.58);
+    }
+    return value;
+  };
+
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setRevealProgress(reduceMotion ? 1 : value);
+    setRevealProgress(reduceMotion ? 1 : mapScrollToReveal(value));
   });
 
   useEffect(() => {
-    setRevealProgress(reduceMotion ? 1 : scrollYProgress.get());
-  }, [reduceMotion, scrollYProgress]);
+    setRevealProgress(
+      reduceMotion ? 1 : mapScrollToReveal(scrollYProgress.get()),
+    );
+  }, [pin, reduceMotion, scrollYProgress]);
 
   const revealedFloat = revealProgress * totalWords;
   const rightBadgeThreshold = primaryWordCount / totalWords;
@@ -87,20 +103,20 @@ export function AboutDescriptionReveal({
             1,
             Math.max(0, revealedFloat - index),
           );
-          const visual = wordVisualState(wordProgress);
+          const isSecondary = index >= primaryWordCount;
+          const visual = wordVisualState(wordProgress, isSecondary);
 
           return (
             <span key={`${word}-${index}`} className="inline">
               <span
                 className={cn(
-                  visual.kind === "revealed" && "text-[#222e48]",
                   visual.kind === "revealing" &&
                     "bg-gradient-to-r from-[#222e48] via-[#7b4dad] to-[#c9b8dc] bg-clip-text text-transparent",
-                  visual.kind === "hidden" && "text-[#222e48]/22",
+                  (visual.kind === "idle" || visual.kind === "revealed") &&
+                    (isSecondary
+                      ? "text-[#222e48]/40"
+                      : "text-[#222e48]"),
                 )}
-                style={
-                  visual.kind === "hidden" ? { color: HIDDEN_COLOR } : undefined
-                }
               >
                 {word}
               </span>
