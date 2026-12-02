@@ -22,7 +22,8 @@ import {
 } from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
-const SURFACE_RISE_PX = 92;
+/** Emerge scale at center of stat gap (not surfacing from behind). */
+const EMERGE_SCALE_START = 0.22;
 
 type Rect = { top: number; left: number; width: number; height: number };
 
@@ -84,11 +85,11 @@ export function AboutTeamPhotoExpand({
 
   const expand = useTransform(expandLinear, (v) => easeExpand(v));
 
-  const opacity = useTransform(emergeLinear, (v) =>
-    v <= 0 ? 0 : easeExpand(v),
-  );
-  const riseY = useTransform(emerge, [0, 1], [48, 0]);
-  const emergeScale = useTransform(emerge, [0, 1], [0.58, 1]);
+  const opacity = useTransform(emergeLinear, (v) => {
+    if (v <= 0) return 0;
+    return Math.min(1, 0.35 + easeExpand(v) * 0.65);
+  });
+  const emergeScale = useTransform(emerge, [0, 1], [EMERGE_SCALE_START, 1]);
   const scale = useTransform([emergeScale, expand], (values) => {
     const s = typeof values[0] === "number" ? values[0] : 1;
     const ex = typeof values[1] === "number" ? values[1] : 0;
@@ -104,13 +105,11 @@ export function AboutTeamPhotoExpand({
     return { top: r.top, left: r.left, width: r.width, height: r.height };
   };
 
-  const top = useTransform([expand, riseY], (values) => {
-    const t = typeof values[0] === "number" ? values[0] : 0;
-    const ry = typeof values[1] === "number" ? values[1] : 0;
+  const top = useTransform(expand, (t) => {
     const current = readAnchorRect();
     if (t <= 0) {
       expandOriginRef.current = null;
-      return (current?.top ?? 0) + ry;
+      return current?.top ?? 0;
     }
     if (!expandOriginRef.current) {
       expandOriginRef.current = current;
@@ -143,8 +142,8 @@ export function AboutTeamPhotoExpand({
   });
 
   const borderRadius = useTransform(expand, [0, 1], [16, 0]);
-  /** Behind section copy/stats while growing; only on top at full viewport. */
-  const zIndex = useTransform(expand, [0, 0.72, 0.92, 1], [1, 4, 12, 50]);
+  /** Visible in the stat gap while emerging; rises on top near fullscreen. */
+  const zIndex = useTransform(expand, [0, 0.72, 0.92, 1], [16, 18, 28, 50]);
 
   if (reduceMotion) {
     return (
@@ -164,7 +163,7 @@ export function AboutTeamPhotoExpand({
       <div
         ref={anchorRef}
         className={cn(
-          "relative z-10 mx-auto h-[140px] w-full max-w-[300px] shrink-0 xl:max-w-[300px]",
+          "relative z-[15] mx-auto h-[140px] w-full max-w-[300px] shrink-0 xl:max-w-[300px]",
           className,
         )}
         aria-hidden
