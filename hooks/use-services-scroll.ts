@@ -10,14 +10,16 @@ import {
   ACTIVE_INDEX_2,
   ACTIVE_INDEX_3,
   SERVICES_SCROLL_SCRUB,
+  SERVICES_TIMELINE_DURATION,
   T_DUR,
-  T_ENTER_2_AT,
   T_ENTER_3_AT,
   T_EXIT_1_AT,
   T_EXIT_2_AT,
   T_HOLD_3_AT,
   T_HOLD_3_DUR,
 } from "@/lib/home/services-scroll";
+
+const SCROLL_TRIGGER_ID = "services-featured-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,125 +48,187 @@ export function useServicesScroll({
   useEffect(() => {
     if (reduceMotion) return;
 
-    const section = sectionRef.current;
-    const root = rootRef.current;
-    if (!section || !root) return;
+    let disposed = false;
+    let raf = 0;
+    let ctx: gsap.Context | undefined;
+    let mmCleanup: (() => void) | undefined;
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
     const onLenisScroll = () => ScrollTrigger.update();
-    lenis?.on("scroll", onLenisScroll);
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
+    const refreshAll = () => {
+      ScrollTrigger.refresh();
+    };
 
-      mm.add("(min-width: 1024px)", () => {
-        const copy1 = root.querySelector<HTMLElement>(
-          ".services-featured-card__copy--1",
-        );
-        const copy2 = root.querySelector<HTMLElement>(
-          ".services-featured-card__copy--2",
-        );
-        const copy3 = root.querySelector<HTMLElement>(
-          ".services-featured-card__copy--3",
-        );
-        const layerFront = root.querySelector<HTMLElement>(
-          ".stacked-card-preview__layer--front",
-        );
-        const layerMid = root.querySelector<HTMLElement>(
-          ".stacked-card-preview__layer--mid",
-        );
+    const teardown = () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      if (refreshTimer) clearTimeout(refreshTimer);
+      lenis?.off("scroll", onLenisScroll);
+      ScrollTrigger.getById(SCROLL_TRIGGER_ID)?.kill();
+      mmCleanup?.();
+      ctx?.revert();
+      ctx = undefined;
+    };
 
-        if (!copy1 || !copy2 || !copy3 || !layerFront || !layerMid) return;
+    const initWhenReady = () => {
+      if (disposed) return;
 
-        gsap.set(copy1, { autoAlpha: 1, yPercent: 0 });
-        gsap.set([copy2, copy3], { autoAlpha: 0, yPercent: 100 });
-        gsap.set([layerFront, layerMid], { autoAlpha: 1, xPercent: 0 });
+      const section = sectionRef.current;
+      const root = rootRef.current;
+      if (!section || !root) {
+        raf = requestAnimationFrame(initWhenReady);
+        return;
+      }
 
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: SERVICES_SCROLL_SCRUB,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const index = servicesActiveIndexFromProgress(self.progress);
-              onActiveIndexRef.current?.(index);
-            },
-          },
-        });
+      lenis?.on("scroll", onLenisScroll);
 
-        tl.addLabel("exit1", T_EXIT_1_AT)
-          .to(
-            copy1,
-            { yPercent: -100, autoAlpha: 0, duration: T_DUR },
-            "exit1",
-          )
-          .to(
-            layerFront,
-            { xPercent: -100, autoAlpha: 0, duration: T_DUR },
-            "exit1",
+      ctx = gsap.context(() => {
+        const mm = gsap.matchMedia();
+
+        mm.add("(min-width: 1024px)", () => {
+          const copy1 = root.querySelector<HTMLElement>(
+            ".services-featured-card__copy--1",
+          );
+          const copy2 = root.querySelector<HTMLElement>(
+            ".services-featured-card__copy--2",
+          );
+          const copy3 = root.querySelector<HTMLElement>(
+            ".services-featured-card__copy--3",
+          );
+          const layerFront = root.querySelector<HTMLElement>(
+            ".stacked-card-preview__layer--front",
+          );
+          const layerMid = root.querySelector<HTMLElement>(
+            ".stacked-card-preview__layer--mid",
           );
 
-        tl.addLabel("enter2", T_ENTER_2_AT).fromTo(
-          copy2,
-          { yPercent: 100, autoAlpha: 0 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: T_DUR,
-            immediateRender: false,
-          },
-          "enter2",
-        );
+          if (!copy1 || !copy2 || !copy3 || !layerFront || !layerMid) {
+            return undefined;
+          }
 
-        tl.addLabel("exit2", T_EXIT_2_AT)
-          .to(
+          gsap.set(copy1, { autoAlpha: 1, yPercent: 0, clearProps: "transform" });
+          gsap.set(copy2, {
+            autoAlpha: 0,
+            yPercent: 100,
+            visibility: "hidden",
+          });
+          gsap.set(copy3, {
+            autoAlpha: 0,
+            yPercent: 100,
+            visibility: "hidden",
+          });
+          gsap.set([layerFront, layerMid], {
+            autoAlpha: 1,
+            xPercent: 0,
+            clearProps: "transform",
+          });
+
+          const existing = ScrollTrigger.getById(SCROLL_TRIGGER_ID);
+          existing?.kill();
+
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              id: SCROLL_TRIGGER_ID,
+              trigger: section,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: SERVICES_SCROLL_SCRUB,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const index = servicesActiveIndexFromProgress(self.progress);
+                onActiveIndexRef.current?.(index);
+              },
+            },
+          });
+
+          tl.addLabel("beat_1_2", T_EXIT_1_AT)
+            .to(
+              copy1,
+              {
+                yPercent: -100,
+                autoAlpha: 0,
+                duration: T_DUR,
+                overwrite: "auto",
+              },
+              "beat_1_2",
+            )
+            .to(
+              layerFront,
+              { xPercent: -100, autoAlpha: 0, duration: T_DUR },
+              "beat_1_2",
+            )
+            .fromTo(
+              copy2,
+              { yPercent: 100, autoAlpha: 0, visibility: "hidden" },
+              {
+                yPercent: 0,
+                autoAlpha: 1,
+                visibility: "visible",
+                duration: T_DUR,
+                immediateRender: false,
+                overwrite: "auto",
+              },
+              "beat_1_2",
+            );
+
+          tl.addLabel("beat_2_3_exit", T_EXIT_2_AT).fromTo(
             copy2,
+            { yPercent: 0, autoAlpha: 1, visibility: "visible" },
             {
               yPercent: -100,
               autoAlpha: 0,
               duration: T_DUR,
               immediateRender: false,
+              overwrite: "auto",
             },
-            "exit2",
-          )
-          .to(
+            "beat_2_3_exit",
+          );
+          tl.to(
             layerMid,
             { xPercent: 100, autoAlpha: 0, duration: T_DUR },
-            "exit2",
+            "beat_2_3_exit",
           );
 
-        tl.addLabel("enter3", T_ENTER_3_AT).fromTo(
-          copy3,
-          { yPercent: 100, autoAlpha: 0 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: T_DUR,
-            immediateRender: false,
-          },
-          "enter3",
-        );
+          tl.addLabel("enter3", T_ENTER_3_AT).fromTo(
+            copy3,
+            { yPercent: 100, autoAlpha: 0, visibility: "hidden" },
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              visibility: "visible",
+              duration: T_DUR,
+              immediateRender: false,
+              overwrite: "auto",
+            },
+            "enter3",
+          );
 
-        tl.to({}, { duration: T_HOLD_3_DUR }, T_HOLD_3_AT);
+          tl.to({}, { duration: T_HOLD_3_DUR }, T_HOLD_3_AT);
 
-        const refresh = () => ScrollTrigger.refresh();
-        window.addEventListener("resize", refresh, { passive: true });
-        document.fonts?.ready?.then(refresh);
-        requestAnimationFrame(refresh);
+          const onResize = () => refreshAll();
+          window.addEventListener("resize", onResize, { passive: true });
+          document.fonts?.ready?.then(refreshAll);
+          refreshTimer = setTimeout(refreshAll, 150);
+          requestAnimationFrame(refreshAll);
 
-        return () => {
-          window.removeEventListener("resize", refresh);
-        };
-      });
+          return () => {
+            window.removeEventListener("resize", onResize);
+          };
+        });
 
-      return () => mm.revert();
-    }, root);
-
-    return () => {
-      lenis?.off("scroll", onLenisScroll);
-      ctx.revert();
+        mmCleanup = () => mm.revert();
+      }, root);
     };
+
+    initWhenReady();
+
+    return teardown;
   }, [lenis, reduceMotion, rootRef, sectionRef]);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [reduceMotion, SERVICES_TIMELINE_DURATION]);
 }

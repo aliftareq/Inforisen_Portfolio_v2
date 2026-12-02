@@ -7,30 +7,32 @@ export const SERVICES_SCROLL_SCRUB = 1.25;
 /** Duration of every exit / enter tween (copy + paired pic use the same value) */
 export const T_DUR = 0.42;
 
-/** Idle before first exit */
+/** Idle before first beat */
 export const T_HOLD_1 = 0.2;
 
-/** Copy 1 + front pic exit */
+/**
+ * Beat 1→2: copy1 + pic1 out together; copy2 in same beat (pic2/mid revealed as front leaves).
+ */
 export const T_EXIT_1_AT = 0.2;
+export const T_ENTER_2_AT = T_EXIT_1_AT;
 
-/** Copy 2 enters — strictly after exit 1 */
-export const T_ENTER_2_AT = T_EXIT_1_AT + T_DUR;
+/** After copy2 has entered — pause before copy2 + pic2 exit */
+export const T_GAP_AFTER_ENTER = 0.18;
 
-/** Copy 2 + mid pic exit — hold after copy 2 is fully in */
-export const T_EXIT_2_AT = T_ENTER_2_AT + T_DUR + 0.2;
+export const T_EXIT_2_AT = T_EXIT_1_AT + T_DUR + T_GAP_AFTER_ENTER;
 
-/** Copy 3 enters — strictly after exit 2 */
-export const T_ENTER_3_AT = T_EXIT_2_AT + T_DUR;
+/** After copy2 + mid exit — pause before copy3 enters */
+export const T_GAP_BEFORE_ENTER_3 = 0.15;
 
-/** Timeline end — hold 3 pads here */
-export const T_END = T_ENTER_3_AT + T_DUR + 0.4;
+export const T_ENTER_3_AT = T_EXIT_2_AT + T_DUR + T_GAP_BEFORE_ENTER_3;
+
+export const T_HOLD_3_TAIL = 0.45;
+export const T_END = T_ENTER_3_AT + T_DUR + T_HOLD_3_TAIL;
 
 export const SERVICES_TIMELINE_DURATION = T_END;
 
-/** Active index thresholds (ScrollTrigger progress 0..1) */
-export const ACTIVE_INDEX_2 = T_ENTER_2_AT / T_END;
+export const ACTIVE_INDEX_2 = (T_EXIT_1_AT + T_DUR * 0.5) / T_END;
 export const ACTIVE_INDEX_3 = T_ENTER_3_AT / T_END;
 
-/** Hold 3 padding tween */
 export const T_HOLD_3_DUR = T_END - (T_ENTER_3_AT + T_DUR);
 export const T_HOLD_3_AT = T_ENTER_3_AT + T_DUR;

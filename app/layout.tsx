@@ -11,7 +11,6 @@ import { SmoothScrollProvider } from "@/providers/smooth-scroll-provider";
 // (see --font-sans) and Inter is the loaded fallback for non-Apple devices.
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
