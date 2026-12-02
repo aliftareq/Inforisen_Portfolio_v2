@@ -5,6 +5,8 @@
   width: 100%;
   max-width: 433px;
   min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .services-featured-card__copy {
@@ -18,6 +20,7 @@
 @media (min-width: 1024px) {
   .services-featured-card__copy--2,
   .services-featured-card__copy--3 {
+    visibility: hidden;
     opacity: 0;
   }
 }

@@ -11,13 +11,13 @@ import {
   SERVICES_ACTIVE_INDEX_3,
   SERVICES_SCROLL_SCRUB,
   SERVICES_TIMELINE_DURATION,
-  SERVICES_TL_BEAT_DUR,
-  SERVICES_TL_COPY_1_OUT,
-  SERVICES_TL_COPY_2_IN,
-  SERVICES_TL_COPY_2_OUT,
-  SERVICES_TL_COPY_3_IN,
-  SERVICES_TL_HOLD,
+  SERVICES_TL_HOLD_3_AT,
+  SERVICES_TL_HOLD_3_DUR,
   SERVICES_TL_LAYER_BEAT_DUR,
+  SERVICES_TL_TRANS_1_AT,
+  SERVICES_TL_TRANS_1_DUR,
+  SERVICES_TL_TRANS_2_AT,
+  SERVICES_TL_TRANS_2_DUR,
 } from "@/lib/home/services-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -77,9 +77,9 @@ export function useServicesScroll({
 
         if (!copy1 || !copy2 || !copy3 || !layerFront || !layerMid) return;
 
-        gsap.set([copy1], { opacity: 1, yPercent: 0 });
-        gsap.set(copy2, { opacity: 0, yPercent: 100 });
-        gsap.set(copy3, { opacity: 0, yPercent: 120 });
+        gsap.set(copy1, { autoAlpha: 1, yPercent: 0 });
+        gsap.set(copy2, { autoAlpha: 0, yPercent: 100 });
+        gsap.set(copy3, { autoAlpha: 0, yPercent: 100 });
         gsap.set([layerFront, layerMid], { opacity: 1, xPercent: 0 });
 
         const tl = gsap.timeline({
@@ -99,15 +99,23 @@ export function useServicesScroll({
 
         tl.fromTo(
           copy1,
-          { opacity: 1, yPercent: 0 },
-          { opacity: 0, yPercent: -150, duration: SERVICES_TL_BEAT_DUR },
-          SERVICES_TL_COPY_1_OUT,
+          { autoAlpha: 1, yPercent: 0 },
+          {
+            autoAlpha: 0,
+            yPercent: -150,
+            duration: SERVICES_TL_TRANS_1_DUR,
+          },
+          SERVICES_TL_TRANS_1_AT,
         );
         tl.fromTo(
           copy2,
-          { opacity: 0, yPercent: 100 },
-          { opacity: 1, yPercent: 0, duration: SERVICES_TL_BEAT_DUR },
-          SERVICES_TL_COPY_2_IN,
+          { autoAlpha: 0, yPercent: 100 },
+          {
+            autoAlpha: 1,
+            yPercent: 0,
+            duration: SERVICES_TL_TRANS_1_DUR,
+          },
+          SERVICES_TL_TRANS_1_AT,
         );
         tl.fromTo(
           layerFront,
@@ -117,25 +125,29 @@ export function useServicesScroll({
             xPercent: -100,
             duration: SERVICES_TL_LAYER_BEAT_DUR,
           },
-          SERVICES_TL_COPY_1_OUT,
+          SERVICES_TL_TRANS_1_AT,
         );
 
         tl.fromTo(
           copy2,
-          { opacity: 1, yPercent: 0 },
+          { autoAlpha: 1, yPercent: 0 },
           {
-            opacity: 0,
+            autoAlpha: 0,
             yPercent: -150,
-            duration: SERVICES_TL_BEAT_DUR,
+            duration: SERVICES_TL_TRANS_2_DUR,
             immediateRender: false,
           },
-          SERVICES_TL_COPY_2_OUT,
+          SERVICES_TL_TRANS_2_AT,
         );
         tl.fromTo(
           copy3,
-          { opacity: 0, yPercent: 120 },
-          { opacity: 1, yPercent: 0, duration: SERVICES_TL_BEAT_DUR },
-          SERVICES_TL_COPY_3_IN,
+          { autoAlpha: 0, yPercent: 100 },
+          {
+            autoAlpha: 1,
+            yPercent: 0,
+            duration: SERVICES_TL_TRANS_2_DUR,
+          },
+          SERVICES_TL_TRANS_2_AT,
         );
         tl.fromTo(
           layerMid,
@@ -145,10 +157,10 @@ export function useServicesScroll({
             xPercent: 100,
             duration: SERVICES_TL_LAYER_BEAT_DUR,
           },
-          SERVICES_TL_COPY_2_OUT,
+          SERVICES_TL_TRANS_2_AT,
         );
 
-        tl.to({}, { duration: SERVICES_TL_BEAT_DUR }, SERVICES_TL_HOLD);
+        tl.to({}, { duration: SERVICES_TL_HOLD_3_DUR }, SERVICES_TL_HOLD_3_AT);
 
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener("resize", refresh, { passive: true });

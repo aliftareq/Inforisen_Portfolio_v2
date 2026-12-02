@@ -39,20 +39,20 @@ export const servicesData: ServicesData = {
     {
       position: 2,
       total: 3,
-      title: "TODO: Service 2 title",
+      title: "UI/UX & Product Design",
       description:
-        "TODO: Short description for the second service offering.",
-      tags: ["Tag one", "Tag two", "Tag three"],
-      cta: { label: "View Details", href: "/services" },
+        "We craft intuitive interfaces and design systems that improve usability, consistency, and conversion across web and mobile.",
+      tags: ["UI/UX Design", "Design Systems", "Prototyping"],
+      cta: { label: "View Details", href: "/services/ui-ux-design" },
     },
     {
       position: 3,
       total: 3,
-      title: "TODO: Service 3 title",
+      title: "AI-Powered Solutions",
       description:
-        "TODO: Short description for the third service offering.",
-      tags: ["Tag one", "Tag two", "Tag three"],
-      cta: { label: "View Details", href: "/services" },
+        "We build AI chatbots, automation, and smart features integrated into your products to scale support and operations.",
+      tags: ["AI Chatbot", "Automation", "MVP Development"],
+      cta: { label: "View Details", href: "/services/ai-chatbot" },
     },
   ],
   marquee: {
