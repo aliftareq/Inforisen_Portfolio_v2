@@ -2,11 +2,31 @@
 /** Scroll after sticky locks before RECENT WORKS begins (keep near 0 — pin is already long). */
 export const PROJECTS_HEADING_SLIDE_START = 0.01;
 export const PROJECTS_HEADING_SLIDE_END = 0.64;
-/** Brief hold with heading settled before cube */
-export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.04;
+/**
+ * Share of post-depth slide seg where Y reaches layout (lower = faster up).
+ * Also drives when cube rotation may start (see below).
+ */
+export const PROJECTS_HEADING_SLIDE_Y_SPAN = 0.28;
+/** Back→front completes (tiny + deep → full size at camera plane) */
+export const PROJECTS_HEADING_DEPTH_AT = 0.46;
+/** Minimal gap after RECENT WORKS Y settles — then cube spins */
+export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.01;
+
+/** Pin progress when RECENT WORKS Y hits layout (slideY = 1). */
+export function projectsHeadingYSettledPinProgress() {
+  const yDoneSeg =
+    PROJECTS_HEADING_DEPTH_AT +
+    (1 - PROJECTS_HEADING_DEPTH_AT) * PROJECTS_HEADING_SLIDE_Y_SPAN;
+  const seg = Math.min(1, yDoneSeg);
+  return (
+    PROJECTS_HEADING_SLIDE_START +
+    seg * (PROJECTS_HEADING_SLIDE_END - PROJECTS_HEADING_SLIDE_START)
+  );
+}
 
 export const PROJECTS_CUBE_ROTATE_START =
-  PROJECTS_HEADING_SLIDE_END + PROJECTS_HEADING_SETTLE_AFTER_SLIDE;
+  projectsHeadingYSettledPinProgress() +
+  PROJECTS_HEADING_SETTLE_AFTER_SLIDE;
 /**
  * Pin progress after rotation is done (hold face 4). Rotation itself uses px budget below.
  */
@@ -72,9 +92,6 @@ export function projectsHeadingTravelPx() {
   return projectsHeadingSlideOffsetPx();
 }
 
-/** Back→front completes (tiny + deep → full size at camera plane) */
-export const PROJECTS_HEADING_DEPTH_AT = 0.46;
-
 /** <1: appear phase runs a bit faster once it starts */
 export const PROJECTS_HEADING_APPEAR_ACCEL = 0.58;
 
@@ -83,12 +100,6 @@ export const PROJECTS_HEADING_DWELL_END = 0.84;
 export const PROJECTS_HEADING_RISE_START = PROJECTS_HEADING_DWELL_END;
 /** During dwell, ease upward so the pause isn’t stuck at the low appear position */
 export const PROJECTS_HEADING_PRE_LIFT = 0.34;
-
-/**
- * Share of post-depth slide seg where Y reaches layout (lower = faster up).
- * Linear speed inside that window — depth/scale still use eased `rise`.
- */
-export const PROJECTS_HEADING_SLIDE_Y_SPAN = 0.28;
 
 /** Linear Y only — depth/scale still use eased `rise` below */
 export function projectsHeadingSlideYProgress(seg: number) {
