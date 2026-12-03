@@ -21,11 +21,16 @@ export const T_GAP_AFTER_ENTER = 0.18;
 
 export const T_EXIT_2_AT = T_EXIT_1_AT + T_DUR + T_GAP_AFTER_ENTER;
 
-/** Copy3 enters the same beat as copy2 + pic2 exit (mirrors beat 1→2). */
+/** Copy3 enters same beat as copy2 exit (like beat 1→2). */
 export const T_ENTER_3_AT = T_EXIT_2_AT;
 
-/** Extra hold after slide 3 — absorbs removed stagger so pin scroll length stays even */
-export const T_HOLD_3_TAIL = 1.02;
+/**
+ * Extra vertical travel on 2→3 so “View Details” (02) and “03 / 3” don’t stack on each other
+ * while both tweens run together (same duration, wider y lane).
+ */
+export const SERVICES_COPY_CROSS_GAP_Y = 16;
+
+export const T_HOLD_3_TAIL = 0.45;
 export const T_END = T_ENTER_3_AT + T_DUR + T_HOLD_3_TAIL;
 
 export const SERVICES_TIMELINE_DURATION = T_END;

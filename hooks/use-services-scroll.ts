@@ -12,6 +12,7 @@ import {
   SERVICES_SCROLL_SCRUB,
   SERVICES_TIMELINE_DURATION,
   T_DUR,
+  SERVICES_COPY_CROSS_GAP_Y,
   T_EXIT_1_AT,
   T_EXIT_2_AT,
   T_HOLD_3_AT,
@@ -114,7 +115,7 @@ export function useServicesScroll({
           });
           gsap.set(copy3, {
             autoAlpha: 0,
-            yPercent: 100,
+            yPercent: 100 + SERVICES_COPY_CROSS_GAP_Y,
             visibility: "hidden",
           });
           gsap.set([layerFront, layerMid], {
@@ -172,12 +173,14 @@ export function useServicesScroll({
               "beat_1_2",
             );
 
+          const crossY = 100 + SERVICES_COPY_CROSS_GAP_Y;
+
           tl.addLabel("beat_2_3", T_EXIT_2_AT)
             .fromTo(
               copy2,
               { yPercent: 0, autoAlpha: 1, visibility: "visible" },
               {
-                yPercent: -100,
+                yPercent: -crossY,
                 autoAlpha: 0,
                 duration: T_DUR,
                 immediateRender: false,
@@ -192,7 +195,7 @@ export function useServicesScroll({
             )
             .fromTo(
               copy3,
-              { yPercent: 100, autoAlpha: 0, visibility: "hidden" },
+              { yPercent: crossY, autoAlpha: 0, visibility: "hidden" },
               {
                 yPercent: 0,
                 autoAlpha: 1,
