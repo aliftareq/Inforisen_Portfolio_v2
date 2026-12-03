@@ -345,6 +345,7 @@
   background: #eff7ff;
   overflow: hidden;
   margin-inline: auto;
+  container-type: inline-size;
 }
 
 @media (max-width: 639px) {
@@ -380,16 +381,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(84 / 542 * 100%);
+  gap: clamp(28px, calc(56 / 542 * 100cqw), 56px);
   width: calc(416 / 542 * 100%);
   margin: 0 auto;
-  padding-top: calc(40 / 542 * 100%);
+  padding-top: calc(40 / 542 * 100cqw);
   text-align: center;
 }
 
 @media (max-width: 639px) {
   .human-x-ai-explore-card__content {
-    gap: 40px;
+    gap: clamp(28px, 8.5vw, 36px);
     width: 100%;
     padding-top: 0;
   }
