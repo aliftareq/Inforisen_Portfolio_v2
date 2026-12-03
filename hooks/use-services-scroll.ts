@@ -12,7 +12,6 @@ import {
   SERVICES_SCROLL_SCRUB,
   SERVICES_TIMELINE_DURATION,
   T_DUR,
-  T_ENTER_3_AT,
   T_EXIT_1_AT,
   T_EXIT_2_AT,
   T_HOLD_3_AT,
@@ -173,37 +172,37 @@ export function useServicesScroll({
               "beat_1_2",
             );
 
-          tl.addLabel("beat_2_3_exit", T_EXIT_2_AT).fromTo(
-            copy2,
-            { yPercent: 0, autoAlpha: 1, visibility: "visible" },
-            {
-              yPercent: -100,
-              autoAlpha: 0,
-              duration: T_DUR,
-              immediateRender: false,
-              overwrite: "auto",
-            },
-            "beat_2_3_exit",
-          );
-          tl.to(
-            layerMid,
-            { xPercent: 100, autoAlpha: 0, duration: T_DUR },
-            "beat_2_3_exit",
-          );
-
-          tl.addLabel("enter3", T_ENTER_3_AT).fromTo(
-            copy3,
-            { yPercent: 100, autoAlpha: 0, visibility: "hidden" },
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              visibility: "visible",
-              duration: T_DUR,
-              immediateRender: false,
-              overwrite: "auto",
-            },
-            "enter3",
-          );
+          tl.addLabel("beat_2_3", T_EXIT_2_AT)
+            .fromTo(
+              copy2,
+              { yPercent: 0, autoAlpha: 1, visibility: "visible" },
+              {
+                yPercent: -100,
+                autoAlpha: 0,
+                duration: T_DUR,
+                immediateRender: false,
+                overwrite: "auto",
+              },
+              "beat_2_3",
+            )
+            .to(
+              layerMid,
+              { xPercent: 100, autoAlpha: 0, duration: T_DUR },
+              "beat_2_3",
+            )
+            .fromTo(
+              copy3,
+              { yPercent: 100, autoAlpha: 0, visibility: "hidden" },
+              {
+                yPercent: 0,
+                autoAlpha: 1,
+                visibility: "visible",
+                duration: T_DUR,
+                immediateRender: false,
+                overwrite: "auto",
+              },
+              "beat_2_3",
+            );
 
           tl.to({}, { duration: T_HOLD_3_DUR }, T_HOLD_3_AT);
 

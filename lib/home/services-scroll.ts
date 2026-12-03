@@ -21,12 +21,11 @@ export const T_GAP_AFTER_ENTER = 0.18;
 
 export const T_EXIT_2_AT = T_EXIT_1_AT + T_DUR + T_GAP_AFTER_ENTER;
 
-/** After copy2 + mid exit — pause before copy3 enters */
-export const T_GAP_BEFORE_ENTER_3 = 0.15;
+/** Copy3 enters the same beat as copy2 + pic2 exit (mirrors beat 1→2). */
+export const T_ENTER_3_AT = T_EXIT_2_AT;
 
-export const T_ENTER_3_AT = T_EXIT_2_AT + T_DUR + T_GAP_BEFORE_ENTER_3;
-
-export const T_HOLD_3_TAIL = 0.45;
+/** Extra hold after slide 3 — absorbs removed stagger so pin scroll length stays even */
+export const T_HOLD_3_TAIL = 1.02;
 export const T_END = T_ENTER_3_AT + T_DUR + T_HOLD_3_TAIL;
 
 export const SERVICES_TIMELINE_DURATION = T_END;
