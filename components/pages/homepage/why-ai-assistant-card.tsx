@@ -62,9 +62,10 @@ export function WhyChooseAiAssistantCard({
         </div>
 
         <div className="why-ai-assistant-card__rows">
-          {features.map((feature) => {
+          {features.map((feature, index) => {
             const isPrimary = feature.variant === "primary";
             const iconSrc = iconSrcMap[feature.icon];
+            const rowIndex = index + 1;
 
             return (
               <div
@@ -74,8 +75,13 @@ export function WhyChooseAiAssistantCard({
                   isPrimary
                     ? "why-ai-assistant-card__row--primary"
                     : "why-ai-assistant-card__row--secondary",
+                  !isPrimary && `why-ai-assistant-card__row--at-${rowIndex}`,
                 )}
               >
+                {isPrimary ? (
+                  <div className="why-ai-assistant-card__row-shadow" aria-hidden />
+                ) : null}
+
                 <div
                   className={cn(
                     "why-ai-assistant-card__icon-box",
@@ -84,18 +90,40 @@ export function WhyChooseAiAssistantCard({
                       : "why-ai-assistant-card__icon-box--secondary",
                   )}
                 >
-                  <Image
-                    src={iconSrc}
-                    alt=""
-                    width={18}
-                    height={18}
+                  <div
                     className={cn(
-                      "why-ai-assistant-card__icon",
-                      !isPrimary && "why-ai-assistant-card__icon--muted",
+                      "why-ai-assistant-card__icon-glyph",
+                      isPrimary
+                        ? "why-ai-assistant-card__icon-glyph--primary"
+                        : "why-ai-assistant-card__icon-glyph--secondary",
+                      feature.icon === "openlitespeed" &&
+                        "why-ai-assistant-card__icon-glyph--openlitespeed",
                     )}
-                  />
+                  >
+                    <Image
+                      src={iconSrc}
+                      alt=""
+                      width={feature.icon === "nginx" ? 16 : 18}
+                      height={18}
+                      className="why-ai-assistant-card__icon-img"
+                    />
+                    {!isPrimary ? (
+                      <span
+                        className="why-ai-assistant-card__icon-saturate"
+                        aria-hidden
+                      />
+                    ) : null}
+                  </div>
                 </div>
-                <div className="why-ai-assistant-card__row-body">
+
+                <div
+                  className={cn(
+                    "why-ai-assistant-card__row-body",
+                    isPrimary
+                      ? "why-ai-assistant-card__row-body--primary"
+                      : "why-ai-assistant-card__row-body--secondary",
+                  )}
+                >
                   <span
                     className={cn(
                       "why-ai-assistant-card__row-title",
@@ -112,17 +140,29 @@ export function WhyChooseAiAssistantCard({
                     </span>
                   ) : null}
                   {!isPrimary && feature.skeletonWidths ? (
-                    feature.skeletonWidths.map((w, index) => (
-                      <span
-                        key={index}
-                        className="why-ai-assistant-card__skeleton"
-                        style={{
-                          width: `calc(${w} / 245 * 100%)`,
-                        }}
-                      />
-                    ))
+                    <div className="why-ai-assistant-card__skeletons">
+                      {feature.skeletonWidths.map((w, skeletonIndex) => (
+                        <span
+                          key={skeletonIndex}
+                          className="why-ai-assistant-card__skeleton"
+                          style={{
+                            width: `calc(${w} / 352 * 100cqw)`,
+                          }}
+                        />
+                      ))}
+                    </div>
                   ) : null}
                 </div>
+
+                <div
+                  className={cn(
+                    "why-ai-assistant-card__row-ring",
+                    isPrimary
+                      ? "why-ai-assistant-card__row-ring--primary"
+                      : "why-ai-assistant-card__row-ring--secondary",
+                  )}
+                  aria-hidden
+                />
               </div>
             );
           })}
