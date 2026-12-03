@@ -177,7 +177,9 @@
   inset: calc(24.715 * var(--u));
   box-shadow: 0 calc(15.6 * var(--u)) calc(45 * var(--u)) calc(8 * var(--u))
     rgba(22, 135, 255, 0.55);
-  animation: hxa-glow-pulse 2s ease-in-out infinite;
+  animation:
+    hxa-hub-breathe-scale 2s ease-in-out infinite,
+    hxa-glow-fade 2s ease-in-out infinite;
 }
 .human-x-ai-tools-strip__rays {
   inset: 0;
@@ -188,7 +190,9 @@
   overflow: visible;
   pointer-events: none;
   transform-origin: 50% 50%;
-  animation: hxa-rays-ring-inout 2s ease-in-out infinite;
+  animation:
+    hxa-hub-breathe-scale 2s ease-in-out infinite,
+    hxa-rays-fade 2s ease-in-out infinite;
   will-change: transform;
 }
 .human-x-ai-tools-strip__base,
@@ -292,26 +296,32 @@
   animation: none;
 }
 
-@keyframes hxa-glow-pulse {
+@keyframes hxa-hub-breathe-scale {
   0%,
   100% {
-    opacity: 0.8;
     transform: scale(1.05);
   }
   50% {
-    opacity: 0;
     transform: scale(0.96);
   }
 }
 
-@keyframes hxa-rays-ring-inout {
+@keyframes hxa-glow-fade {
   0%,
   100% {
-    transform: scale(1.12);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hxa-rays-fade {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
-    transform: scale(0.76);
     opacity: 0.45;
   }
 }
