@@ -14,20 +14,25 @@
   will-change: transform;
 }
 
+.services-marquee-cluster {
+  pointer-events: auto;
+  cursor: default;
+}
+
 .services-marquee-phrase {
   font-size: clamp(3rem, 8vw, 100px);
   line-height: 1.1;
   font-weight: 510;
   white-space: nowrap;
   color: rgba(192, 192, 192, 0.42);
-  pointer-events: auto;
-  cursor: default;
+  pointer-events: none;
   transition:
     color 0.35s ease,
     background 0.35s ease;
 }
 
-.services-marquee-phrase:hover {
+/* Pair + sparkle: hover anywhere on the cluster tints both phrases */
+.services-marquee-cluster:hover .services-marquee-phrase {
   background-image: linear-gradient(
     90deg,
     #222e48 0%,

@@ -8,52 +8,46 @@ type ServicesMarqueeProps = {
   phrase: string;
   repeatCount: number;
   ideaSparkleSrc: string;
-  marqueeDotSrc: string;
 };
 
 function MarqueeSequence({
   phrase,
   repeatCount,
   ideaSparkleSrc,
-  marqueeDotSrc,
   copyKey,
 }: {
   phrase: string;
   repeatCount: number;
   ideaSparkleSrc: string;
-  marqueeDotSrc: string;
   copyKey: string;
 }) {
+  const clusterCount = Math.max(1, Math.floor(repeatCount / 2));
+
   return (
     <>
-      {Array.from({ length: repeatCount }, (_, index) => (
+      {Array.from({ length: clusterCount }, (_, index) => (
         <span
-          key={`${copyKey}-item-${index}`}
-          className="flex shrink-0 items-center gap-6"
+          key={`${copyKey}-cluster-${index}`}
+          className="services-marquee-cluster flex shrink-0 items-center gap-6"
         >
           <span className="services-marquee-phrase">{phrase}</span>
-          {index < repeatCount - 1 ? (
-            <span className="relative size-[79px] shrink-0">
-              <Image
-                src={ideaSparkleSrc}
-                alt=""
-                width={79}
-                height={79}
-                className="block size-full max-w-none object-contain"
-              />
-            </span>
-          ) : null}
+          <span className="services-marquee-phrase">{phrase}</span>
+          <span className="relative size-[79px] shrink-0">
+            <Image
+              src={ideaSparkleSrc}
+              alt=""
+              width={79}
+              height={79}
+              className="block size-full max-w-none object-contain"
+            />
+          </span>
         </span>
       ))}
-      <span className="relative size-9 shrink-0">
-        <Image
-          src={marqueeDotSrc}
-          alt=""
-          width={36}
-          height={36}
-          className="block size-full max-w-none"
-        />
-      </span>
+      {repeatCount % 2 === 1 ? (
+        <span className="services-marquee-cluster flex shrink-0 items-center gap-6">
+          <span className="services-marquee-phrase">{phrase}</span>
+        </span>
+      ) : null}
     </>
   );
 }
@@ -62,7 +56,6 @@ export function ServicesMarquee({
   phrase,
   repeatCount,
   ideaSparkleSrc,
-  marqueeDotSrc,
 }: ServicesMarqueeProps) {
   return (
     <div className="services-marquee pb-2">
@@ -73,7 +66,6 @@ export function ServicesMarquee({
             phrase={phrase}
             repeatCount={repeatCount}
             ideaSparkleSrc={ideaSparkleSrc}
-            marqueeDotSrc={marqueeDotSrc}
           />
         </div>
         <div className="flex shrink-0 items-center gap-6" aria-hidden>
@@ -82,7 +74,6 @@ export function ServicesMarquee({
             phrase={phrase}
             repeatCount={repeatCount}
             ideaSparkleSrc={ideaSparkleSrc}
-            marqueeDotSrc={marqueeDotSrc}
           />
         </div>
       </div>

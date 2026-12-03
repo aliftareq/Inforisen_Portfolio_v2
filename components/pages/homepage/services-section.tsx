@@ -69,7 +69,6 @@ export function ServicesSection({ className }: ServicesSectionProps) {
         phrase={marquee.phrase}
         repeatCount={marquee.repeatCount}
         ideaSparkleSrc={assets.ideaSparkle}
-        marqueeDotSrc={assets.marqueeDot}
       />
 
       <div className="info_container flex w-full min-w-0 flex-col items-center overflow-x-clip pb-[100px] pt-12">
