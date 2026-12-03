@@ -161,17 +161,30 @@ export function HumanXAiToolsStrip({ className }: HumanXAiToolsStripProps) {
       </div>
 
       <div className="human-x-ai-tools-strip__hub" aria-hidden>
-        <div className="human-x-ai-tools-strip__hub-backdrop" />
+        <div className="human-x-ai-tools-strip__backdrop" />
         <div className="human-x-ai-tools-strip__glow" />
-        <Image
-          src={assets.hubChrome}
-          alt=""
-          width={462}
-          height={462}
-          loading="eager"
-          unoptimized
-          className="human-x-ai-tools-strip__hub-chrome"
+        <svg
+          className="human-x-ai-tools-strip__rays"
+          viewBox="0 0 154 154"
           aria-hidden
+        >
+          <circle
+            cx="77"
+            cy="77"
+            r="68.3515"
+            fill="none"
+            stroke="#dfe0e4"
+            strokeWidth="17.297"
+            strokeDasharray="0.558 3.348"
+          />
+        </svg>
+        <div className="human-x-ai-tools-strip__base" />
+        <div className="human-x-ai-tools-strip__mid" />
+        <div className="human-x-ai-tools-strip__core" />
+        <img
+          className="human-x-ai-tools-strip__mark"
+          alt=""
+          src={assets.hubMark}
         />
       </div>
     </div>
