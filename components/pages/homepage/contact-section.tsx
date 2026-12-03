@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { ContactSectionBackgroundVideo } from "@/components/pages/homepage/contact-section-background-video";
 import { ContactForm } from "@/components/pages/homepage/contact-form";
 import { LinkTo } from "@/components/shared/link-to";
 import { contactData } from "@/data/home/contact";
@@ -18,17 +19,11 @@ export function ContactSection({ className }: ContactSectionProps) {
       className={cn("relative w-full overflow-hidden text-white", className)}
       aria-labelledby="contact-section-title"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[#050b14]" aria-hidden>
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-cover object-center"
-        >
-          <source src={assets.sectionBgVideo} type="video/mp4" />
-        </video>
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#050b14]"
+        aria-hidden
+      >
+        <ContactSectionBackgroundVideo src={assets.sectionBgVideo} />
       </div>
 
       <div className="info_container relative z-10 flex min-h-[820px] w-full min-w-0 flex-col justify-center gap-12 overflow-x-clip py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:py-[78px]">
