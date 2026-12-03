@@ -84,6 +84,21 @@ export const PROJECTS_HEADING_RISE_START = PROJECTS_HEADING_DWELL_END;
 /** During dwell, ease upward so the pause isn’t stuck at the low appear position */
 export const PROJECTS_HEADING_PRE_LIFT = 0.34;
 
+/**
+ * Share of post-depth slide seg where Y reaches layout (lower = faster up).
+ * Linear speed inside that window — depth/scale still use eased `rise`.
+ */
+export const PROJECTS_HEADING_SLIDE_Y_SPAN = 0.28;
+
+/** Linear Y only — depth/scale still use eased `rise` below */
+export function projectsHeadingSlideYProgress(seg: number) {
+  if (seg <= PROJECTS_HEADING_DEPTH_AT) return 0;
+  const riseWindow = Math.max(1e-6, 1 - PROJECTS_HEADING_DEPTH_AT);
+  const yRun = riseWindow * PROJECTS_HEADING_SLIDE_Y_SPAN;
+  const t = (seg - PROJECTS_HEADING_DEPTH_AT) / yRun;
+  return Math.min(1, Math.max(0, t));
+}
+
 /** @deprecated Use PROJECTS_HEADING_DEPTH_AT */
 export const PROJECTS_HEADING_VISIBILITY_AT = PROJECTS_HEADING_DEPTH_AT;
 
@@ -195,8 +210,10 @@ export function projectsHeadingMotion(
 
   const appear = Math.min(1, Math.pow(towardCamera, 0.82));
 
+  const slideY = projectsHeadingSlideYProgress(seg);
+
   return {
-    y: slideFrom * (1 - rise),
+    y: slideFrom * (1 - slideY),
     z,
     opacity: appear,
     blurPx: (1 - towardCamera) * 4,
