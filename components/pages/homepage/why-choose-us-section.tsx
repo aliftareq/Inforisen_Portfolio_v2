@@ -6,6 +6,7 @@ import {
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
 import { WhyChooseAiAssistantCard } from "@/components/pages/homepage/why-ai-assistant-card";
+import { WhyChooseLiveSupportCard } from "@/components/pages/homepage/why-live-support-card";
 import { WhyChooseTechStackCard } from "@/components/pages/homepage/why-choose-tech-stack-card";
 import { whyChooseUsData } from "@/data/home/why-choose-us";
 import { cn } from "@/lib/utils";
@@ -85,14 +86,7 @@ export function WhyChooseUsSection({ className }: WhyChooseUsSectionProps) {
         {/* 26086:32293 — bento: 583 + 16 + 717 within 1320 */}
         <div className="flex w-full min-w-0 flex-col items-stretch gap-4 lg:flex-row lg:items-start">
           <div className="relative w-full min-w-0 shrink-0 overflow-hidden rounded-[24px] border border-[#e9f1ff] bg-white lg:h-[649px] lg:w-[583px] lg:max-w-[583px]">
-            <Image
-              src={assets.cardLiveSupport}
-              alt="Live support chat on mobile"
-              width={583}
-              height={649}
-              className="h-full w-full object-cover object-top"
-              sizes="(max-width: 1024px) 100vw, 583px"
-            />
+            <WhyChooseLiveSupportCard className="size-full max-w-none" />
           </div>
 
           <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:h-[649px] lg:max-w-[717px] lg:justify-between">
