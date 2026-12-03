@@ -57,89 +57,63 @@
   object-position: center;
 }
 
+/* --- Feature list (cqw = card width) --- */
+
 .why-ai-assistant-card__rows {
   position: absolute;
   z-index: 2;
   inset: 0;
   overflow: visible;
+  pointer-events: auto;
+}
+
+.why-ai-assistant-card__list-highlight {
+  position: absolute;
+  z-index: 0;
+  left: 50.568cqw;
+  width: 72.67cqw;
+  height: 13.69cqw;
+  border-radius: 12.416px;
   pointer-events: none;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    0 1.774px 5.321px rgba(35, 38, 44, 0.06),
+    0 15.963px 30.153px -15.963px rgba(35, 38, 44, 0.45);
+  transition: top 600ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .why-ai-assistant-card__row {
   position: absolute;
-  left: calc(178 / 352 * 100%);
+  z-index: 1;
+  left: 50.568cqw;
+  right: auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
+  width: 69.54cqw;
+  height: 13.1cqw;
+  gap: 2.52cqw;
+  padding: 0 3.527cqw 0 3.023cqw;
   border-radius: 12.416px;
-}
-
-.why-ai-assistant-card__row--primary {
-  top: calc(79.86 / 354 * 100%);
-  right: calc(-81.79 / 352 * 100%);
-  height: calc(48.192 / 354 * 100%);
-  gap: calc(9.268 / 352 * 100%);
-  padding-left: calc(11.121 / 352 * 100%);
-  padding-right: calc(12.975 / 352 * 100%);
-  background: rgba(255, 255, 255, 0.97);
-}
-
-.why-ai-assistant-card__row--secondary {
-  right: calc(-70.77 / 352 * 100%);
-  height: calc(46.117 / 354 * 100%);
-  gap: calc(8.869 / 352 * 100%);
-  padding-left: calc(10.642 / 352 * 100%);
-  padding-right: calc(12.416 / 352 * 100%);
   background: rgba(255, 255, 255, 0.72);
   box-shadow: 0 0.887px 1.774px rgba(35, 38, 44, 0.05);
+  transition:
+    width 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    height 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    gap 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    padding 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    box-shadow 600ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.why-ai-assistant-card__row--secondary.why-ai-assistant-card__row--at-2 {
-  top: calc(134.11 / 354 * 100%);
-}
-
-.why-ai-assistant-card__row--secondary.why-ai-assistant-card__row--at-3 {
-  top: calc(187.32 / 354 * 100%);
-}
-
-.why-ai-assistant-card__row--secondary.why-ai-assistant-card__row--at-4 {
-  top: calc(240.54 / 354 * 100%);
-}
-
-.why-ai-assistant-card__row--secondary.why-ai-assistant-card__row--at-5 {
-  top: calc(293.75 / 354 * 100%);
-}
-
-.why-ai-assistant-card__row-shadow {
-  position: absolute;
-  inset: 0;
-  border-radius: 12.416px;
-  pointer-events: none;
-  box-shadow:
-    0 1.774px 5.321px rgba(35, 38, 44, 0.06),
-    0 15.963px 30.153px -15.963px rgba(35, 38, 44, 0.45);
-}
-
-.why-ai-assistant-card__row-ring {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  border-radius: 6.208px;
-}
-
-.why-ai-assistant-card__row-ring--primary {
-  left: calc((229.84 - 178) / 255.79 * 100%);
-  width: calc(12.975 / 352 * 100cqw);
-  height: calc(12.975 / 352 * 100cqw);
-  border-radius: 6.492px;
-  box-shadow: inset 0 0 0 calc(3.547 / 352 * 100cqw) #1570ef;
-}
-
-.why-ai-assistant-card__row-ring--secondary {
-  left: calc((219.94 - 178) / 244.77 * 100%);
-  width: calc(12.416 / 352 * 100cqw);
-  height: calc(12.416 / 352 * 100cqw);
-  box-shadow: inset 0 0 0 1.33px #bcc1cc;
+.why-ai-assistant-card__row--active {
+  z-index: 2;
+  width: 72.67cqw;
+  height: 13.69cqw;
+  gap: 2.633cqw;
+  padding: 0 3.686cqw 0 3.159cqw;
+  background: rgba(255, 255, 255, 0);
+  box-shadow: none;
 }
 
 .why-ai-assistant-card__icon-box {
@@ -149,43 +123,38 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  width: 8.566cqw;
+  height: 8.566cqw;
   border-radius: 7.982px;
   background: #f6f7f9;
+  transition:
+    width 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    height 600ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.why-ai-assistant-card__icon-box--primary {
-  width: calc(31.51 / 352 * 100cqw);
-  height: calc(31.51 / 352 * 100cqw);
-  padding-top: calc(6.483 / 352 * 100cqw);
-  padding-bottom: calc(6.492 / 352 * 100cqw);
-}
-
-.why-ai-assistant-card__icon-box--secondary {
-  width: calc(30.153 / 352 * 100cqw);
-  height: calc(30.153 / 352 * 100cqw);
-  padding-top: calc(6.208 / 352 * 100cqw);
-  padding-bottom: calc(6.208 / 352 * 100cqw);
+.why-ai-assistant-card__row--active .why-ai-assistant-card__icon-box {
+  width: 8.952cqw;
+  height: 8.952cqw;
 }
 
 .why-ai-assistant-card__icon-glyph {
   position: relative;
   display: block;
   flex-shrink: 0;
-}
-
-.why-ai-assistant-card__icon-glyph--primary {
-  width: calc(16.237 / 352 * 100cqw);
-  height: calc(18.535 / 352 * 100cqw);
-}
-
-.why-ai-assistant-card__icon-glyph--secondary {
-  width: calc(17.737 / 352 * 100cqw);
-  height: calc(17.737 / 352 * 100cqw);
+  width: 5.039cqw;
+  height: 5.039cqw;
   opacity: 0.7;
+  transition: opacity 600ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.why-ai-assistant-card__icon-glyph--secondary.why-ai-assistant-card__icon-glyph--openlitespeed {
+.why-ai-assistant-card__icon-glyph--openlitespeed {
   overflow: hidden;
+}
+
+.why-ai-assistant-card__row--active .why-ai-assistant-card__icon-glyph {
+  width: 4.613cqw;
+  height: 5.266cqw;
+  opacity: 1;
 }
 
 .why-ai-assistant-card__icon-img {
@@ -201,69 +170,97 @@
   background: #fff;
   mix-blend-mode: saturation;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.why-ai-assistant-card__row--active .why-ai-assistant-card__icon-saturate {
+  opacity: 0;
 }
 
 .why-ai-assistant-card__row-body {
   position: relative;
-  z-index: 1;
-  flex: 1;
-  min-width: 0;
+  flex: none;
+  width: 45.85cqw;
+  height: 9.9cqw;
+  transition:
+    width 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    height 600ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.why-ai-assistant-card__row-body--primary {
-  height: calc(36.423 / 354 * 100%);
-  flex: none;
-  width: calc(168.671 / 352 * 100%);
-}
-
-.why-ai-assistant-card__row-body--secondary {
-  height: calc(34.854 / 354 * 100%);
-  flex: none;
-  width: calc(161.408 / 352 * 100%);
+.why-ai-assistant-card__row--active .why-ai-assistant-card__row-body {
+  width: 47.92cqw;
+  height: 10.35cqw;
 }
 
 .why-ai-assistant-card__row-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
   font-family: var(--font-inter), Inter, sans-serif;
-  font-size: clamp(9px, calc(11 / 352 * 100cqw), 11px);
+  font-size: 3.125cqw;
   font-weight: 600;
   line-height: 1.5;
+  color: #23262c;
   white-space: nowrap;
 }
 
-.why-ai-assistant-card__row-title--primary {
+.why-ai-assistant-card__row--active .why-ai-assistant-card__row-title {
   color: #222e48;
-}
-
-.why-ai-assistant-card__row-title--secondary {
-  color: #23262c;
 }
 
 .why-ai-assistant-card__row-subtitle {
   position: absolute;
-  top: calc(17.89 / 36.423 * 100%);
+  top: 5.08cqw;
   left: 0;
   right: 0;
   overflow: hidden;
   font-family: var(--font-inter), Inter, sans-serif;
-  font-size: clamp(9px, calc(10.199 / 352 * 100cqw), 10.199px);
-  line-height: calc(13.762 / 10.199);
+  font-size: 2.898cqw;
+  line-height: 1.35;
   color: #6a707e;
   white-space: nowrap;
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.why-ai-assistant-card__row--active .why-ai-assistant-card__row-subtitle {
+  opacity: 1;
 }
 
 .why-ai-assistant-card__skeletons {
   position: absolute;
-  top: calc(17.12 / 34.854 * 100%);
+  top: 4.86cqw;
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(3.547 / 352 * 100cqw);
+  gap: 1.008cqw;
+  opacity: 1;
+  transition: opacity 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.why-ai-assistant-card__row--active .why-ai-assistant-card__skeletons {
+  opacity: 0;
 }
 
 .why-ai-assistant-card__skeleton {
-  height: calc(3.547 / 352 * 100cqw);
-  min-height: 3px;
+  height: 1.008cqw;
   border-radius: 1.774px;
   background: #e5e8eb;
+}
+
+.why-ai-assistant-card--static-list .why-ai-assistant-card__row {
+  transition: none;
+}
+
+.why-ai-assistant-card--static-list .why-ai-assistant-card__list-highlight,
+.why-ai-assistant-card--static-list .why-ai-assistant-card__icon-box,
+.why-ai-assistant-card--static-list .why-ai-assistant-card__icon-glyph,
+.why-ai-assistant-card--static-list .why-ai-assistant-card__icon-saturate,
+.why-ai-assistant-card--static-list .why-ai-assistant-card__row-body,
+.why-ai-assistant-card--static-list .why-ai-assistant-card__row-subtitle,
+.why-ai-assistant-card--static-list .why-ai-assistant-card__skeletons {
+  transition: none;
 }
