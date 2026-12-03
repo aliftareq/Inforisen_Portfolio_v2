@@ -1,4 +1,4 @@
-/* Services — “Got an Idea” marquee (RTL scroll + hover gradient) */
+/* Services — “Got an Idea” marquee (RTL scroll + phrase/sparkle hover) */
 
 .services-marquee {
   width: 100%;
@@ -14,25 +14,40 @@
   will-change: transform;
 }
 
-.services-marquee-cluster {
-  pointer-events: auto;
-  cursor: default;
-}
-
 .services-marquee-phrase {
   font-size: clamp(3rem, 8vw, 100px);
   line-height: 1.1;
   font-weight: 510;
   white-space: nowrap;
   color: rgba(192, 192, 192, 0.42);
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: default;
   transition:
     color 0.35s ease,
     background 0.35s ease;
 }
 
-/* Pair + sparkle: hover anywhere on the cluster tints both phrases */
-.services-marquee-cluster:hover .services-marquee-phrase {
+.services-marquee-sparkle__img {
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+@keyframes services-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Shared gradient text */
+.services-marquee-cluster:has(.services-marquee-phrase--lead:hover)
+  .services-marquee-phrase--lead,
+.services-marquee-cluster:has(.services-marquee-phrase--trail:hover)
+  .services-marquee-phrase--trail {
   background-image: linear-gradient(
     90deg,
     #222e48 0%,
@@ -48,13 +63,18 @@
   -webkit-text-fill-color: transparent;
 }
 
-@keyframes services-marquee-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+/* Hovered phrase + the sparkle immediately before it (pair icon between the two lines) */
+.services-marquee-cluster:has(.services-marquee-phrase--trail:hover)
+  .services-marquee-sparkle--pair
+  .services-marquee-sparkle__img,
+.services-marquee-cluster:has(.services-marquee-phrase--lead:hover)
+  .services-marquee-sparkle--pair
+  .services-marquee-sparkle__img {
+  opacity: 1;
+  transform: scale(1.04);
+  filter: saturate(1.45) brightness(1.15)
+    drop-shadow(0 0 10px rgba(22, 135, 255, 0.55))
+    drop-shadow(0 0 22px rgba(165, 216, 255, 0.45));
 }
 
 @media (prefers-reduced-motion: reduce) {

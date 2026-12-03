@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 
+import { cn } from "@/lib/utils";
 import "@/styles/services-marquee.css";
 
 type ServicesMarqueeProps = {
@@ -9,6 +10,61 @@ type ServicesMarqueeProps = {
   repeatCount: number;
   ideaSparkleSrc: string;
 };
+
+function MarqueeSparkle({
+  src,
+  className,
+}: {
+  src: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "services-marquee-sparkle relative size-[79px] shrink-0",
+        className,
+      )}
+    >
+      <Image
+        src={src}
+        alt=""
+        width={79}
+        height={79}
+        className="services-marquee-sparkle__img block size-full max-w-none object-contain"
+      />
+    </span>
+  );
+}
+
+function MarqueePairCluster({
+  phrase,
+  ideaSparkleSrc,
+  copyKey,
+  index,
+}: {
+  phrase: string;
+  ideaSparkleSrc: string;
+  copyKey: string;
+  index: number;
+}) {
+  return (
+    <span
+      key={`${copyKey}-pair-${index}`}
+      className="services-marquee-cluster flex shrink-0 items-center gap-6"
+    >
+      <span className="services-marquee-phrase services-marquee-phrase--lead">
+        {phrase}
+      </span>
+      <MarqueeSparkle
+        src={ideaSparkleSrc}
+        className="services-marquee-sparkle--pair"
+      />
+      <span className="services-marquee-phrase services-marquee-phrase--trail">
+        {phrase}
+      </span>
+    </span>
+  );
+}
 
 function MarqueeSequence({
   phrase,
@@ -27,25 +83,26 @@ function MarqueeSequence({
     <>
       {Array.from({ length: clusterCount }, (_, index) => (
         <span
-          key={`${copyKey}-cluster-${index}`}
-          className="services-marquee-cluster flex shrink-0 items-center gap-6"
+          key={`${copyKey}-block-${index}`}
+          className="flex shrink-0 items-center gap-6"
         >
-          <span className="services-marquee-phrase">{phrase}</span>
-          <span className="services-marquee-phrase">{phrase}</span>
-          <span className="relative size-[79px] shrink-0">
-            <Image
-              src={ideaSparkleSrc}
-              alt=""
-              width={79}
-              height={79}
-              className="block size-full max-w-none object-contain"
-            />
-          </span>
+          <MarqueePairCluster
+            phrase={phrase}
+            ideaSparkleSrc={ideaSparkleSrc}
+            copyKey={copyKey}
+            index={index}
+          />
+          <MarqueeSparkle
+            src={ideaSparkleSrc}
+            className="services-marquee-sparkle--gap"
+          />
         </span>
       ))}
       {repeatCount % 2 === 1 ? (
         <span className="services-marquee-cluster flex shrink-0 items-center gap-6">
-          <span className="services-marquee-phrase">{phrase}</span>
+          <span className="services-marquee-phrase services-marquee-phrase--lead">
+            {phrase}
+          </span>
         </span>
       ) : null}
     </>
