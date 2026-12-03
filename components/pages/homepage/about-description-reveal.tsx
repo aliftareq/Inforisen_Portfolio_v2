@@ -26,7 +26,8 @@ type AboutDescriptionRevealProps = {
 };
 
 const TRAIL_WORDS = 6;
-const PIN_SCROLL_START = 0.14;
+/** ~1% pin runway after sticky — then word reveal */
+const PIN_SCROLL_START = 0.01;
 /** Copy finishes ~50% of section pin; CTA + stats use the rest before sticky exits. */
 const PIN_SCROLL_END = 0.5;
 
