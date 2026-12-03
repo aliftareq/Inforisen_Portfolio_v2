@@ -1,0 +1,48 @@
+.orbital-stack-stage {
+  border-radius: 16px;
+}
+
+.orbital-stack-circle {
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.orbital-stack-circle--inactive {
+  border: 0.5px solid #f3f4f5;
+  background: rgba(255, 255, 255, 0.77);
+}
+
+.orbital-stack-circle--mid {
+  box-shadow: inset 0 0 10px 2.5px rgba(209, 228, 255, 0.12);
+}
+
+.orbital-stack-circle--large {
+  box-shadow: inset 0 0 10px 2.5px rgba(209, 228, 255, 0.24);
+}
+
+.orbital-stack-circle--active {
+  border: none;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.orbital-stack-glyph {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.orbital-stack-brand-inner .orbital-stack-glyph {
+  width: 25.5px;
+  height: 23.6px;
+}

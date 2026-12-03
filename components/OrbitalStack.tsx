@@ -7,12 +7,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ORBITAL_STACK_GEOMETRY,
   ORBITAL_STACK_SLOT_ANGLES,
+  ORBITAL_STACK_SLOT_CIRCLE,
+  ORBITAL_STACK_SLOT_ICON_BOX,
+  ORBITAL_STACK_SLOT_RADIUS,
   ORBITAL_STACK_TIMING,
   orbitalStackBrandSrc,
   orbitalStackItems,
+  type OrbitalStackIconBox,
   type OrbitalStackItemConfig,
 } from "@/data/home/orbital-stack";
 import { cn } from "@/lib/utils";
+
+import "@/styles/orbital-stack.css";
 
 const SLOT_COUNT = ORBITAL_STACK_SLOT_ANGLES.length;
 const { activeSlotIndex } = ORBITAL_STACK_GEOMETRY;
@@ -52,32 +58,44 @@ function roundCoord(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-function positionFromAngle(angleDeg: number) {
+function resolveIconBox(box: OrbitalStackIconBox): { width: number; height: number } {
+  return typeof box === "number" ? { width: box, height: box } : box;
+}
+
+function iconBoxLerp(
+  fromSlot: number,
+  toSlot: number,
+  t: number,
+): { width: number; height: number } {
+  const from = resolveIconBox(ORBITAL_STACK_SLOT_ICON_BOX[fromSlot]!);
+  const to = resolveIconBox(ORBITAL_STACK_SLOT_ICON_BOX[toSlot]!);
+  return {
+    width: roundCoord(lerp(from.width, to.width, t)),
+    height: roundCoord(lerp(from.height, to.height, t)),
+  };
+}
+
+function radiusForSlot(slot: number): number {
+  return ORBITAL_STACK_SLOT_RADIUS[slot] ?? ORBITAL_STACK_GEOMETRY.orbitRadiusDefault;
+}
+
+function positionFromAngle(angleDeg: number, radius: number) {
   const rad = (angleDeg * Math.PI) / 180;
   return {
     x: roundCoord(
-      ORBITAL_STACK_GEOMETRY.orbitCenterX +
-        ORBITAL_STACK_GEOMETRY.orbitRadius * Math.cos(rad),
+      ORBITAL_STACK_GEOMETRY.orbitCenterX + radius * Math.cos(rad),
     ),
     y: roundCoord(
-      ORBITAL_STACK_GEOMETRY.orbitCenterY +
-        ORBITAL_STACK_GEOMETRY.orbitRadius * Math.sin(rad),
+      ORBITAL_STACK_GEOMETRY.orbitCenterY + radius * Math.sin(rad),
     ),
   };
 }
 
-function diameterForSlot(slot: number): number {
-  return slot === activeSlotIndex ? 58 : 34;
-}
-
-function opacityForSlot(slot: number): number {
-  if (slot === activeSlotIndex) return 1;
-  if (slot === 0 || slot === SLOT_COUNT - 1) return 0.4;
-  return 0.85;
-}
-
-function iconScaleForSlot(slot: number): number {
-  return slot === activeSlotIndex ? 1.6 : 1;
+function circleTier(circle: number): "inactive" | "mid" | "large" | "active" {
+  if (circle >= 57.5) return "active";
+  if (circle >= 39) return "large";
+  if (circle >= 35) return "mid";
+  return "inactive";
 }
 
 function interpolateSlotState(
@@ -89,62 +107,73 @@ function interpolateSlotState(
   const toSlot = fromSlot === 0 ? SLOT_COUNT - 1 : fromSlot - 1;
 
   let angle: number;
-  let opacity: number;
+  let opacity = 1;
+
+  const fromRadius = radiusForSlot(fromSlot);
+  const toRadius = radiusForSlot(toSlot);
 
   if (wrapping && fromSlot === 0) {
     if (p < 0.45) {
       const local = p / 0.45;
       angle = lerp(ORBITAL_STACK_SLOT_ANGLES[0], WRAP_EXIT_ANGLE, local);
-      opacity = lerp(opacityForSlot(0), 0, local);
+      opacity = lerp(1, 0, local);
     } else {
-      const local = (p - 0.45) / 0.55;
       angle = ORBITAL_STACK_SLOT_ANGLES[SLOT_COUNT - 1];
-      opacity = lerp(0, opacityForSlot(SLOT_COUNT - 1), local);
+      opacity = lerp(0, 1, (p - 0.45) / 0.55);
     }
   } else {
     angle = lerp(ORBITAL_STACK_SLOT_ANGLES[fromSlot], ORBITAL_STACK_SLOT_ANGLES[toSlot], p);
-    opacity = lerp(opacityForSlot(fromSlot), opacityForSlot(toSlot), p);
   }
 
-  const virtualSlot = wrapping && fromSlot === 0 && p < 0.45
-    ? 0
-  : wrapping && fromSlot === 0
-    ? SLOT_COUNT - 1
-    : lerp(fromSlot, toSlot, p);
+  const virtualSlot =
+    wrapping && fromSlot === 0 && p < 0.45
+      ? 0
+      : wrapping && fromSlot === 0
+        ? SLOT_COUNT - 1
+        : lerp(fromSlot, toSlot, p);
 
-  const diameter = lerp(
-    diameterForSlot(fromSlot),
-    diameterForSlot(toSlot),
-    wrapping && fromSlot === 0 && p < 0.45 ? 0 : p,
-  );
-  const iconScale = lerp(
-    iconScaleForSlot(fromSlot),
-    iconScaleForSlot(toSlot),
-    wrapping && fromSlot === 0 && p < 0.45 ? 0 : p,
-  );
+  const radius = wrapping && fromSlot === 0 && p < 0.45
+    ? fromRadius
+    : lerp(fromRadius, toRadius, p);
 
-  const { x, y } = positionFromAngle(angle);
+  const circle =
+    wrapping && fromSlot === 0 && p < 0.45
+      ? ORBITAL_STACK_SLOT_CIRCLE[fromSlot]
+      : lerp(ORBITAL_STACK_SLOT_CIRCLE[fromSlot], ORBITAL_STACK_SLOT_CIRCLE[toSlot], p);
+
+  const iconBox =
+    wrapping && fromSlot === 0 && p < 0.45
+      ? resolveIconBox(ORBITAL_STACK_SLOT_ICON_BOX[fromSlot]!)
+      : iconBoxLerp(fromSlot, toSlot, p);
+
+  const { x, y } = positionFromAngle(angle, radius);
+
+  const isActive =
+    virtualSlot >= activeSlotIndex - 0.2 && virtualSlot <= activeSlotIndex + 0.2;
 
   return {
     x,
     y,
     opacity,
-    diameter: roundCoord(diameter),
-    iconScale: roundCoord(iconScale),
-    zIndex: Math.round(virtualSlot === activeSlotIndex ? 30 : 10 + virtualSlot),
-    isActive: virtualSlot >= activeSlotIndex - 0.25 && virtualSlot <= activeSlotIndex + 0.25,
+    circle: roundCoord(circle),
+    iconBox,
+    zIndex: isActive ? 50 : Math.round(12 + virtualSlot),
+    isActive,
   };
 }
 
 function settledSlotState(slot: number) {
-  const { x, y } = positionFromAngle(ORBITAL_STACK_SLOT_ANGLES[slot]);
+  const { x, y } = positionFromAngle(
+    ORBITAL_STACK_SLOT_ANGLES[slot],
+    radiusForSlot(slot),
+  );
   return {
     x,
     y,
-    opacity: opacityForSlot(slot),
-    diameter: diameterForSlot(slot),
-    iconScale: iconScaleForSlot(slot),
-    zIndex: slot === activeSlotIndex ? 30 : 10 + slot,
+    opacity: 1,
+    circle: ORBITAL_STACK_SLOT_CIRCLE[slot],
+    iconBox: resolveIconBox(ORBITAL_STACK_SLOT_ICON_BOX[slot]!),
+    zIndex: slot === activeSlotIndex ? 50 : 12 + slot,
     isActive: slot === activeSlotIndex,
   };
 }
@@ -165,62 +194,72 @@ function OrbitalStackIcon({
   progress,
 }: OrbitalStackIconProps) {
   const wrapping = moving && fromSlot === 0;
-  const style = moving && fromSlot !== null
-    ? interpolateSlotState(fromSlot, progress, wrapping)
-    : settledSlotState(currentSlot);
+  const style =
+    moving && fromSlot !== null
+      ? interpolateSlotState(fromSlot, progress, wrapping)
+      : settledSlotState(currentSlot);
 
   const pct = (n: number, total: number) => `${(n / total) * 100}%`;
+  const tier = circleTier(style.circle);
 
-  const shadow = style.isActive
-    ? "0px 4px 12px rgba(22, 135, 255, 0.22)"
-    : "0px 2px 4px rgba(0, 0, 0, 0.08)";
-
-  const glyphSize = Math.round(style.diameter * 0.42 * style.iconScale);
+  const iconWidthPct = `${(style.iconBox.width / style.circle) * 100}%`;
+  const iconHeightPct = `${(style.iconBox.height / style.circle) * 100}%`;
 
   return (
     <div
-      className="pointer-events-none absolute flex items-center justify-center"
+      className="pointer-events-none absolute"
       role="img"
       aria-label={item.label}
       style={{
         left: pct(style.x, ORBITAL_STACK_GEOMETRY.width),
         top: pct(style.y, ORBITAL_STACK_GEOMETRY.height),
-        width: pct(style.diameter, ORBITAL_STACK_GEOMETRY.width),
-        height: pct(style.diameter, ORBITAL_STACK_GEOMETRY.height),
+        width: pct(style.circle, ORBITAL_STACK_GEOMETRY.width),
+        height: pct(style.circle, ORBITAL_STACK_GEOMETRY.width),
         opacity: style.opacity,
         zIndex: style.zIndex,
         transform: "translate(-50%, -50%)",
-        boxShadow: shadow,
       }}
     >
       <div
-        className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-[#f3f4f5] bg-white"
+        className={cn(
+          "orbital-stack-circle size-full",
+          tier === "active" && "orbital-stack-circle--active",
+          tier === "inactive" && "orbital-stack-circle--inactive",
+          tier === "mid" && "orbital-stack-circle--inactive orbital-stack-circle--mid",
+          tier === "large" && "orbital-stack-circle--inactive orbital-stack-circle--large",
+        )}
         aria-hidden
       >
-        {item.iconType === "svg" ? (
-          // eslint-disable-next-line @next/next/no-img-element -- local SVG
-          <img
-            src={item.iconSrc}
-            alt=""
-            width={glyphSize}
-            height={glyphSize}
-            className="block max-h-[70%] max-w-[70%] object-contain"
-            draggable={false}
-          />
-        ) : (
-          <Image
-            src={item.iconSrc}
-            alt=""
-            width={glyphSize}
-            height={glyphSize}
-            unoptimized
-            draggable={false}
-            className="block max-h-[78%] max-w-[78%] object-contain"
-          />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element -- Figma SVG/PNG glyphs */}
+        <img
+          src={item.iconSrc}
+          alt=""
+          width={style.iconBox.width}
+          height={style.iconBox.height}
+          className="orbital-stack-glyph"
+          style={{
+            width: iconWidthPct,
+            height: iconHeightPct,
+          }}
+          draggable={false}
+        />
       </div>
     </div>
   );
+}
+
+function resolveIconStyle(
+  id: string,
+  slotIndex: number,
+  moving: boolean,
+  progress: number,
+  fromSlots: Record<string, number>,
+) {
+  const fromSlot = moving ? (fromSlots[id] ?? slotIndex) : null;
+  const wrapping = moving && fromSlot === 0;
+  return moving && fromSlot !== null
+    ? interpolateSlotState(fromSlot, progress, wrapping)
+    : settledSlotState(slotIndex);
 }
 
 export function OrbitalStack({ className }: { className?: string }) {
@@ -299,8 +338,8 @@ export function OrbitalStack({ className }: { className?: string }) {
     const node = rootRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry?.isIntersecting ?? false),
-      { threshold: 0.15 },
+      ([entry]) => setInView(entry?.isIntersecting ?? true),
+      { threshold: 0.05, rootMargin: "40px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -309,6 +348,34 @@ export function OrbitalStack({ className }: { className?: string }) {
   const pct = (n: number, total: number) => `${(n / total) * 100}%`;
   const { width, height } = ORBITAL_STACK_GEOMETRY;
   const lavenderSize = ORBITAL_STACK_GEOMETRY.lavenderRadius * 2;
+
+  let activeOrbitId: string | null = null;
+  slots.forEach((id, slotIndex) => {
+    const visual = resolveIconStyle(
+      id,
+      slotIndex,
+      moving && !reduceMotion,
+      progress,
+      fromSlotsRef.current,
+    );
+    if (visual.isActive) activeOrbitId = id;
+  });
+
+  const renderOrbitIcon = (id: string, slotIndex: number, layer = "orbit") => {
+    const item = itemById.get(id);
+    if (!item) return null;
+    const fromSlot = moving ? (fromSlotsRef.current[id] ?? slotIndex) : null;
+    return (
+      <OrbitalStackIcon
+        key={layer === "active" ? `${id}-active-layer` : id}
+        item={item}
+        fromSlot={fromSlot}
+        currentSlot={slotIndex}
+        moving={moving && !reduceMotion}
+        progress={progress}
+      />
+    );
+  };
 
   return (
     <div
@@ -320,12 +387,9 @@ export function OrbitalStack({ className }: { className?: string }) {
       role="region"
       aria-label="Orbital technology stack"
     >
-      <div
-        className="relative h-full w-full overflow-hidden rounded-2xl bg-white"
-        aria-hidden
-      >
+      <div className="orbital-stack-stage relative h-full w-full overflow-hidden bg-white">
         <div
-          className="absolute rounded-full"
+          className="absolute z-0 rounded-full"
           style={{
             width: pct(lavenderSize, width),
             height: pct(lavenderSize, height),
@@ -344,13 +408,29 @@ export function OrbitalStack({ className }: { className?: string }) {
           }}
         />
 
+        {slots.map((id, slotIndex) => {
+          if (id === activeOrbitId) return null;
+          return renderOrbitIcon(id, slotIndex);
+        })}
+
         <div
-          className="absolute rounded-full blur-[11px]"
+          className="pointer-events-none absolute z-20 rounded-full bg-gradient-to-r from-[#f8f9fc] from-[28%] to-[rgba(248,249,252,0)] to-[72.7%] blur-[10px]"
           style={{
-            width: pct(165, width),
-            height: pct(69, height),
-            left: pct(179, width),
-            top: pct(121, height),
+            left: pct(-189, width),
+            top: pct(-59, height),
+            width: pct(486, width),
+            height: pct(468, height),
+          }}
+          aria-hidden
+        />
+
+        <div
+          className="absolute z-[25] rounded-full blur-[11px]"
+          style={{
+            width: pct(ORBITAL_STACK_GEOMETRY.glow.width, width),
+            height: pct(ORBITAL_STACK_GEOMETRY.glow.height, height),
+            left: pct(ORBITAL_STACK_GEOMETRY.glow.left, width),
+            top: pct(ORBITAL_STACK_GEOMETRY.glow.top, height),
             background:
               "linear-gradient(142deg, rgba(51, 206, 255, 0.4) 8%, rgba(51, 206, 255, 0) 38%), rgba(255, 255, 255, 0.15)",
           }}
@@ -358,7 +438,7 @@ export function OrbitalStack({ className }: { className?: string }) {
         />
 
         <div
-          className="absolute rounded-full border border-[#709bff] bg-white"
+          className="absolute z-30 rounded-full border border-[#709bff] bg-white"
           style={{
             left: pct(ORBITAL_STACK_GEOMETRY.capsule.left, width),
             top: pct(ORBITAL_STACK_GEOMETRY.capsule.top, height),
@@ -370,59 +450,40 @@ export function OrbitalStack({ className }: { className?: string }) {
         />
 
         <div
-          className="pointer-events-none absolute flex items-center justify-center rounded-full bg-white shadow-[0px_2px_4px_rgba(0,0,0,0.12)]"
+          className="pointer-events-none absolute z-40 flex items-center justify-center rounded-full bg-white shadow-[0px_2px_4px_rgba(0,0,0,0.12)]"
           style={{
             left: pct(ORBITAL_STACK_GEOMETRY.brandCenter.x, width),
             top: pct(ORBITAL_STACK_GEOMETRY.brandCenter.y, height),
             width: pct(58, width),
-            height: pct(58, height),
+            height: pct(58, width),
             transform: "translate(-50%, -50%)",
-            zIndex: 40,
           }}
         >
-          <div className="flex size-[42px] items-center justify-center rounded-full bg-[#1687ff] p-2 shadow-[0px_2px_3px_rgba(0,0,0,0.12)]">
+          <div className="orbital-stack-brand-inner flex size-[72%] items-center justify-center rounded-full bg-[#1687ff] shadow-[0px_2px_3px_rgba(0,0,0,0.12)]">
             <Image
               src={orbitalStackBrandSrc}
               alt="Inforisen"
-              width={26}
-              height={24}
-              className="object-contain"
+              width={77}
+              height={71}
+              unoptimized
+              className="orbital-stack-glyph object-contain"
+              style={{
+                width: pct(ORBITAL_STACK_GEOMETRY.brandLogo.width, width),
+                height: pct(ORBITAL_STACK_GEOMETRY.brandLogo.height, width),
+              }}
             />
           </div>
         </div>
 
-        {slots.map((id, slotIndex) => {
-          const item = itemById.get(id);
-          if (!item) return null;
-          return (
-            <OrbitalStackIcon
-              key={id}
-              item={item}
-              fromSlot={moving ? (fromSlotsRef.current[id] ?? slotIndex) : null}
-              currentSlot={slotIndex}
-              moving={moving && !reduceMotion}
-              progress={progress}
-            />
-          );
-        })}
-
-        <div
-          className="pointer-events-none absolute rounded-full bg-gradient-to-r from-[#f8f9fc] from-[28%] to-[rgba(248,249,252,0)] to-[72.7%] blur-[10px]"
-          style={{
-            left: pct(-189, width),
-            top: pct(-59, height),
-            width: pct(486, width),
-            height: pct(468, height),
-          }}
-          aria-hidden
-        />
+        {activeOrbitId !== null &&
+          renderOrbitIcon(activeOrbitId, slots.indexOf(activeOrbitId), "active")}
       </div>
 
       <div
-        className="pointer-events-none absolute top-[4.2%] right-3 flex h-[90.4%] w-[14%] items-center justify-center"
+        className="pointer-events-none absolute top-[4.2%] right-3 z-10 flex h-[90.4%] w-[14%] items-center justify-center"
         aria-hidden
       >
-        <p className="-rotate-90 text-[clamp(2.25rem,12vw,3.125rem)] leading-none font-[510] whitespace-pre text-[rgba(200,200,200,0.2)]">
+        <p className="-rotate-90 text-[clamp(1.75rem,14.2vw,50px)] leading-none font-[510] whitespace-pre text-[rgba(246,246,246,0.8)]">
           USING{"  "}STACK
         </p>
       </div>
