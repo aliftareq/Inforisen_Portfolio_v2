@@ -6,9 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useAboutPhotoGrow } from "@/providers/about-photo-grow";
-import {
-  ABOUT_VIDEO_GROW_Z_INDEX,
-} from "@/lib/home/about-stat-reveal";
+import { ABOUT_VIDEO_GROW_Z_INDEX } from "@/lib/home/about-stat-reveal";
 import { cn } from "@/lib/utils";
 
 const EMERGE_SCALE_START = 0.22;
@@ -35,7 +33,7 @@ export function AboutTeamPhotoExpand({
   alt,
   className,
 }: AboutTeamPhotoExpandProps) {
-  const { grow, growLinear, photoOpacity, pinReleaseOpacity, reduceMotion } =
+  const { grow, growLinear, pinReleaseOpacity, reduceMotion } =
     useAboutPhotoGrow();
   const [showPortalOverlay, setShowPortalOverlay] = useState(false);
   const [overlayRoot, setOverlayRoot] = useState<HTMLElement | null>(null);
@@ -69,6 +67,7 @@ export function AboutTeamPhotoExpand({
     return growCenterRef.current ?? { cx: vw / 2, cy: vh / 2 };
   };
 
+  /** Growing viewport window — video stays fixed fullscreen behind this clip. */
   const layoutFromGrow = (g: number, linear: number) => {
     if (linear <= 0) {
       growCenterRef.current = null;
@@ -77,25 +76,14 @@ export function AboutTeamPhotoExpand({
 
     const { width: vw, height: vh } = viewportSize();
 
-    /** Locked anchor drifts inside sticky pin — snap to true viewport at full grow. */
-    if (g >= 0.985) {
+    if (g >= 1) {
       return { top: 0, left: 0, width: vw, height: vh };
     }
 
+    const { cx, cy } = resolveGrowCenter();
     const anchor = readAnchorRect();
     const compactW = anchor?.width ?? 300;
     const compactH = anchor?.height ?? 140;
-    const anchorCx = anchor
-      ? anchor.left + anchor.width / 2
-      : resolveGrowCenter().cx;
-    const anchorCy = anchor
-      ? anchor.top + anchor.height / 2
-      : resolveGrowCenter().cy;
-
-    /** Ease expansion toward viewport center so the clip reaches all edges. */
-    const cx = anchorCx + (vw / 2 - anchorCx) * g;
-    const cy = anchorCy + (vh / 2 - anchorCy) * g;
-
     const halfWStart = (compactW * EMERGE_SCALE_START) / 2;
     const halfHStart = (compactH * EMERGE_SCALE_START) / 2;
     const halfWEnd = Math.max(cx, vw - cx);
@@ -103,21 +91,12 @@ export function AboutTeamPhotoExpand({
     const halfW = halfWStart + (halfWEnd - halfWStart) * g;
     const halfH = halfHStart + (halfHEnd - halfHStart) * g;
 
-    let top = cy - halfH;
-    let left = cx - halfW;
-    let width = halfW * 2;
-    let height = halfH * 2;
-
-    if (g >= 0.88) {
-      const t = Math.min(1, (g - 0.88) / 0.12);
-      const smooth = t * t * (3 - 2 * t);
-      top = top * (1 - smooth);
-      left = left * (1 - smooth);
-      width = width + (vw - width) * smooth;
-      height = height + (vh - height) * smooth;
-    }
-
-    return { top, left, width, height };
+    return {
+      top: cy - halfH,
+      left: cx - halfW,
+      width: halfW * 2,
+      height: halfH * 2,
+    };
   };
 
   const syncVideoPlayback = (linear: number) => {
@@ -151,41 +130,29 @@ export function AboutTeamPhotoExpand({
   useMotionValueEvent(pinReleaseOpacity, "change", syncPortalVisibility);
 
   const opacity = useTransform(
-    [growLinear, photoOpacity, pinReleaseOpacity],
+    [growLinear, pinReleaseOpacity],
     (values) => {
       const linear = typeof values[0] === "number" ? values[0] : 0;
+      const release = typeof values[1] === "number" ? values[1] : 1;
       if (linear <= 0) return 0;
-      const photo = typeof values[1] === "number" ? values[1] : 0;
-      const release = typeof values[2] === "number" ? values[2] : 1;
-      return photo * release;
+      return release;
     },
   );
 
-  const width = useTransform([grow, growLinear], (values) => {
+  const clipPath = useTransform([grow, growLinear], (values) => {
     const g = typeof values[0] === "number" ? values[0] : 0;
     const linear = typeof values[1] === "number" ? values[1] : 0;
-    return layoutFromGrow(g, linear).width;
+    const { top, left, width, height } = layoutFromGrow(g, linear);
+    if (width <= 0 || height <= 0) {
+      return "inset(50% round 16px)";
+    }
+    const { width: vw, height: vh } = viewportSize();
+    const right = Math.max(0, vw - left - width);
+    const bottom = Math.max(0, vh - top - height);
+    const radius = Math.max(0, 16 * (1 - g));
+    return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`;
   });
 
-  const height = useTransform([grow, growLinear], (values) => {
-    const g = typeof values[0] === "number" ? values[0] : 0;
-    const linear = typeof values[1] === "number" ? values[1] : 0;
-    return layoutFromGrow(g, linear).height;
-  });
-
-  const top = useTransform([grow, growLinear], (values) => {
-    const g = typeof values[0] === "number" ? values[0] : 0;
-    const linear = typeof values[1] === "number" ? values[1] : 0;
-    return layoutFromGrow(g, linear).top;
-  });
-
-  const left = useTransform([grow, growLinear], (values) => {
-    const g = typeof values[0] === "number" ? values[0] : 0;
-    const linear = typeof values[1] === "number" ? values[1] : 0;
-    return layoutFromGrow(g, linear).left;
-  });
-
-  const borderRadius = useTransform(grow, (g) => 16 * (1 - g));
   const zIndex = useTransform(growLinear, (linear) => {
     if (linear <= 0) return 15;
     return ABOUT_VIDEO_GROW_Z_INDEX;
@@ -206,35 +173,28 @@ export function AboutTeamPhotoExpand({
 
   const videoOverlay = (
     <motion.div
-      className="pointer-events-none isolate overflow-hidden bg-black"
+      className="pointer-events-none fixed inset-0 isolate"
       style={{
-        position: "fixed",
-        top,
-        left,
-        width,
-        height,
         opacity,
-        borderRadius,
+        clipPath,
         zIndex,
       }}
       aria-label={alt}
       role="img"
     >
-      <div className="absolute inset-0 size-full">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster={posterSrc}
-          className="size-full object-cover object-center"
-          onLoadedData={() => syncVideoPlayback(growLinear.get())}
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
-      </div>
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster={posterSrc}
+        className="fixed inset-0 size-full object-cover object-center"
+        onLoadedData={() => syncVideoPlayback(growLinear.get())}
+      >
+        <source src={videoSrc} type="video/mp4" />
+      </video>
     </motion.div>
   );
 
