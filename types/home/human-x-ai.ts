@@ -39,6 +39,7 @@ export type HumanXAiData = {
     toolsStrip: string;
     explorePlanCard: string;
     stepTimeline: string;
+    hubChrome: string;
     hubDisc: string;
     hubMark: string;
     exploreGradient: string;

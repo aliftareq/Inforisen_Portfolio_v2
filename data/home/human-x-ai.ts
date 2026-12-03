@@ -51,6 +51,7 @@ export const humanXAiData: HumanXAiData = {
     toolsStrip: `${assetBase}/tools-strip.png`,
     explorePlanCard: `${assetBase}/explore-plan-card.png`,
     stepTimeline: `${assetBase}/step-timeline.png`,
+    hubChrome: `${tools}/hub-chrome.png`,
     hubDisc: `${tools}/hub-disc.svg`,
     hubMark: `${tools}/hub-mark.png`,
     exploreGradient: `${tools}/explore-gradient.png`,

@@ -163,40 +163,14 @@ export function HumanXAiToolsStrip({ className }: HumanXAiToolsStripProps) {
       <div className="human-x-ai-tools-strip__hub" aria-hidden>
         <div className="human-x-ai-tools-strip__hub-backdrop" />
         <div className="human-x-ai-tools-strip__glow" />
-        <div className="human-x-ai-tools-strip__rays">
-          <svg viewBox="0 0 140 140" fill="none" aria-hidden>
-            <circle
-              cx="70"
-              cy="70"
-              r="68.35"
-              stroke="#dfe0e4"
-              strokeWidth="17.3"
-              strokeDasharray="1 3.3"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-        </div>
-        <div className="human-x-ai-tools-strip__disc-wrap">
-          <div className="human-x-ai-tools-strip__disc-bleed">
-            <Image
-              src={assets.hubDisc}
-              alt=""
-              width={362}
-              height={362}
-              loading="eager"
-              className="human-x-ai-tools-strip__disc-img"
-              aria-hidden
-            />
-          </div>
-        </div>
         <Image
-          src={assets.hubMark}
+          src={assets.hubChrome}
           alt=""
-          width={136}
-          height={126}
+          width={462}
+          height={462}
           loading="eager"
           unoptimized
-          className="human-x-ai-tools-strip__hub-mark"
+          className="human-x-ai-tools-strip__hub-chrome"
           aria-hidden
         />
       </div>
