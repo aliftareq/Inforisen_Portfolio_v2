@@ -1,0 +1,190 @@
+.why-ai-assistant-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 352 / 354;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.why-ai-assistant-card__title {
+  position: absolute;
+  z-index: 3;
+  top: calc(19 / 354 * 100%);
+  left: calc(17 / 352 * 100%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - calc(17 / 352 * 100%) * 2);
+}
+
+.why-ai-assistant-card__title-icon {
+  flex-shrink: 0;
+  width: calc(17 / 352 * 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.why-ai-assistant-card__title-text {
+  font-size: clamp(14px, calc(18 / 352 * 100cqw), 18px);
+  font-weight: 510;
+  line-height: 1.3;
+  color: #000;
+  white-space: nowrap;
+}
+
+@supports not (width: 1cqw) {
+  .why-ai-assistant-card__title-text {
+    font-size: clamp(14px, 5.11vw, 18px);
+  }
+}
+
+.why-ai-assistant-card {
+  container-type: inline-size;
+}
+
+.why-ai-assistant-card__robot {
+  position: absolute;
+  z-index: 1;
+  top: calc(83 / 354 * 100%);
+  left: calc(9 / 352 * 100%);
+  width: calc(168 / 352 * 100%);
+  height: calc(275 / 354 * 100%);
+}
+
+.why-ai-assistant-card__robot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.why-ai-assistant-card__rows {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(178 / 352 * 100%);
+  pointer-events: none;
+}
+
+.why-ai-assistant-card__row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(9 / 352 * 100%);
+  padding-left: calc(11 / 352 * 100%);
+  padding-right: calc(12 / 352 * 100%);
+  border-radius: 12.4px;
+  width: calc(256 / 352 * 100%);
+}
+
+.why-ai-assistant-card__row--primary {
+  top: calc(80 / 354 * 100%);
+  height: calc(48 / 354 * 100%);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    0 1.8px 5.3px rgba(35, 38, 44, 0.06),
+    0 16px 30px -16px rgba(35, 38, 44, 0.45);
+}
+
+.why-ai-assistant-card__row--secondary {
+  width: calc(245 / 352 * 100%);
+  height: calc(46 / 354 * 100%);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0.9px 1.8px rgba(35, 38, 44, 0.05);
+}
+
+.why-ai-assistant-card__row--secondary:nth-of-type(2) {
+  top: calc(134 / 354 * 100%);
+}
+
+.why-ai-assistant-card__row--secondary:nth-of-type(3) {
+  top: calc(187 / 354 * 100%);
+}
+
+.why-ai-assistant-card__row--secondary:nth-of-type(4) {
+  top: calc(241 / 354 * 100%);
+}
+
+.why-ai-assistant-card__row--secondary:nth-of-type(5) {
+  top: calc(294 / 354 * 100%);
+}
+
+.why-ai-assistant-card__icon-box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f6f7f9;
+}
+
+.why-ai-assistant-card__icon-box--primary {
+  width: calc(31.5 / 352 * 100%);
+  height: calc(31.5 / 352 * 100%);
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.why-ai-assistant-card__icon-box--secondary {
+  width: calc(30 / 352 * 100%);
+  height: calc(30 / 352 * 100%);
+  min-width: 22px;
+  min-height: 22px;
+}
+
+.why-ai-assistant-card__icon {
+  display: block;
+  width: calc(17.7 / 352 * 100%);
+  height: auto;
+  max-height: 72%;
+}
+
+.why-ai-assistant-card__icon--muted {
+  opacity: 0.7;
+  filter: grayscale(1);
+}
+
+.why-ai-assistant-card__row-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(3.5 / 354 * 100%);
+}
+
+.why-ai-assistant-card__row-title {
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: clamp(9px, calc(11 / 352 * 100cqw), 11px);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.why-ai-assistant-card__row-title--primary {
+  color: #222e48;
+}
+
+.why-ai-assistant-card__row-title--secondary {
+  color: #23262c;
+}
+
+.why-ai-assistant-card__row-subtitle {
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: clamp(9px, calc(10.2 / 352 * 100cqw), 10.2px);
+  line-height: 1.35;
+  color: #6a707e;
+  white-space: nowrap;
+}
+
+.why-ai-assistant-card__skeleton {
+  height: calc(3.5 / 354 * 100%);
+  min-height: 3px;
+  border-radius: 1.8px;
+  background: #e5e8eb;
+}
