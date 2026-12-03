@@ -125,7 +125,6 @@ export function ContactSection({ className }: ContactSectionProps) {
         <ContactForm
           form={form}
           assets={{
-            logoIcon: assets.logoIcon,
             logoWordmark: assets.logoWordmark,
             ctaArrow: assets.ctaArrow,
             ctaButtonBg: assets.ctaButtonBg,

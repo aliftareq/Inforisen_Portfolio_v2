@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { type FormEvent, useState } from "react";
 
+import { LogoMark } from "@/components/shared/logo-mark";
 import type { ContactData } from "@/types/home/contact";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ type ContactFormProps = {
   form: ContactData["form"];
   assets: Pick<
     ContactData["assets"],
-    "logoIcon" | "logoWordmark" | "ctaArrow" | "ctaButtonBg"
+    "logoWordmark" | "ctaArrow" | "ctaButtonBg"
   >;
   className?: string;
 };
@@ -41,21 +42,14 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
     >
       {/* 26117:62267 — logo row, centered in 602px panel */}
       <div className="flex w-full items-center justify-center gap-2">
-        <span className="flex items-center rounded-lg bg-brand p-2 shadow-[0px_2px_3px_rgba(0,0,0,0.12)]">
-          <Image
-            src={assets.logoIcon}
-            alt=""
-            width={25}
-            height={24}
-            className="h-[23.592px] w-[25.455px] object-cover"
-          />
-        </span>
+        <LogoMark className="rounded-lg bg-brand" priority aboveBlur />
         <Image
           src={assets.logoWordmark}
           alt="Inforisen"
           width={163}
           height={38}
-          className="h-[38px] w-[163px] object-cover"
+          unoptimized
+          className="h-[38px] w-[163px] object-contain"
         />
       </div>
 
