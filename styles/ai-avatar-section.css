@@ -1,0 +1,274 @@
+/* AI Avatar — scoped under .ai-avatar */
+
+.ai-avatar {
+  position: relative;
+  width: 100%;
+  background: #fff;
+}
+
+@media (min-width: 1024px) {
+  /* Tall track from first paint (lg); JS only adds --static to disable */
+  .ai-avatar:not(.ai-avatar--static) {
+    height: calc(var(--ai-avatar-track-svh, 400) * 1svh);
+    padding-top: 0;
+  }
+
+  .ai-avatar.ai-avatar--static {
+    height: auto;
+    padding-top: 100px;
+  }
+
+  /* Sticky runway must span the full track — not just the 100svh stage */
+  .ai-avatar:not(.ai-avatar--static) .ai-avatar__desktop {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .ai-avatar__stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    height: 100svh;
+    align-items: center;
+    justify-content: center;
+    overflow: clip;
+    padding-top: max(1.5rem, env(safe-area-inset-top));
+    background: #fff;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ai-avatar {
+    padding-top: 100px;
+  }
+}
+
+.ai-avatar__canvas {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1920 / 1070;
+  width: min(100%, 1920px, calc(100svh * 1920 / 960));
+  max-height: min(100%, calc(100svh - max(1.5rem, env(safe-area-inset-top)) - 1rem));
+  margin-inline: auto;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.ai-avatar__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ai-avatar__lines {
+  z-index: 1;
+}
+
+.ai-avatar__lines-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ai-avatar__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.ai-avatar__line-spark {
+  fill: none;
+  stroke: #7ec8ff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(20, 134, 255, 0.85));
+  vector-effect: non-scaling-stroke;
+}
+
+.ai-avatar__diamond {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ai-avatar__avatar-wrap {
+  position: absolute;
+  z-index: 2;
+  left: calc(743 / 1920 * 100cqw);
+  top: calc(92 / 1070 * 100%);
+  width: calc(458 / 1920 * 100cqw);
+  height: calc(687 / 1070 * 100%);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.ai-avatar__avatar-mirror {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.ai-avatar__avatar-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ai-avatar__avatar-img {
+  position: absolute;
+  left: 0;
+  top: -5.15%;
+  width: 105.24%;
+  height: 105.15%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ai-avatar__avatar-fade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.2) 94%
+  );
+}
+
+.ai-avatar__fade {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  width: 100%;
+  height: calc(333 / 1070 * 100%);
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.ai-avatar__fade--a {
+  top: calc(675 / 1070 * 100%);
+}
+
+.ai-avatar__fade--b {
+  top: calc(737 / 1070 * 100%);
+}
+
+.ai-avatar__fade-inset {
+  position: absolute;
+  inset: -30.03% -5.21%;
+}
+
+.ai-avatar__fade-inset img,
+.ai-avatar__fade-inset svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ai-avatar__pills {
+  z-index: 4;
+}
+
+.ai-avatar__pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(54 / 1070 * 100%);
+  min-height: 40px;
+  padding: 0 calc(26 / 1920 * 100cqw);
+  border-radius: 999px;
+  background: rgba(243, 243, 243, 0.65);
+  box-shadow: 0 0.9px 1px 0 rgba(101, 76, 255, 0.04);
+  color: #151516;
+  font-size: max(13px, 0.9375cqw);
+  line-height: 1.3;
+  font-weight: 510;
+  white-space: nowrap;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  will-change: transform, opacity, filter;
+}
+
+.ai-avatar__pill--anchor-center-x-bottom {
+  transform: translate(-50%, 0);
+}
+
+.ai-avatar__pill--anchor-right-center-y {
+  transform: translate(-100%, -50%);
+}
+
+.ai-avatar__pill--anchor-left-center-y {
+  transform: translate(0, -50%);
+}
+
+.ai-avatar__pill-text {
+  font-size: 1em;
+}
+
+@media (min-width: 1024px) {
+  .ai-avatar__stage.ai-avatar--pulse .ai-avatar__line--complete {
+    animation: ai-avatar-line-pulse var(--ai-avatar-pulse-period, 3s) linear
+      infinite;
+  }
+}
+
+@keyframes ai-avatar-line-pulse {
+  0% {
+    stroke-opacity: 1;
+  }
+  40% {
+    stroke-opacity: 0.72;
+  }
+  55% {
+    stroke-opacity: 1;
+  }
+  100% {
+    stroke-opacity: 1;
+  }
+}
+
+/* Mobile */
+.ai-avatar__mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .ai-avatar__mobile {
+    display: none;
+  }
+
+  .ai-avatar__desktop {
+    display: block;
+    width: 100%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ai-avatar__desktop {
+    display: none;
+  }
+}
+
+.ai-avatar__mobile-pill {
+  border-radius: 999px;
+  background: rgba(243, 243, 243, 0.65);
+  padding: 8px 26px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 510;
+  white-space: nowrap;
+  color: #151516;
+  box-shadow: 0 0.9px 1px 0 rgba(101, 76, 255, 0.04);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
