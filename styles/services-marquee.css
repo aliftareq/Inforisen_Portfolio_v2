@@ -27,6 +27,11 @@
     background 0.35s ease;
 }
 
+.services-marquee-sparkle {
+  pointer-events: auto;
+  cursor: default;
+}
+
 .services-marquee-sparkle__img {
   transition:
     filter 0.35s ease,
@@ -63,13 +68,21 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Hovered phrase + the sparkle immediately before it (pair icon between the two lines) */
+/* Sparkle glow — pair, gap, or direct hover on icon */
 .services-marquee-cluster:has(.services-marquee-phrase--trail:hover)
   .services-marquee-sparkle--pair
   .services-marquee-sparkle__img,
 .services-marquee-cluster:has(.services-marquee-phrase--lead:hover)
   .services-marquee-sparkle--pair
-  .services-marquee-sparkle__img {
+  .services-marquee-sparkle__img,
+.services-marquee-block:has(.services-marquee-phrase--trail:hover)
+  .services-marquee-sparkle--gap
+  .services-marquee-sparkle__img,
+.services-marquee-block:has(+ .services-marquee-block .services-marquee-phrase--lead:hover)
+  .services-marquee-sparkle--gap
+  .services-marquee-sparkle__img,
+.services-marquee-sparkle--gap:hover .services-marquee-sparkle__img,
+.services-marquee-sparkle--pair:hover .services-marquee-sparkle__img {
   opacity: 1;
   transform: scale(1.04);
   filter: saturate(1.45) brightness(1.15)

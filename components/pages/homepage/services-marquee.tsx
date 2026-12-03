@@ -84,7 +84,7 @@ function MarqueeSequence({
       {Array.from({ length: clusterCount }, (_, index) => (
         <span
           key={`${copyKey}-block-${index}`}
-          className="flex shrink-0 items-center gap-6"
+          className="services-marquee-block flex shrink-0 items-center gap-6"
         >
           <MarqueePairCluster
             phrase={phrase}
