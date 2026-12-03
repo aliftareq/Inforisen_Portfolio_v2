@@ -148,7 +148,6 @@ export function WhyChooseLiveSupportCard({
   const { assets, messages, banner, pdf, watermark, ariaLabel, inputPlaceholder } =
     liveSupportCardData;
 
-  const [hoverPaused, setHoverPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
   const emptyFrame = (): LoopFrame => ({
@@ -176,34 +175,50 @@ export function WhyChooseLiveSupportCard({
   const rafRef = useRef<number | undefined>(undefined);
   const startRef = useRef<number | undefined>(undefined);
   const loopOffsetRef = useRef(0);
-  const wasRunningRef = useRef(false);
+  const pausedRef = useRef(true);
+  const animActiveRef = useRef(false);
 
-  const animPaused = hoverPaused || !inView || !tabVisible;
+  const animPaused = !inView || !tabVisible;
   const paused = staticMode || animPaused;
   const showStaticFrame = staticMode || !animStarted;
 
   useEffect(() => {
-    if (rafRef.current !== undefined) {
-      window.cancelAnimationFrame(rafRef.current);
-      rafRef.current = undefined;
-    }
+    pausedRef.current = paused;
+  }, [paused]);
 
-    if (paused) {
-      if (wasRunningRef.current && startRef.current !== undefined) {
-        loopOffsetRef.current = performance.now() - startRef.current;
-        startRef.current = undefined;
+  useEffect(() => {
+    animActiveRef.current = animStarted && !staticMode;
+  }, [animStarted, staticMode]);
+
+  useEffect(() => {
+    if (!animStarted || staticMode) {
+      if (rafRef.current !== undefined) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = undefined;
       }
-      wasRunningRef.current = false;
       return;
     }
 
-    wasRunningRef.current = true;
-    startRef.current = performance.now() - loopOffsetRef.current;
-
     const tick = (now: number) => {
-      const start = startRef.current ?? now - loopOffsetRef.current;
-      startRef.current = start;
-      const elapsed = now - start;
+      if (!animActiveRef.current) {
+        rafRef.current = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      if (pausedRef.current) {
+        if (startRef.current !== undefined) {
+          loopOffsetRef.current = now - startRef.current;
+          startRef.current = undefined;
+        }
+        rafRef.current = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      if (startRef.current === undefined) {
+        startRef.current = now - loopOffsetRef.current;
+      }
+
+      const elapsed = now - startRef.current;
       setFrame(frameAt(elapsed));
       rafRef.current = window.requestAnimationFrame(tick);
     };
@@ -216,7 +231,7 @@ export function WhyChooseLiveSupportCard({
         rafRef.current = undefined;
       }
     };
-  }, [paused]);
+  }, [animStarted, staticMode]);
 
   useEffect(() => {
     const onVisibility = () => {
@@ -231,8 +246,16 @@ export function WhyChooseLiveSupportCard({
     if (!node) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
-      { threshold: 0.3 },
+      ([entry]) => {
+        if (!entry) return;
+        const ratio = entry.intersectionRatio;
+        setInView((prev) => {
+          if (ratio >= 0.12) return true;
+          if (ratio < 0.04) return false;
+          return prev;
+        });
+      },
+      { threshold: [0, 0.04, 0.12, 0.2, 0.3] },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -245,7 +268,6 @@ export function WhyChooseLiveSupportCard({
     setFrame(emptyFrame());
     loopOffsetRef.current = 0;
     startRef.current = undefined;
-    wasRunningRef.current = false;
   }, [animStarted, inView, staticMode]);
 
   useEffect(() => {
@@ -254,7 +276,6 @@ export function WhyChooseLiveSupportCard({
     setFrame(staticFrame());
     loopOffsetRef.current = 0;
     startRef.current = undefined;
-    wasRunningRef.current = false;
   }, [staticMode]);
 
   const slots = LIVE_SUPPORT_SLOTS;
@@ -270,8 +291,6 @@ export function WhyChooseLiveSupportCard({
         className,
       )}
       aria-label={ariaLabel}
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
     >
       <div className="why-live-support-card__scene" aria-hidden>
         <p
