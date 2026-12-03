@@ -26,6 +26,7 @@ export const whyChooseUsData: WhyChooseUsData = {
     cardLiveSupport: `${assetBase}/card-live-support.png`,
     cardTeamGlobe: `${assetBase}/card-team-globe.png`,
     cardTechStack: `${assetBase}/card-tech-stack.png`,
+    cardTechStackOrbit: `${assetBase}/card-tech-stack-orbit.png`,
     cardAiAssistant: `${assetBase}/card-ai-assistant.png`,
   },
 };

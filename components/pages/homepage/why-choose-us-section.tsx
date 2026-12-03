@@ -5,6 +5,7 @@ import {
   SectionMetaRow,
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
+import { WhyChooseTechStackCard } from "@/components/pages/homepage/why-choose-tech-stack-card";
 import { whyChooseUsData } from "@/data/home/why-choose-us";
 import { cn } from "@/lib/utils";
 
@@ -106,16 +107,7 @@ export function WhyChooseUsSection({ className }: WhyChooseUsSectionProps) {
             </div>
 
             <div className="flex flex-col gap-[13px] sm:flex-row sm:items-stretch">
-              <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl bg-white sm:max-w-[352px]">
-                <Image
-                  src={assets.cardTechStack}
-                  alt="Technology stack visualization"
-                  width={352}
-                  height={354}
-                  className="h-full w-full object-cover object-center"
-                  sizes="(max-width: 640px) 100vw, 352px"
-                />
-              </div>
+              <WhyChooseTechStackCard className="min-h-0 min-w-0 flex-1 sm:max-w-[352px]" />
               <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl bg-white sm:max-w-[352px]">
                 <Image
                   src={assets.cardAiAssistant}

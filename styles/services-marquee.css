@@ -1,0 +1,59 @@
+/* Services — “Got an Idea” marquee (RTL scroll + hover gradient) */
+
+.services-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.services-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 1.5rem;
+  animation: services-marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.services-marquee-phrase {
+  font-size: clamp(3rem, 8vw, 100px);
+  line-height: 1.1;
+  font-weight: 510;
+  white-space: nowrap;
+  color: rgba(192, 192, 192, 0.42);
+  pointer-events: auto;
+  cursor: default;
+  transition:
+    color 0.35s ease,
+    background 0.35s ease;
+}
+
+.services-marquee-phrase:hover {
+  background-image: linear-gradient(
+    90deg,
+    #222e48 0%,
+    #013887 20%,
+    #1687ff 42%,
+    #4693e9 65%,
+    #a5d8ff 85%,
+    #dcf0ff 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes services-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-marquee-track {
+    animation: none;
+  }
+}

@@ -23,6 +23,7 @@ export type WhyChooseUsData = {
     cardLiveSupport: string;
     cardTeamGlobe: string;
     cardTechStack: string;
+    cardTechStackOrbit: string;
     cardAiAssistant: string;
   };
 };

@@ -6,6 +6,7 @@ import {
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
 import { ServicesFeaturedPanel } from "@/components/pages/homepage/services-featured-panel";
+import { ServicesMarquee } from "@/components/pages/homepage/services-marquee";
 import { servicesData } from "@/data/home/services";
 import { SERVICES_SECTION_PIN_CLASS } from "@/lib/home/services-scroll";
 import { cn } from "@/lib/utils";
@@ -24,25 +25,6 @@ export function ServicesSection({ className }: ServicesSectionProps) {
     exploreCta,
     assets,
   } = servicesData;
-
-  const marqueeItems = Array.from({ length: marquee.repeatCount }, (_, index) => (
-    <span key={`marquee-${index}`} className="flex shrink-0 items-center gap-6">
-      <span className="text-[clamp(3rem,8vw,100px)] leading-[1.1] font-[510] whitespace-nowrap text-[rgba(192,192,192,0.42)]">
-        {marquee.phrase}
-      </span>
-      {index < marquee.repeatCount - 1 ? (
-        <span className="relative size-[79px] shrink-0">
-          <Image
-            src={assets.ideaSparkle}
-            alt=""
-            width={79}
-            height={79}
-            className="block size-full max-w-none object-contain"
-          />
-        </span>
-      ) : null}
-    </span>
-  ));
 
   return (
     <SectionScrollProvider
@@ -83,22 +65,12 @@ export function ServicesSection({ className }: ServicesSectionProps) {
         </div>
       </div>
 
-      {/* Full-bleed marquee — outside info_container */}
-      <div
-        className="flex w-full min-w-0 items-center gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        aria-hidden
-      >
-        {marqueeItems}
-        <span className="relative size-9 shrink-0">
-          <Image
-            src={assets.marqueeDot}
-            alt=""
-            width={36}
-            height={36}
-            className="block size-full max-w-none"
-          />
-        </span>
-      </div>
+      <ServicesMarquee
+        phrase={marquee.phrase}
+        repeatCount={marquee.repeatCount}
+        ideaSparkleSrc={assets.ideaSparkle}
+        marqueeDotSrc={assets.marqueeDot}
+      />
 
       <div className="info_container flex w-full min-w-0 flex-col items-center overflow-x-clip pb-[100px] pt-12">
         <div className="flex w-full justify-center">
