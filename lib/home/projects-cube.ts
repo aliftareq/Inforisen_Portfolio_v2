@@ -78,9 +78,11 @@ export const PROJECTS_HEADING_DEPTH_AT = 0.46;
 /** <1: appear phase runs a bit faster once it starts */
 export const PROJECTS_HEADING_APPEAR_ACCEL = 0.58;
 
-/** Hold at full size in slide slot — “atke gese”, then lift */
-export const PROJECTS_HEADING_DWELL_END = 0.88;
+/** Hold at full size (shorter) — then lift into layout slot */
+export const PROJECTS_HEADING_DWELL_END = 0.84;
 export const PROJECTS_HEADING_RISE_START = PROJECTS_HEADING_DWELL_END;
+/** During dwell, ease upward so the pause isn’t stuck at the low appear position */
+export const PROJECTS_HEADING_PRE_LIFT = 0.34;
 
 /** @deprecated Use PROJECTS_HEADING_DEPTH_AT */
 export const PROJECTS_HEADING_VISIBILITY_AT = PROJECTS_HEADING_DEPTH_AT;
@@ -169,11 +171,23 @@ export function projectsHeadingMotion(
   );
 
   let rise = 0;
-  if (seg > PROJECTS_HEADING_DWELL_END) {
-    const riseWindow =
-      (seg - PROJECTS_HEADING_DWELL_END) /
-      Math.max(1e-6, 1 - PROJECTS_HEADING_DWELL_END);
-    rise = projectsHeadingScrollLinkedProgress(riseWindow);
+  if (seg > PROJECTS_HEADING_DEPTH_AT) {
+    const dwellSpan = Math.max(
+      1e-6,
+      PROJECTS_HEADING_DWELL_END - PROJECTS_HEADING_DEPTH_AT,
+    );
+    if (seg <= PROJECTS_HEADING_DWELL_END) {
+      const dwellT = (seg - PROJECTS_HEADING_DEPTH_AT) / dwellSpan;
+      rise = easeProjectsCube(dwellT) * PROJECTS_HEADING_PRE_LIFT;
+    } else {
+      const riseWindow =
+        (seg - PROJECTS_HEADING_DWELL_END) /
+        Math.max(1e-6, 1 - PROJECTS_HEADING_DWELL_END);
+      rise =
+        PROJECTS_HEADING_PRE_LIFT +
+        (1 - PROJECTS_HEADING_PRE_LIFT) *
+          projectsHeadingScrollLinkedProgress(riseWindow);
+    }
   }
 
   const z = zDeep * (1 - towardCamera);
