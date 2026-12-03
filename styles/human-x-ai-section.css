@@ -299,10 +299,10 @@
 @keyframes hxa-hub-breathe-scale {
   0%,
   100% {
-    transform: scale(1.05);
+    transform: scale(1.14);
   }
   50% {
-    transform: scale(0.96);
+    transform: scale(0.88);
   }
 }
 
