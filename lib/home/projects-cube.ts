@@ -1,6 +1,6 @@
 /** Pin timeline: heading rises → rests in place → cube rotates → hold → unpin */
-/** Scroll after sticky locks before RECENT WORKS begins */
-export const PROJECTS_HEADING_SLIDE_START = 0.052;
+/** Scroll after sticky locks before RECENT WORKS begins (keep near 0 — pin is already long). */
+export const PROJECTS_HEADING_SLIDE_START = 0.01;
 export const PROJECTS_HEADING_SLIDE_END = 0.64;
 /** Brief hold with heading settled before cube */
 export const PROJECTS_HEADING_SETTLE_AFTER_SLIDE = 0.04;
@@ -73,10 +73,10 @@ export function projectsHeadingTravelPx() {
 }
 
 /** Back→front completes (tiny + deep → full size at camera plane) */
-export const PROJECTS_HEADING_DEPTH_AT = 0.72;
+export const PROJECTS_HEADING_DEPTH_AT = 0.46;
 
 /** <1: appear phase runs a bit faster once it starts */
-export const PROJECTS_HEADING_APPEAR_ACCEL = 0.8;
+export const PROJECTS_HEADING_APPEAR_ACCEL = 0.58;
 
 /** Hold at full size in slide slot — “atke gese”, then lift */
 export const PROJECTS_HEADING_DWELL_END = 0.88;
@@ -179,13 +179,15 @@ export function projectsHeadingMotion(
   const z = zDeep * (1 - towardCamera);
   const depthScale = projectsHeadingDepthScale(towardCamera, rise);
 
+  const appear = Math.min(1, Math.pow(towardCamera, 0.82));
+
   return {
     y: slideFrom * (1 - rise),
     z,
-    opacity: towardCamera,
-    blurPx: (1 - towardCamera) * 5,
+    opacity: appear,
+    blurPx: (1 - towardCamera) * 4,
     scale: depthScale,
-    brightness: towardCamera,
+    brightness: Math.min(1, towardCamera * 1.06),
   };
 }
 
