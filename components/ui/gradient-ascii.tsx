@@ -7,6 +7,9 @@ export type GradientASCIIProps = {
   className?: string;
   characters?: string;
   cellSize?: number;
+  /** Smaller grid on wide viewports (hero scales 1920px layout — uses window width, not container). */
+  cellSizeWide?: number;
+  wideMinWidth?: number;
   density?: number;
   glyphOpacity?: number;
   glow?: number;
@@ -39,6 +42,8 @@ const DENSITY_RATE = 0.15;
 export const HERO_ASCII_PROPS = {
   characters: " =+xX0S8#@",
   cellSize: 18,
+  cellSizeWide: 14,
+  wideMinWidth: 1400,
   density: 0.8,
   glyphOpacity: 0.3,
   glow: 0.15,
@@ -54,6 +59,8 @@ export function GradientASCII({
   className,
   characters = HERO_ASCII_PROPS.characters,
   cellSize = HERO_ASCII_PROPS.cellSize,
+  cellSizeWide = HERO_ASCII_PROPS.cellSizeWide,
+  wideMinWidth = HERO_ASCII_PROPS.wideMinWidth,
   density = HERO_ASCII_PROPS.density,
   glyphOpacity = HERO_ASCII_PROPS.glyphOpacity,
   glow = HERO_ASCII_PROPS.glow,
@@ -71,6 +78,7 @@ export function GradientASCII({
   const mouseRef = useRef({ x: 0.5, y: 0.5, active: false });
   const wavesRef = useRef<Wave[]>([]);
   const introRef = useRef(intro ? 0 : 1);
+  const useWideCellRef = useRef(false);
 
   const draw = useCallback(
     (time: number) => {
@@ -82,7 +90,8 @@ export function GradientASCII({
       const h = canvas.height;
       const t = (time / 1000) * speed;
       ctx.clearRect(0, 0, w, h);
-      const cell = cellSize;
+      const cell =
+        useWideCellRef.current && cellSizeWide != null ? cellSizeWide : cellSize;
       const cols = Math.ceil(w / cell) + 2;
       const rows = Math.ceil(h / cell) + 2;
       ctx.font = `${cell * 0.95}px ui-monospace, Menlo, monospace`;
@@ -143,6 +152,7 @@ export function GradientASCII({
     },
     [
       cellSize,
+      cellSizeWide,
       characters,
       density,
       flicker,
@@ -171,6 +181,14 @@ export function GradientASCII({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
+
+    const mq = window.matchMedia(`(min-width: ${wideMinWidth}px)`);
+    const syncWideCell = () => {
+      useWideCellRef.current = cellSizeWide != null && mq.matches;
+    };
+    syncWideCell();
+    mq.addEventListener("change", syncWideCell);
+
     const resize = (entry?: ResizeObserverEntry) => {
       const cssW =
         entry?.contentRect.width ??
@@ -193,10 +211,11 @@ export function GradientASCII({
     ro.observe(container);
     rafRef.current = requestAnimationFrame(loop);
     return () => {
+      mq.removeEventListener("change", syncWideCell);
       ro.disconnect();
       cancelAnimationFrame(rafRef.current);
     };
-  }, [loop]);
+  }, [cellSizeWide, loop, wideMinWidth]);
 
   return (
     <div
