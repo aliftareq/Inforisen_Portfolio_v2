@@ -75,11 +75,27 @@ export function AboutTeamPhotoExpand({
       return { top: 0, left: 0, width: 0, height: 0 };
     }
 
-    const { cx, cy } = resolveGrowCenter();
     const { width: vw, height: vh } = viewportSize();
+
+    /** Locked anchor drifts inside sticky pin — snap to true viewport at full grow. */
+    if (g >= 0.985) {
+      return { top: 0, left: 0, width: vw, height: vh };
+    }
+
     const anchor = readAnchorRect();
     const compactW = anchor?.width ?? 300;
     const compactH = anchor?.height ?? 140;
+    const anchorCx = anchor
+      ? anchor.left + anchor.width / 2
+      : resolveGrowCenter().cx;
+    const anchorCy = anchor
+      ? anchor.top + anchor.height / 2
+      : resolveGrowCenter().cy;
+
+    /** Ease expansion toward viewport center so the clip reaches all edges. */
+    const cx = anchorCx + (vw / 2 - anchorCx) * g;
+    const cy = anchorCy + (vh / 2 - anchorCy) * g;
+
     const halfWStart = (compactW * EMERGE_SCALE_START) / 2;
     const halfHStart = (compactH * EMERGE_SCALE_START) / 2;
     const halfWEnd = Math.max(cx, vw - cx);
@@ -87,12 +103,21 @@ export function AboutTeamPhotoExpand({
     const halfW = halfWStart + (halfWEnd - halfWStart) * g;
     const halfH = halfHStart + (halfHEnd - halfHStart) * g;
 
-    return {
-      top: cy - halfH,
-      left: cx - halfW,
-      width: halfW * 2,
-      height: halfH * 2,
-    };
+    let top = cy - halfH;
+    let left = cx - halfW;
+    let width = halfW * 2;
+    let height = halfH * 2;
+
+    if (g >= 0.88) {
+      const t = Math.min(1, (g - 0.88) / 0.12);
+      const smooth = t * t * (3 - 2 * t);
+      top = top * (1 - smooth);
+      left = left * (1 - smooth);
+      width = width + (vw - width) * smooth;
+      height = height + (vh - height) * smooth;
+    }
+
+    return { top, left, width, height };
   };
 
   const syncVideoPlayback = (linear: number) => {
@@ -181,7 +206,7 @@ export function AboutTeamPhotoExpand({
 
   const videoOverlay = (
     <motion.div
-      className="pointer-events-none isolate overflow-hidden bg-neutral-900"
+      className="pointer-events-none isolate overflow-hidden bg-black"
       style={{
         position: "fixed",
         top,
@@ -195,7 +220,7 @@ export function AboutTeamPhotoExpand({
       aria-label={alt}
       role="img"
     >
-      <div className="absolute top-1/2 left-1/2 h-[100vh] w-[100vw] -translate-x-1/2 -translate-y-1/2">
+      <div className="absolute inset-0 size-full">
         <video
           ref={videoRef}
           autoPlay
