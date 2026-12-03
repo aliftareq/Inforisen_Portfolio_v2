@@ -2,10 +2,10 @@
 export const SERVICES_SECTION_PIN_CLASS = "lg:h-[480vh] max-lg:h-auto";
 
 /** ScrollTrigger scrub smoothing (seconds) — higher = slower, softer follow */
-export const SERVICES_SCROLL_SCRUB = 1.25;
+export const SERVICES_SCROLL_SCRUB = 1.75;
 
 /** Duration of every exit / enter tween (copy + paired pic use the same value) */
-export const T_DUR = 0.42;
+export const T_DUR = 0.56;
 
 /** Idle before first beat */
 export const T_HOLD_1 = 0.2;
