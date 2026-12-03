@@ -163,6 +163,9 @@ export function HumanXAiToolsStrip({ className }: HumanXAiToolsStripProps) {
       <div className="human-x-ai-tools-strip__hub" aria-hidden>
         <div className="human-x-ai-tools-strip__backdrop" />
         <div className="human-x-ai-tools-strip__glow" />
+        <div className="human-x-ai-tools-strip__base" />
+        <div className="human-x-ai-tools-strip__mid" />
+        <div className="human-x-ai-tools-strip__core" />
         <svg
           className="human-x-ai-tools-strip__rays"
           viewBox="0 0 154 154"
@@ -178,9 +181,6 @@ export function HumanXAiToolsStrip({ className }: HumanXAiToolsStripProps) {
             strokeDasharray="0.558 3.348"
           />
         </svg>
-        <div className="human-x-ai-tools-strip__base" />
-        <div className="human-x-ai-tools-strip__mid" />
-        <div className="human-x-ai-tools-strip__core" />
         <img
           className="human-x-ai-tools-strip__mark"
           alt=""

@@ -181,10 +181,15 @@
 }
 .human-x-ai-tools-strip__rays {
   inset: 0;
+  z-index: 4;
   width: 100%;
   height: 100%;
   border-radius: 0;
-  animation: hxa-ray-pulse 2s ease-in-out infinite;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  animation: hxa-rays-ring-inout 2s ease-in-out infinite;
+  will-change: transform;
 }
 .human-x-ai-tools-strip__base,
 .human-x-ai-tools-strip__mid,
@@ -299,13 +304,15 @@
   }
 }
 
-@keyframes hxa-ray-pulse {
+@keyframes hxa-rays-ring-inout {
   0%,
   100% {
+    transform: scale(1.12);
     opacity: 1;
   }
   50% {
-    opacity: 0.6;
+    transform: scale(0.76);
+    opacity: 0.45;
   }
 }
 
