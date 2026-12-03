@@ -450,6 +450,18 @@ export function OrbitalStack({ className }: { className?: string }) {
         />
 
         <div
+          className="pointer-events-none absolute z-[35] flex items-center justify-center rounded-full bg-white shadow-[0px_2px_4px_rgba(0,0,0,0.12)]"
+          style={{
+            left: pct(ORBITAL_STACK_GEOMETRY.activeCenter.x, width),
+            top: pct(ORBITAL_STACK_GEOMETRY.activeCenter.y, height),
+            width: pct(58, width),
+            height: pct(58, width),
+            transform: "translate(-50%, -50%)",
+          }}
+          aria-hidden
+        />
+
+        <div
           className="pointer-events-none absolute z-40 flex items-center justify-center rounded-full bg-white shadow-[0px_2px_4px_rgba(0,0,0,0.12)]"
           style={{
             left: pct(ORBITAL_STACK_GEOMETRY.brandCenter.x, width),
@@ -459,18 +471,14 @@ export function OrbitalStack({ className }: { className?: string }) {
             transform: "translate(-50%, -50%)",
           }}
         >
-          <div className="orbital-stack-brand-inner flex size-[72%] items-center justify-center rounded-full bg-[#1687ff] shadow-[0px_2px_3px_rgba(0,0,0,0.12)]">
+          <div className="orbital-stack-brand-inner flex h-[72%] w-[72%] items-center justify-center rounded-full bg-[#1687ff] shadow-[0px_2px_3px_rgba(0,0,0,0.12)]">
             <Image
               src={orbitalStackBrandSrc}
               alt="Inforisen"
-              width={77}
-              height={71}
+              width={26}
+              height={24}
               unoptimized
-              className="orbital-stack-glyph object-contain"
-              style={{
-                width: pct(ORBITAL_STACK_GEOMETRY.brandLogo.width, width),
-                height: pct(ORBITAL_STACK_GEOMETRY.brandLogo.height, width),
-              }}
+              className="orbital-stack-glyph h-[58%] w-[58%] object-contain"
             />
           </div>
         </div>

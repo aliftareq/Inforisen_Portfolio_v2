@@ -94,7 +94,7 @@ export const orbitalStackItems: OrbitalStackItemConfig[] = [
   },
 ];
 
-export const orbitalStackBrandSrc = "/images/shared/logo-mark.png";
+export const orbitalStackBrandSrc = `${glyphBase}/brand-inforisen.png`;
 
 /** Slot angles in degrees — 0 = 3 o'clock, positive = downward. */
 export const ORBITAL_STACK_SLOT_ANGLES = [
