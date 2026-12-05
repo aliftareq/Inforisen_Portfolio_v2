@@ -69,20 +69,20 @@ export const aiAvatarData: AiAvatarData = {
     },
   ],
   timeline: [
-    { id: 1, start: 0.34, end: 0.4625, lineIds: ["chatbot"] },
+    { id: 1, start: 0.38, end: 0.53, lineIds: ["chatbot"] },
     {
       id: 2,
-      start: 0.4625,
-      end: 0.585,
+      start: 0.53,
+      end: 0.66,
       lineIds: ["voice-top", "assistant"],
     },
     {
       id: 3,
-      start: 0.585,
-      end: 0.7075,
+      start: 0.66,
+      end: 0.77,
       lineIds: ["integration", "automation"],
     },
-    { id: 4, start: 0.7075, end: 0.84, lineIds: ["voice-low", "support"] },
+    { id: 4, start: 0.77, end: 0.88, lineIds: ["voice-low", "support"] },
   ],
   labels: [
     {

@@ -233,6 +233,19 @@ export function AiAvatarDesktopStage({
             />
           </div>
         </div>
+        <div className="ai-avatar__fade ai-avatar__fade--c" aria-hidden>
+          <div className="ai-avatar__fade-inset">
+            <Image
+              src={assets.glowEllipse}
+              alt=""
+              width={2120}
+              height={533}
+              sizes="100vw"
+              className="size-full"
+            />
+          </div>
+        </div>
+        <div className="ai-avatar__bottom-veil" aria-hidden />
 
         <div className="ai-avatar__layer ai-avatar__pills">
           {labels.map((label) => {

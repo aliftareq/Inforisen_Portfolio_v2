@@ -9,7 +9,7 @@
 @media (min-width: 1024px) {
   /* Tall track from first paint (lg); JS only adds --static to disable */
   .ai-avatar:not(.ai-avatar--static) {
-    height: calc(var(--ai-avatar-track-svh, 480) * 1svh);
+    height: calc(var(--ai-avatar-track-svh, 520) * 1svh);
     padding-top: 0;
   }
 
@@ -158,6 +158,28 @@
   top: calc(737 / 1070 * 100%);
 }
 
+/* Extra fog below — masks avatar bottom while emerging */
+.ai-avatar__fade--c {
+  top: calc(799 / 1070 * 100%);
+}
+
+.ai-avatar__bottom-veil {
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(140 / 1070 * 100%);
+  background: linear-gradient(
+    to top,
+    #fff 0%,
+    #fff 55%,
+    rgba(255, 255, 255, 0.92) 78%,
+    transparent 100%
+  );
+}
+
 .ai-avatar__fade-inset {
   position: absolute;
   inset: -30.03% -5.21%;
@@ -171,7 +193,7 @@
 }
 
 .ai-avatar__pills {
-  z-index: 4;
+  z-index: 5;
 }
 
 .ai-avatar__pill {

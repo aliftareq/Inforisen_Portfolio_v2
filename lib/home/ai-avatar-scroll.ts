@@ -1,23 +1,23 @@
 import type { AiAvatarLineId, AiAvatarTimelineGroup } from "@/types/home/ai-avatar";
 
-export const AI_AVATAR_TRACK_SVH = 480;
+export const AI_AVATAR_TRACK_SVH = 520;
 
 export const AI_AVATAR_EMERGE_START = 0;
-export const AI_AVATAR_EMERGE_END = 0.32;
+export const AI_AVATAR_EMERGE_END = 0.36;
 
 /** All connector lines finished */
-export const AI_AVATAR_LINES_COMPLETE = 0.84;
+export const AI_AVATAR_LINES_COMPLETE = 0.88;
 
 /** Together — pills rise from the white fade like a submarine */
 export const AI_AVATAR_PILLS_RISE_START = AI_AVATAR_LINES_COMPLETE;
 /** Pills lock in before the sticky runway ends */
-export const AI_AVATAR_PILLS_RISE_END = 0.9;
+export const AI_AVATAR_PILLS_RISE_END = 0.93;
 
-export const AI_AVATAR_HOLD_START = 0.9;
+export const AI_AVATAR_HOLD_START = 0.93;
 export const AI_AVATAR_HOLD_END = 1;
 
 /** Higher = lines use more of each group window (slower draw) */
-export const AI_AVATAR_LINE_DRAW_PHASE = 0.88;
+export const AI_AVATAR_LINE_DRAW_PHASE = 0.94;
 
 export const AI_AVATAR_EMERGE_Y_PX = 560;
 export const AI_AVATAR_EMERGE_SCALE_FROM = 0.96;
