@@ -3,7 +3,7 @@ import type { AiAvatarLineId, AiAvatarTimelineGroup } from "@/types/home/ai-avat
 export const AI_AVATAR_TRACK_SVH = 520;
 
 export const AI_AVATAR_EMERGE_START = 0;
-export const AI_AVATAR_EMERGE_END = 0.36;
+export const AI_AVATAR_EMERGE_END = 0.3;
 
 /** All connector lines finished */
 export const AI_AVATAR_LINES_COMPLETE = 0.88;
