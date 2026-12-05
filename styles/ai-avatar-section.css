@@ -9,7 +9,7 @@
 @media (min-width: 1024px) {
   /* Tall track from first paint (lg); JS only adds --static to disable */
   .ai-avatar:not(.ai-avatar--static) {
-    height: calc(var(--ai-avatar-track-svh, 400) * 1svh);
+    height: calc(var(--ai-avatar-track-svh, 480) * 1svh);
     padding-top: 0;
   }
 
@@ -180,7 +180,8 @@
   align-items: center;
   justify-content: center;
   height: calc(54 / 1070 * 100%);
-  min-height: 40px;
+  min-height: 0;
+  max-height: 54px;
   padding: 0 calc(26 / 1920 * 100cqw);
   border-radius: 999px;
   background: rgba(243, 243, 243, 0.65);

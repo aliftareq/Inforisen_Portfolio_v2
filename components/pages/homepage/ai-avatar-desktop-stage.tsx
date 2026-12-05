@@ -5,12 +5,12 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useSpring,
 } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { AiAvatarConnectorLines } from "@/components/pages/homepage/ai-avatar-connector-lines";
 import { aiAvatarData } from "@/data/home/ai-avatar";
+import { aiAvatarLabelCanvasPosition } from "@/lib/home/ai-avatar-layout";
 import {
   AI_AVATAR_HOLD_START,
   AI_AVATAR_PILL_BLUR_FROM,
@@ -63,6 +63,10 @@ export function AiAvatarDesktopStage({
   const reduceMotion = useReducedMotion();
   const isStatic = Boolean(staticFinal || reduceMotion);
   const { labels, lines, timeline, assets } = aiAvatarData;
+  const lineById = useMemo(
+    () => new Map(lines.map((line) => [line.id, line])),
+    [lines],
+  );
   const avatarWrapRef = useRef<HTMLDivElement>(null);
   const pillRefs = useRef<Map<string, HTMLSpanElement>>(new Map());
   const [pulseActive, setPulseActive] = useState(false);
@@ -72,12 +76,6 @@ export function AiAvatarDesktopStage({
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 92,
-    damping: 28,
-    mass: 0.28,
   });
 
   const applyProgress = useCallback(
@@ -121,14 +119,14 @@ export function AiAvatarDesktopStage({
     [labels, timeline],
   );
 
-  useMotionValueEvent(smoothProgress, "change", (p) => {
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (isStatic) return;
     applyProgress(p);
   });
 
   useEffect(() => {
-    applyProgress(isStatic ? 1 : smoothProgress.get());
-  }, [applyProgress, isStatic, smoothProgress]);
+    applyProgress(isStatic ? 1 : scrollYProgress.get());
+  }, [applyProgress, isStatic, scrollYProgress]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -237,7 +235,13 @@ export function AiAvatarDesktopStage({
         </div>
 
         <div className="ai-avatar__layer ai-avatar__pills">
-          {labels.map((label) => (
+          {labels.map((label) => {
+            const line = lineById.get(label.lineId);
+            const anchor = line
+              ? aiAvatarLabelCanvasPosition(label, line)
+              : { x: label.x, y: label.y };
+
+            return (
             <span
               key={label.id}
               ref={(node) => {
@@ -246,8 +250,8 @@ export function AiAvatarDesktopStage({
               }}
               className={cn("ai-avatar__pill", pillAnchorClass(label.anchor))}
               style={{
-                left: `${(label.x / CANVAS_W) * 100}%`,
-                top: `${(label.y / CANVAS_H) * 100}%`,
+                left: `${(anchor.x / CANVAS_W) * 100}%`,
+                top: `${(anchor.y / CANVAS_H) * 100}%`,
                 ...(isStatic
                   ? {
                       opacity: 1,
@@ -259,7 +263,8 @@ export function AiAvatarDesktopStage({
             >
               <span className="ai-avatar__pill-text">{label.text}</span>
             </span>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

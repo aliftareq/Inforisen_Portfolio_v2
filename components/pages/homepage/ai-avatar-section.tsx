@@ -6,6 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { AiAvatarDesktopStage } from "@/components/pages/homepage/ai-avatar-desktop-stage";
 import { AiAvatarMobile } from "@/components/pages/homepage/ai-avatar-mobile";
 import { aiAvatarData } from "@/data/home/ai-avatar";
+import { AI_AVATAR_TRACK_SVH } from "@/lib/home/ai-avatar-scroll";
 import { cn } from "@/lib/utils";
 
 import "@/styles/ai-avatar-section.css";
@@ -51,7 +52,7 @@ export function AiAvatarSection({ className }: AiAvatarSectionProps) {
       style={
         !useStaticDesktop && desktopMq
           ? ({
-              ["--ai-avatar-track-svh" as string]: "400",
+              ["--ai-avatar-track-svh" as string]: String(AI_AVATAR_TRACK_SVH),
             } as CSSProperties)
           : undefined
       }
