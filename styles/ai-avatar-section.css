@@ -9,7 +9,7 @@
 @media (min-width: 1024px) {
   /* Tall track from first paint (lg); JS only adds --static to disable */
   .ai-avatar:not(.ai-avatar--static) {
-    height: calc(var(--ai-avatar-track-svh, 520) * 1svh);
+    height: calc(var(--ai-avatar-track-svh, 660) * 1svh);
     padding-top: 0;
   }
 
@@ -78,6 +78,7 @@
   stroke-linejoin: round;
   stroke-width: 2.25;
   vector-effect: non-scaling-stroke;
+  will-change: stroke-dashoffset;
 }
 
 .ai-avatar__line-spark {
@@ -216,10 +217,11 @@
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   will-change: transform, opacity, filter;
+  transition: none;
 }
 
 .ai-avatar__pill--anchor-center-x-bottom {
-  transform: translate(-50%, 0);
+  transform: translate(-50%, -100%);
 }
 
 .ai-avatar__pill--anchor-right-center-y {

@@ -1,29 +1,27 @@
 import type { AiAvatarLineId, AiAvatarTimelineGroup } from "@/types/home/ai-avatar";
 
-export const AI_AVATAR_TRACK_SVH = 520;
+export const AI_AVATAR_TRACK_SVH = 660;
 
 export const AI_AVATAR_EMERGE_START = 0;
-export const AI_AVATAR_EMERGE_END = 0.3;
+export const AI_AVATAR_EMERGE_END = 0.27;
 
 /** All connector lines finished */
-export const AI_AVATAR_LINES_COMPLETE = 0.88;
+export const AI_AVATAR_LINES_COMPLETE = 0.94;
 
-/** Together — pills rise from the white fade like a submarine */
-export const AI_AVATAR_PILLS_RISE_START = AI_AVATAR_LINES_COMPLETE;
-/** Pills lock in before the sticky runway ends */
-export const AI_AVATAR_PILLS_RISE_END = 0.93;
+/** Per group: line draw uses first share; pills only after line draw reaches 1 */
+export const AI_AVATAR_GROUP_LINE_SHARE = 0.76;
 
-export const AI_AVATAR_HOLD_START = 0.93;
+export const AI_AVATAR_HOLD_START = AI_AVATAR_LINES_COMPLETE;
 export const AI_AVATAR_HOLD_END = 1;
 
-/** Higher = lines use more of each group window (slower draw) */
-export const AI_AVATAR_LINE_DRAW_PHASE = 0.94;
+/** @deprecated Use AI_AVATAR_GROUP_LINE_SHARE */
+export const AI_AVATAR_LINE_DRAW_PHASE = AI_AVATAR_GROUP_LINE_SHARE;
 
 export const AI_AVATAR_EMERGE_Y_PX = 560;
 export const AI_AVATAR_EMERGE_SCALE_FROM = 0.96;
 export const AI_AVATAR_EMERGE_OPACITY_FROM = 0.1;
 
-export const AI_AVATAR_PILL_SUBMERGE_Y = 52;
+export const AI_AVATAR_PILL_SUBMERGE_Y = 60;
 export const AI_AVATAR_PILL_FLOAT_PX = 16;
 export const AI_AVATAR_PILL_BLUR_FROM = 12;
 export const AI_AVATAR_PILL_SCALE_FROM = 0.86;
@@ -44,6 +42,12 @@ export function segmentProgress(progress: number, start: number, end: number) {
 export function easeOutCubic(t: number) {
   const x = clamp01(t);
   return 1 - Math.pow(1 - x, 3);
+}
+
+/** Symmetric ease — scroll-scrubbed strokes feel less “tup” than ease-out */
+export function smoothstep01(t: number) {
+  const x = clamp01(t);
+  return x * x * (3 - 2 * x);
 }
 
 export function aiAvatarEmergence(progress: number) {
@@ -76,20 +80,32 @@ export function aiAvatarGroupLocalProgress(
 }
 
 export function aiAvatarLineDrawProgress(local: number) {
-  const raw = clamp01(local / AI_AVATAR_LINE_DRAW_PHASE);
-  return easeOutCubic(raw);
+  const raw = clamp01(local / AI_AVATAR_GROUP_LINE_SHARE);
+  return smoothstep01(raw);
 }
 
-/** Shared pill rise after every line has reached its tip */
-export function aiAvatarUnifiedPillsProgress(progress: number) {
-  if (progress < AI_AVATAR_PILLS_RISE_START) return 0;
+/** Pill rise only after this group’s line draw has finished (same progress as lines). */
+export function aiAvatarPillProgressForId(
+  progress: number,
+  lineId: AiAvatarLineId,
+  timeline: AiAvatarTimelineGroup[],
+): number {
   if (progress >= AI_AVATAR_HOLD_START) return 1;
-  const t = segmentProgress(
-    progress,
-    AI_AVATAR_PILLS_RISE_START,
-    AI_AVATAR_PILLS_RISE_END,
-  );
-  return easeOutCubic(t);
+  const group = timeline.find((g) => g.lineIds.includes(lineId));
+  if (!group) return 0;
+  const local = aiAvatarGroupLocalProgress(progress, group);
+  const lineDraw = aiAvatarLineDrawProgress(local);
+  if (lineDraw < 0.999) return 0;
+
+  if (local <= AI_AVATAR_GROUP_LINE_SHARE) return 0;
+  const pillSpan = Math.max(1e-6, 1 - AI_AVATAR_GROUP_LINE_SHARE);
+  const raw = clamp01((local - AI_AVATAR_GROUP_LINE_SHARE) / pillSpan);
+  return smoothstep01(raw);
+}
+
+/** @deprecated Pills rise per line group, not all at once */
+export function aiAvatarUnifiedPillsProgress(progress: number) {
+  return progress >= AI_AVATAR_HOLD_START ? 1 : 0;
 }
 
 export function aiAvatarLineProgressForId(
@@ -102,15 +118,6 @@ export function aiAvatarLineProgressForId(
   const local = aiAvatarGroupLocalProgress(progress, group);
   if (progress >= AI_AVATAR_HOLD_START) return 1;
   return aiAvatarLineDrawProgress(local);
-}
-
-/** @deprecated Per-group pills; use aiAvatarUnifiedPillsProgress */
-export function aiAvatarPillProgressForId(
-  progress: number,
-  _lineId: AiAvatarLineId,
-  _timeline: AiAvatarTimelineGroup[],
-): number {
-  return aiAvatarUnifiedPillsProgress(progress);
 }
 
 export function aiAvatarSparkDashoffset(draw: number) {

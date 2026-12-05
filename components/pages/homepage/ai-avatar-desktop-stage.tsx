@@ -5,6 +5,7 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
+  useSpring,
 } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -21,8 +22,9 @@ import {
   aiAvatarEmergence,
   AI_AVATAR_PILL_OPACITY_FROM,
   AI_AVATAR_PILL_SUBMERGE_Y,
-  aiAvatarUnifiedPillsProgress,
+  aiAvatarPillProgressForId,
 } from "@/lib/home/ai-avatar-scroll";
+import type { AiAvatarTimelineGroup } from "@/types/home/ai-avatar";
 import type { AiAvatarLabel } from "@/types/home/ai-avatar";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +50,7 @@ function pillAnchorClass(anchor: AiAvatarLabel["anchor"]) {
 function pillBaseTransform(anchor: AiAvatarLabel["anchor"]) {
   switch (anchor) {
     case "center-x-bottom":
-      return "translate(-50%, 0)";
+      return "translate(-50%, -100%)";
     case "right-center-y":
       return "translate(-100%, -50%)";
     case "left-center-y":
@@ -78,9 +80,16 @@ export function AiAvatarDesktopStage({
     offset: ["start start", "end end"],
   });
 
+  const lineScrollSmooth = useSpring(scrollYProgress, {
+    stiffness: 64,
+    damping: 26,
+    mass: 0.38,
+    restDelta: 0.0008,
+  });
+
   const applyProgress = useCallback(
-    (progress: number) => {
-      setLineProgress(progress);
+    (progress: number, lineProgressValue = progress) => {
+      setLineProgress(lineProgressValue);
 
       const emerge = aiAvatarEmergence(progress);
       const wrap = avatarWrapRef.current;
@@ -90,11 +99,14 @@ export function AiAvatarDesktopStage({
         wrap.style.transform = `translateY(${yCqw}cqw) scale(${emerge.scale})`;
       }
 
-      const pillT = aiAvatarUnifiedPillsProgress(progress);
-
       labels.forEach((label) => {
         const el = pillRefs.current.get(label.id);
         if (!el) return;
+        const pillT = aiAvatarPillProgressForId(
+          lineProgressValue,
+          label.lineId,
+          timeline as AiAvatarTimelineGroup[],
+        );
         const buried = 1 - pillT;
         const submarineY = buried * AI_AVATAR_PILL_SUBMERGE_Y;
         const driftX =
@@ -121,11 +133,17 @@ export function AiAvatarDesktopStage({
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (isStatic) return;
-    applyProgress(p);
+    applyProgress(p, lineScrollSmooth.get());
+  });
+
+  useMotionValueEvent(lineScrollSmooth, "change", (lineP) => {
+    if (isStatic) return;
+    applyProgress(scrollYProgress.get(), lineP);
   });
 
   useEffect(() => {
-    applyProgress(isStatic ? 1 : scrollYProgress.get());
+    const p = isStatic ? 1 : scrollYProgress.get();
+    applyProgress(p, p);
   }, [applyProgress, isStatic, scrollYProgress]);
 
   useEffect(() => {

@@ -17,6 +17,11 @@ type AiAvatarConnectorLinesProps = {
   pulseActive: boolean;
 };
 
+function smoothstepTipDiamond(t: number) {
+  const x = clamp01(t);
+  return x * x * (3 - 2 * x);
+}
+
 function diamondPoints(cx: number, cy: number, size = 5.5) {
   return `${cx} ${cy - size} ${cx + size} ${cy} ${cx} ${cy + size} ${cx - size} ${cy}`;
 }
@@ -37,7 +42,8 @@ export function AiAvatarConnectorLines({
         const complete =
           progress >= AI_AVATAR_HOLD_START || draw >= 0.999;
         const dashOffset = 1 - draw;
-        const tipDiamondOpacity = clamp01((draw - 0.97) / 0.03);
+        const tipDiamondOpacity =
+          draw <= 0.88 ? 0 : smoothstepTipDiamond((draw - 0.88) / 0.12);
         const headDiamondOpacity = draw > 0.001 ? 1 : 0;
         return {
           line,
