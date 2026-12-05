@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { LinkTo } from "@/components/shared/link-to";
+import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import {
   SectionMetaRow,
   SectionScrollProvider,
@@ -52,38 +52,13 @@ export function AboutSection({ className }: AboutSectionProps) {
               />
 
               <AboutScrollReveal revealStart={0.52} revealEnd={0.64} className="flex justify-center">
-                <LinkTo
+                <SplitCtaButton
                   href={cta.href}
-                  className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
-                >
-                  <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-                    <span className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%]">
-                      <Image
-                        src={assets.ctaArrow}
-                        alt=""
-                        width={65}
-                        height={52}
-                        className="block size-full max-w-none"
-                      />
-                    </span>
-                  </span>
-                  <span className="relative col-1 row-1 ml-[51.32px] h-[52px] w-[178.678px]">
-                    <span className="absolute top-0 left-[2.68px] flex h-[52px] w-[176px] items-center justify-center">
-                      <span className="pointer-events-none absolute inset-[-11.54%_-6.82%_-34.62%_-5.36%]">
-                        <Image
-                          src={assets.ctaButtonBg}
-                          alt=""
-                          width={176}
-                          height={52}
-                          className="block size-full max-w-none"
-                        />
-                      </span>
-                      <span className="relative z-10 whitespace-nowrap text-base leading-[1.5] font-medium text-white">
-                        {cta.label}
-                      </span>
-                    </span>
-                  </span>
-                </LinkTo>
+                  label={cta.label}
+                  arrowSrc={assets.ctaArrow}
+                  buttonBgSrc={assets.ctaButtonBg}
+                  labelClassName="text-white"
+                />
               </AboutScrollReveal>
             </div>
 

@@ -15,6 +15,8 @@ type NavbarProps = {
   variant?: NavbarVariant;
   /** Sticks to viewport top while scrolling; overlay variant gains glass chrome off the hero */
   sticky?: boolean;
+  /** Absolute transparent bar over page content (e.g. services hero) without overlay wordmark */
+  floating?: boolean;
   /** Logo slides from left, CTA from right on first paint (home hero) */
   entranceMotion?: boolean;
 };
@@ -23,6 +25,7 @@ export function Navbar({
   className,
   variant = "default",
   sticky = false,
+  floating = false,
   entranceMotion = false,
 }: NavbarProps) {
   const { logo, links, cta } = navbarData;
@@ -48,8 +51,12 @@ export function Navbar({
       className={cn(
         "flex w-full justify-center px-6 pt-9 pb-3 sm:px-10",
         sticky && "sticky top-0 z-[60] bg-transparent",
-        !sticky && isOverlay && "absolute inset-x-0 top-0 z-50 bg-transparent",
-        !sticky && !isOverlay && "relative bg-white",
+        floating && "absolute inset-x-0 top-0 z-50 bg-transparent",
+        !sticky &&
+          !floating &&
+          isOverlay &&
+          "absolute inset-x-0 top-0 z-50 bg-transparent",
+        !sticky && !floating && !isOverlay && "relative bg-white",
         className,
       )}
     >

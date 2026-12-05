@@ -1,0 +1,24 @@
+---
+description: Scaffold new App Router pages under AGENTS.md folder rules
+alwaysApply: true
+---
+
+# New route checklist
+
+When adding a **new public page** (e.g. `/about`, `/services`, `/contact`):
+
+1. **Route segment** — `app/(pages)/<segment>/page.tsx` only (routing files). URL segment name must match links in `data/` (plural `services` → `/services`, not `service`).
+
+2. **Route UI** — Colocate in `app/(pages)/<segment>/_components/` (underscore required). Do not put reusable page sections in `app/` outside `_components`.
+
+3. **Data** — `data/<segment>/` (e.g. `data/services/page.ts` for the listing page).
+
+4. **Types** — `types/<segment>/` for page-specific types.
+
+5. **Images** — `public/images/pages/<segment>/` (theme subfolders only if the app supports dark mode).
+
+6. **Shared UI** — Cross-route components stay in `components/shared/` or `components/ui/`; multi-section page building blocks used only on one route stay in that route’s `_components/` unless reused on 2+ routes (then `components/shared/` or `components/pages/<page>/` per existing homepage pattern).
+
+7. **Links** — Use `LinkTo`, not `next/link` directly.
+
+Before finishing, confirm navbar/footer/mock hrefs resolve to the new `app/(pages)/` segment.
