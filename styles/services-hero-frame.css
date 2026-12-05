@@ -1,0 +1,67 @@
+.services-hero-frame-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.services-hero-frame {
+  display: block;
+  height: 100%;
+  width: 100%;
+  min-height: 100%;
+  min-width: 100%;
+  max-width: none;
+}
+
+.services-hero-cloud {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.services-hero-cloud--left {
+  animation: services-hero-cloud-left 34s ease-in-out infinite;
+}
+
+.services-hero-cloud--right {
+  animation: services-hero-cloud-right 28s ease-in-out infinite 1.2s;
+}
+
+.services-hero-cloud--bleed {
+  animation: services-hero-cloud-bleed 38s ease-in-out infinite 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero-cloud {
+    animation: none !important;
+  }
+}
+
+@keyframes services-hero-cloud-left {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(36px, -4px);
+  }
+}
+
+@keyframes services-hero-cloud-right {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-28px, 5px);
+  }
+}
+
+@keyframes services-hero-cloud-bleed {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(22px, -3px);
+  }
+}

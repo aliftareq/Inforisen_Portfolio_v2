@@ -7,6 +7,9 @@ export type ServicesHeroPill = {
   offsetX: number;
   /** Distance from top of hero at 920px design height */
   topPx: number;
+  /** Figma rotation wrapper (axis-aligned bbox), when `rotationDeg` is set */
+  boxWidthPx?: number;
+  boxHeightPx?: number;
 };
 
 export type ServicesHeroData = {

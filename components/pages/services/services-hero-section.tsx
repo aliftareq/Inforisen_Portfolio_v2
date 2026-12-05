@@ -1,12 +1,10 @@
 import Image from "next/image";
 
+import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { servicesPageData } from "@/data/services/page";
 import type { ServicesHeroPill } from "@/types/services/page";
-
-const FIGMA_W = 1920;
-const FIGMA_H = 920;
 
 export function ServicesHeroSection() {
   const { hero } = servicesPageData;
@@ -15,29 +13,12 @@ export function ServicesHeroSection() {
   return (
     <section
       className="relative w-full overflow-hidden bg-[#f5f5f5]"
-      style={{
-        height: FIGMA_H,
-        backgroundImage:
-          "linear-gradient(180deg, rgba(244, 244, 245, 0.35) 42.69%, rgba(155, 203, 255, 0.35) 100%)",
-      }}
+      style={{ height: 920 }}
     >
-      {/* Figma Frame 2147243688 — fixed 1920×920 artboard, centered */}
-      <div className="pointer-events-none absolute top-0 left-1/2 isolate h-full w-[1920px] max-w-none -translate-x-1/2">
-        <div className="absolute inset-0 z-0">
-          <HeroSkyEllipses src={assets.skyEllipses} />
-        </div>
+      <ServicesHeroFrameBackground />
 
-        <div className="absolute inset-0 z-[1] overflow-hidden">
-          <Image
-            src={assets.heroBackground}
-            alt=""
-            width={FIGMA_W}
-            height={FIGMA_H}
-            className="absolute top-0 left-0 h-[84.85%] w-full max-w-none object-cover object-top"
-            priority
-          />
-        </div>
-
+      {/* Figma pill positions — 1920×920 artboard, centered */}
+      <div className="pointer-events-none absolute inset-0 z-[1] mx-auto w-full max-w-[1920px]">
         <HeroPillsLayer pills={pills} />
       </div>
 
@@ -93,34 +74,31 @@ export function ServicesHeroSection() {
   );
 }
 
-function HeroSkyEllipses({ src }: { src: string }) {
-  return (
-    <div
-      className="pointer-events-none absolute top-[-736px] left-1/2 h-[1025px] w-[2500px] max-w-none -translate-x-1/2"
-      aria-hidden
-    >
-      <div className="absolute inset-[-28%_-11.5%] -scale-y-100">
-        <Image src={src} alt="" width={2500} height={1025} className="size-full max-w-none" priority />
-      </div>
-    </div>
-  );
-}
-
 function HeroPillsLayer({ pills }: { pills: ServicesHeroPill[] }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-[3] hidden lg:block">
-      {pills.map((pill) => (
-        <div
-          key={pill.label}
-          className="pointer-events-auto absolute -translate-x-1/2"
-          style={{
-            left: `calc(50% + ${pill.offsetX}px)`,
-            top: pill.topPx,
-          }}
-        >
-          <HeroServicePill rotationDeg={pill.rotationDeg} label={pill.label} />
-        </div>
-      ))}
+      {pills.map((pill) => {
+        const rotated = pill.rotationDeg != null && pill.rotationDeg !== 0;
+        return (
+          <div
+            key={pill.label}
+            className={
+              rotated
+                ? "pointer-events-auto absolute flex -translate-x-1/2 items-center justify-center"
+                : "pointer-events-auto absolute -translate-x-1/2"
+            }
+            style={{
+              left: `calc(50% + ${pill.offsetX}px)`,
+              top: pill.topPx,
+              ...(rotated && pill.boxWidthPx && pill.boxHeightPx
+                ? { width: pill.boxWidthPx, height: pill.boxHeightPx }
+                : {}),
+            }}
+          >
+            <HeroServicePill rotationDeg={pill.rotationDeg} label={pill.label} />
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -156,7 +134,7 @@ function HeroServicePill({
   if (!rotationDeg) return inner;
 
   return (
-    <div className="flex items-center justify-center" style={{ transform: `rotate(${rotationDeg}deg)` }}>
+    <div className="shrink-0" style={{ transform: `rotate(${rotationDeg}deg)` }}>
       {inner}
     </div>
   );
