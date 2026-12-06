@@ -55,8 +55,9 @@ function useStatSurfaceMotion(revealStart: number, revealEnd: number) {
   });
 
   /** Snap visible once reveal begins — stay gray at bottom, no opacity fade-in. */
-  const revealOpacity: MotionValue<number> = useTransform(progress, (p) =>
-    p <= 0 ? 0 : 1,
+  const revealOpacity: MotionValue<number> = useTransform(
+    progress,
+    (p): number => (p <= 0 ? 0 : 1),
   );
   const opacity: MotionValue<number> = useTransform(
     [revealOpacity, chromeOpacity],

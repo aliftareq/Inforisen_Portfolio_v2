@@ -32,7 +32,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
               height={18}
               className="size-[18px] shrink-0"
             />
-            <span className="text-base font-[510] text-[#13203b]">
+            <span className="text-base font-medium text-[#13203b]">
               {serviceLabel}
             </span>
           </div>
@@ -78,7 +78,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
                       height={24}
                       className="size-6 rotate-90"
                     />
-                    <span className="text-lg font-[510] text-black">
+                    <span className="text-lg font-medium text-black">
                       {subItem}
                     </span>
                   </div>

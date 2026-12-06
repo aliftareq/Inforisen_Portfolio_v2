@@ -114,10 +114,12 @@ function HeroPillsLayer({
             key={pill.label}
             active={active}
             index={index}
+            centerAnchorX
+            fallDistancePx={Math.min(520, Math.max(160, pill.topPx - 90))}
             className={
               rotated
-                ? "pointer-events-auto absolute flex -translate-x-1/2 items-center justify-center"
-                : "pointer-events-auto absolute -translate-x-1/2"
+                ? "pointer-events-auto absolute flex items-center justify-center"
+                : "pointer-events-auto absolute"
             }
             style={{
               left: `calc(50% + ${pill.offsetX}px)`,
@@ -145,8 +147,13 @@ function MobileHeroPills({
   return (
     <div className="relative z-10 mx-auto mt-4 flex flex-wrap justify-center gap-2 px-4 pb-8 lg:hidden">
       {pills.map((pill, index) => (
-        <ServicesHeroPillBubble key={pill.label} active={active} index={index}>
-          <span className="inline-flex h-11 items-center rounded-full bg-white/65 px-4 text-sm font-[510] text-[#13203b] shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] backdrop-blur-[30px]">
+        <ServicesHeroPillBubble
+          key={pill.label}
+          active={active}
+          index={index}
+          fallDistancePx={72 + (index % 3) * 20}
+        >
+          <span className="inline-flex h-11 items-center rounded-full bg-white/65 px-4 text-sm font-medium text-[#13203b] shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] backdrop-blur-[30px]">
             {pill.label}
           </span>
         </ServicesHeroPillBubble>
@@ -163,7 +170,7 @@ function HeroServicePill({
   rotationDeg?: number;
 }) {
   const inner = (
-    <span className="inline-flex h-[54px] items-center justify-center whitespace-nowrap rounded-full bg-white/65 px-[26px] py-2 text-lg font-[510] leading-[1.3] text-[#13203b] shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] backdrop-blur-[30px]">
+    <span className="inline-flex h-[54px] items-center justify-center whitespace-nowrap rounded-full bg-white/65 px-[26px] py-2 text-lg font-medium leading-[1.3] text-[#13203b] shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] backdrop-blur-[30px]">
       {label}
     </span>
   );

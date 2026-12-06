@@ -1,0 +1,38 @@
+@keyframes about-mission-scroll-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes about-mission-scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.about-mission__column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-mission__column--up {
+  animation: about-mission-scroll-up 28s linear infinite;
+}
+
+.about-mission__column--down {
+  animation: about-mission-scroll-down 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-mission__column--up,
+  .about-mission__column--down {
+    animation: none;
+  }
+}

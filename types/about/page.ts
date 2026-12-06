@@ -1,0 +1,91 @@
+import type { SectionMetaHeader } from "@/types/shared/section-meta";
+import type { ServicesHeroData } from "@/types/services/page";
+
+export type AboutStatCard = {
+  id: string;
+  value: string;
+  label: string;
+  index: string;
+  background: string;
+  heightClass: string;
+  offsetClass?: string;
+  thumbnailSrc?: string;
+};
+
+export type AboutStoryTab = {
+  id: string;
+  label: string;
+};
+
+export type AboutStoryCard = {
+  title: string;
+  body: string;
+};
+
+export type AboutWhyWorkFeature = {
+  id: string;
+  title: string;
+  icon: string;
+};
+
+export type AboutPageData = {
+  hero: ServicesHeroData & {
+    carousel: {
+      wideSrc: string;
+      narrowSrc: string;
+    };
+  };
+  teamIntro: {
+    statementPrimary: string;
+    statementSecondary: string;
+    cta: { label: string; href: string };
+    stats: AboutStatCard[];
+    assets: {
+      ctaArrow: string;
+      ctaButtonBg: string;
+    };
+  };
+  story: {
+    header: SectionMetaHeader;
+    headline: { lineOne: string; accent: string };
+    cta: { label: string; href: string };
+    tabs: AboutStoryTab[];
+    heroImage: string;
+    cards: AboutStoryCard[];
+    assets: {
+      sectionLine: string;
+      ctaArrow: string;
+      ctaButtonBg: string;
+    };
+  };
+  mission: {
+    header: SectionMetaHeader;
+    headline: { prefix: string; accent: string };
+    description: string;
+    cta: { label: string; href: string };
+    wordmark: { before: string; after: string; photoSrc: string };
+    gallery: {
+      tallSrc: string;
+      shortCoverSrc: string;
+      shortOverlaySrc: string;
+    };
+    assets: {
+      sectionLine: string;
+      ctaArrow: string;
+      ctaButtonBg: string;
+    };
+  };
+  whyWork: {
+    header: SectionMetaHeader;
+    headline: string;
+    description: string;
+    cta: { label: string; href: string };
+    features: AboutWhyWorkFeature[];
+    assets: {
+      sectionLine: string;
+      meetingImage: string;
+      ctaArrow: string;
+      ctaButtonBg: string;
+    };
+  };
+};

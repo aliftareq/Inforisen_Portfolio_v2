@@ -4,9 +4,14 @@ import { cn } from "@/lib/utils";
 
 type BrandSectionProps = {
   className?: string;
+  /** When false, only the logo marquee strip is shown (e.g. About page). */
+  showHeading?: boolean;
 };
 
-export function BrandSection({ className }: BrandSectionProps) {
+export function BrandSection({
+  className,
+  showHeading = true,
+}: BrandSectionProps) {
   const { heading, logos, layout, rows, marquee } = brandData;
 
   const stripWidthPx = 1320;
@@ -19,17 +24,25 @@ export function BrandSection({ className }: BrandSectionProps) {
   return (
     <section
       className={cn("relative w-full bg-white", className)}
-      aria-labelledby="brand-section-heading"
+      aria-labelledby={showHeading ? "brand-section-heading" : undefined}
+      aria-label={showHeading ? undefined : "Partner logos"}
     >
-      <div className="info_container flex flex-col items-center gap-[35px] pt-[60px] pb-16">
-        <p
-          id="brand-section-heading"
-          className="text-center text-base leading-[1.35] font-[510] text-[#0d1201]"
-        >
-          {heading.prefix}
-          <span className="font-semibold text-brand">{heading.highlight}</span>
-          {heading.suffix}
-        </p>
+      <div
+        className={cn(
+          "info_container flex flex-col items-center pb-16",
+          showHeading ? "gap-[35px] pt-[60px]" : "pt-[30px]",
+        )}
+      >
+        {showHeading ? (
+          <p
+            id="brand-section-heading"
+            className="text-center text-base leading-[1.35] font-[510] text-[#0d1201]"
+          >
+            {heading.prefix}
+            <span className="font-semibold text-brand">{heading.highlight}</span>
+            {heading.suffix}
+          </p>
+        ) : null}
 
         {/* 26086:31908 — 1320×176 clip */}
         <div className="relative h-[176px] w-full max-w-[1320px] overflow-hidden">
