@@ -1,7 +1,40 @@
+/* Masks sky to hero bounds only — not used on pill/copy wrappers */
+.services-hero-frame-viewport {
+  overflow: hidden;
+}
+
+/* Upper curved sky — elliptical mask aligned with canvas glyph field */
+.services-hero-ascii-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 52% at 50% 14%,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 52% at 50% 14%,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+}
+
+.services-hero-frame-drift {
+  transform: translateZ(0);
+}
+
+/* Extra bleed so ±6% horizontal pan never exposes empty edges */
+.services-hero-frame-bleed {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.12) translateZ(0);
+  transform-origin: center center;
+}
+
 .services-hero-frame-root {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .services-hero-frame {
@@ -11,57 +44,67 @@
   min-height: 100%;
   min-width: 100%;
   max-width: none;
+  transform: translateZ(0);
+}
+
+.services-hero-frame .services-hero-sky-glow {
+  opacity: 1;
 }
 
 .services-hero-cloud {
   transform-box: fill-box;
   transform-origin: center;
+  will-change: transform;
 }
 
 .services-hero-cloud--left {
-  animation: services-hero-cloud-left 34s ease-in-out infinite;
+  animation: services-hero-cloud-left 11s ease-in-out infinite;
 }
 
 .services-hero-cloud--right {
-  animation: services-hero-cloud-right 28s ease-in-out infinite 1.2s;
+  animation: services-hero-cloud-right 10s ease-in-out infinite 0.5s;
 }
 
 .services-hero-cloud--bleed {
-  animation: services-hero-cloud-bleed 38s ease-in-out infinite 0.6s;
+  animation: services-hero-cloud-bleed 9s ease-in-out infinite 1s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .services-hero-cloud {
     animation: none !important;
   }
+
+  .services-hero-frame-bleed {
+    transform: none;
+  }
 }
 
 @keyframes services-hero-cloud-left {
   0%,
   100% {
-    transform: translate(0, 0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate(36px, -4px);
+    transform: translate3d(4%, -1%, 0);
   }
 }
 
 @keyframes services-hero-cloud-right {
   0%,
   100% {
-    transform: translate(0, 0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate(-28px, 5px);
+    transform: translate3d(-3.5%, 0.8%, 0);
   }
 }
 
 @keyframes services-hero-cloud-bleed {
   0%,
   100% {
-    transform: translate(0, 0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate(22px, -3px);
+    transform: translate3d(3%, -0.6%, 0);
   }
 }

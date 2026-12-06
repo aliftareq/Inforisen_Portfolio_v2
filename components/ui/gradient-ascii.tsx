@@ -20,6 +20,16 @@ export type GradientASCIIProps = {
   scrambleRadius?: number;
   intro?: boolean;
   paused?: boolean;
+  /** Canvas fill as `r,g,b` — defaults to the home-hero cyan. */
+  fillRgb?: string;
+  /** Glow color as `r,g,b`. */
+  glowRgb?: string;
+  /** Drop glyphs below this normalized height (0–1). Ignored when `glyphEllipse` is set. */
+  glyphMaxY?: number;
+  /** Elliptical glyph field in normalized coords — curved top sky (services hero). */
+  glyphEllipse?: { cx: number; cy: number; rx: number; ry: number };
+  /** When false, glyphs stay fixed until hover/click (services hero). */
+  animateIdle?: boolean;
 };
 
 type Wave = { x: number; y: number; start: number };
@@ -53,6 +63,18 @@ export const HERO_ASCII_PROPS = {
   mouseInteraction: true,
   scrambleRadius: 0.1,
   intro: true,
+  fillRgb: "220,240,255",
+  glowRgb: "165,216,255",
+} as const;
+
+/** Same behavior as home; white glyphs + upper curved field on light sky. */
+export const SERVICES_ASCII_PROPS = {
+  ...HERO_ASCII_PROPS,
+  fillRgb: "255,255,255",
+  glowRgb: "200,230,255",
+  glyphOpacity: 0.32,
+  glow: 0.14,
+  glyphEllipse: { cx: 0.5, cy: 0.16, rx: 0.64, ry: 0.4 },
 } as const;
 
 export function GradientASCII({
@@ -71,6 +93,11 @@ export function GradientASCII({
   scrambleRadius = HERO_ASCII_PROPS.scrambleRadius,
   intro = HERO_ASCII_PROPS.intro,
   paused = false,
+  fillRgb = HERO_ASCII_PROPS.fillRgb,
+  glowRgb = HERO_ASCII_PROPS.glowRgb,
+  glyphMaxY = 0.72,
+  glyphEllipse,
+  animateIdle = true,
 }: GradientASCIIProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -79,6 +106,8 @@ export function GradientASCII({
   const wavesRef = useRef<Wave[]>([]);
   const introRef = useRef(intro ? 0 : 1);
   const useWideCellRef = useRef(false);
+  /** Redraw once after hover/click when `animateIdle` is false, then hold the frame. */
+  const forceRedrawRef = useRef(true);
 
   const draw = useCallback(
     (time: number) => {
@@ -89,6 +118,7 @@ export function GradientASCII({
       const w = canvas.width;
       const h = canvas.height;
       const t = (time / 1000) * speed;
+      const idleT = animateIdle ? t : 0;
       ctx.clearRect(0, 0, w, h);
       const cell =
         useWideCellRef.current && cellSizeWide != null ? cellSizeWide : cellSize;
@@ -100,23 +130,43 @@ export function GradientASCII({
       const mx = mouseRef.current.x * w;
       const my = mouseRef.current.y * h;
       const scramblePx = scrambleRadius * Math.min(w, h);
-      const flowOffset = t * flow * 12;
+      const flowOffset = idleT * flow * 12;
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
           const x = col * cell + ((row % 2) * cell) / 2;
           const wrapY = ((row * cell + flowOffset) % h + h) % h;
           const ny = wrapY / h;
-          if (ny > 0.72) continue;
-          if (steppedHash(col, row, t, DENSITY_RATE, 1) > density) continue;
+          if (glyphEllipse) {
+            const dx = (x / w - glyphEllipse.cx) / glyphEllipse.rx;
+            const dy = (ny - glyphEllipse.cy) / glyphEllipse.ry;
+            const dist2 = dx * dx + dy * dy;
+            if (dist2 > 1) continue;
+          } else if (ny > glyphMaxY) {
+            continue;
+          }
+          if (steppedHash(col, row, idleT, DENSITY_RATE, 1) > density) continue;
           let charIdx = Math.floor(
-            steppedHash(col, row, t, CHAR_SWAP_RATE, 7) * characters.length,
+            steppedHash(col, row, idleT, CHAR_SWAP_RATE, 7) * characters.length,
           );
+          const ellipseEdge =
+            glyphEllipse != null
+              ? (() => {
+                  const dx = (x / w - glyphEllipse.cx) / glyphEllipse.rx;
+                  const dy = (ny - glyphEllipse.cy) / glyphEllipse.ry;
+                  const dist2 = dx * dx + dy * dy;
+                  return Math.pow(Math.max(0, 1 - dist2), 0.5);
+                })()
+              : 1;
+          const topGlow = glyphEllipse
+            ? 0.55 + Math.pow(Math.max(0, 1 - ny / Math.max(glyphEllipse.ry * 1.1, 0.2)), 1.4) * 0.55
+            : 0.3 + (1 - ny) * 0.85;
           let alpha =
             glyphOpacity *
             introRef.current *
-            (0.3 + (1 - ny) * 0.85) *
+            ellipseEdge *
+            topGlow *
             (1 +
-              Math.sin(t * 1.5 + hash2(col, row, 5.5) * Math.PI * 2) *
+              Math.sin(idleT * 1.5 + hash2(col, row, 5.5) * Math.PI * 2) *
                 0.5 *
                 flicker);
           if (mouseInteraction && mouseRef.current.active) {
@@ -126,7 +176,7 @@ export function GradientASCII({
               charIdx = Math.floor(
                 steppedHash(col, row, t, 6, 3) * characters.length,
               );
-              alpha = Math.min(1, alpha + influence * 0.4);
+              alpha = Math.min(1, alpha + influence * 0.55);
             }
           }
           for (const wave of wavesRef.current) {
@@ -140,9 +190,9 @@ export function GradientASCII({
             }
           }
           if (alpha < 0.02) continue;
-          ctx.shadowColor = `rgba(165,216,255,${glow * alpha})`;
+          ctx.shadowColor = `rgba(${glowRgb},${glow * alpha})`;
           ctx.shadowBlur = glow * 40;
-          ctx.fillStyle = `rgba(220,240,255,${Math.min(1, alpha)})`;
+          ctx.fillStyle = `rgba(${fillRgb},${Math.min(1, alpha)})`;
           ctx.globalAlpha = alpha;
           ctx.fillText(characters[charIdx] ?? " ", x, wrapY);
           ctx.shadowBlur = 0;
@@ -155,10 +205,15 @@ export function GradientASCII({
       cellSizeWide,
       characters,
       density,
+      fillRgb,
       flicker,
       flow,
       glyphOpacity,
       glow,
+      glowRgb,
+      animateIdle,
+      glyphEllipse,
+      glyphMaxY,
       mouseInteraction,
       scrambleRadius,
       speed,
@@ -170,11 +225,24 @@ export function GradientASCII({
       if (intro && introRef.current < 1) {
         introRef.current = Math.min(1, introRef.current + 0.006);
       }
-      if (!paused) draw(time);
       wavesRef.current = wavesRef.current.filter((w) => time - w.start < 2500);
+      const introActive = intro && introRef.current < 1;
+      const interacting =
+        mouseRef.current.active || wavesRef.current.length > 0;
+      const shouldDraw =
+        !paused &&
+        (animateIdle || introActive || interacting || forceRedrawRef.current);
+
+      if (shouldDraw) {
+        draw(time);
+        if (!animateIdle && !introActive && !interacting) {
+          forceRedrawRef.current = false;
+        }
+      }
+
       rafRef.current = requestAnimationFrame(loop);
     },
-    [draw, intro, paused],
+    [animateIdle, draw, intro, paused],
   );
 
   useEffect(() => {
@@ -205,6 +273,7 @@ export function GradientASCII({
       canvas.height = Math.max(1, Math.floor(cssH * dpr));
       canvas.style.width = "";
       canvas.style.height = "";
+      forceRedrawRef.current = true;
     };
     resize();
     const ro = new ResizeObserver((entries) => resize(entries[0]));
@@ -230,11 +299,14 @@ export function GradientASCII({
           y: (e.clientY - rect.top) / rect.height,
           active: true,
         };
+        forceRedrawRef.current = true;
       }}
       onPointerLeave={() => {
         mouseRef.current.active = false;
+        forceRedrawRef.current = true;
       }}
       onPointerDown={(e) => {
+        forceRedrawRef.current = true;
         const canvas = canvasRef.current;
         const container = containerRef.current;
         const rect = container?.getBoundingClientRect();

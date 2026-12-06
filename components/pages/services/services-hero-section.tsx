@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { ServicesHeroAscii } from "@/components/pages/services/services-hero-ascii";
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
@@ -12,19 +13,22 @@ export function ServicesHeroSection() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#f5f5f5]"
+      className="relative isolate w-full bg-[#f5f5f5]"
       style={{ height: 920 }}
     >
       <ServicesHeroFrameBackground />
 
-      {/* Figma pill positions — 1920×920 artboard, centered */}
+      <div className="absolute inset-0 z-[1]">
+        <ServicesHeroAscii />
+      </div>
+
       <div className="pointer-events-none absolute inset-0 z-[1] mx-auto w-full max-w-[1920px]">
         <HeroPillsLayer pills={pills} />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 pt-[153px]">
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 pt-[153px]">
         <div className="flex w-full flex-col items-center gap-[18px]">
-          <div className="rounded-lg bg-white px-4 py-2">
+          <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">
             <div className="flex items-center gap-1 text-base font-[510] leading-[1.35]">
               <LinkTo href={breadcrumb.homeHref} className="text-[#888e9c]">
                 Home
@@ -66,6 +70,7 @@ export function ServicesHeroSection() {
           arrowSrc={assets.ctaArrow}
           buttonBgSrc={assets.ctaButtonBg}
           labelClassName="text-white"
+          className="pointer-events-auto"
         />
       </div>
 
