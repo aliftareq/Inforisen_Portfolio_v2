@@ -1,4 +1,4 @@
-import { ContactSection } from "@/components/pages/homepage/contact-section";
+import { ContactSection } from "@/components/shared/contact-section";
 import { TestimonialsSection } from "@/components/shared/testimonials-section";
 import { Navbar } from "@/components/shared/navbar";
 
