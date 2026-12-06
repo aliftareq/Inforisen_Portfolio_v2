@@ -6,11 +6,23 @@
 
 @media (width >= 64rem) {
   .services-showcase-stack {
+    --showcase-stack-step: clamp(1.5rem, 4.5vh, 3.5rem);
+    --showcase-stack-peeks: 6;
+
     gap: 6.25rem;
   }
 
+  .services-showcase-stack__scroll-tail {
+    flex-shrink: 0;
+    width: 100%;
+    pointer-events: none;
+    height: calc(
+      (100vh - 5.5rem) + var(--showcase-stack-peeks) * var(--showcase-stack-step)
+    );
+  }
+
   .services-showcase-card:not(:last-child) {
-    margin-bottom: clamp(1.5rem, 4.5vh, 3.5rem);
+    margin-bottom: var(--showcase-stack-step);
   }
 }
 

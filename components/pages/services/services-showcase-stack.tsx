@@ -13,11 +13,12 @@ export function ServicesShowcaseStack({ children }: ServicesShowcaseStackProps) 
   useServicesShowcaseScroll({ stackRef });
 
   return (
-    <div
-      ref={stackRef}
-      className="services-showcase-stack pb-8 lg:pb-16"
-    >
+    <div ref={stackRef} className="services-showcase-stack pb-8 lg:pb-0">
       {children}
+      <div
+        aria-hidden
+        className="services-showcase-stack__scroll-tail hidden lg:block"
+      />
     </div>
   );
 }
