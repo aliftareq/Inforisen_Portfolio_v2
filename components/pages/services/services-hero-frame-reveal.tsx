@@ -20,20 +20,26 @@ const driftTransition = {
 
 type ServicesHeroFrameRevealProps = {
   children: ReactNode;
+  /** When false, hold the radial mask closed until the hero is in view */
+  active?: boolean;
 };
 
 /**
  * Sky-only viewport: radial mount reveal + scaled bleed canvas so drift never
  * slices on the left/right. Foreground copy and pills are outside this tree.
  */
-export function ServicesHeroFrameReveal({ children }: ServicesHeroFrameRevealProps) {
+export function ServicesHeroFrameReveal({
+  children,
+  active = true,
+}: ServicesHeroFrameRevealProps) {
   const reduceMotion = useReducedMotion();
+  const reveal = reduceMotion || active;
 
   return (
     <motion.div
       className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-0 isolate"
       initial={reduceMotion ? false : { clipPath: CLIP_FROM }}
-      animate={{ clipPath: CLIP_TO }}
+      animate={{ clipPath: reveal ? CLIP_TO : CLIP_FROM }}
       transition={{
         duration: REVEAL_DURATION,
         ease: easeReveal,
