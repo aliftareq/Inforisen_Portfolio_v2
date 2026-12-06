@@ -8,7 +8,7 @@ import { TestimonialsSection } from "@/components/shared/testimonials-section";
 import { FaqSection } from "@/components/pages/homepage/faq-section";
 import { ContactSection } from "@/components/shared/contact-section";
 import { BlogSection } from "@/components/pages/homepage/blog-section";
-import { AiAvatarSection } from "@/components/pages/homepage/ai-avatar-section";
+import { AiAvatarSection } from "@/components/shared/ai-avatar-section";
 import { IdeasToShapeSection } from "@/components/pages/homepage/ideas-to-shape-section";
 import { WhyChooseUsSection } from "@/components/pages/homepage/why-choose-us-section";
 import { Navbar } from "@/components/shared/navbar";

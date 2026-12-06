@@ -1,3 +1,4 @@
+import { AiAvatarSection } from "@/components/shared/ai-avatar-section";
 import { ContactSection } from "@/components/shared/contact-section";
 import { TestimonialsSection } from "@/components/shared/testimonials-section";
 import { Navbar } from "@/components/shared/navbar";
@@ -22,6 +23,7 @@ export function ServicesPage() {
         <ServicesBenefitsSection />
         <TestimonialsSection />
         <ContactSection />
+        <AiAvatarSection />
       </div>
       <Navbar floating className={navbarChromeClassName} />
     </div>
