@@ -48,7 +48,7 @@ export function ServicesHeroSectionShell({
       >
         <div className="flex w-full flex-col items-center gap-[18px]">
           <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">
-            <div className="flex items-center gap-1 text-base font-[510] leading-[1.35]">
+            <div className="flex items-center gap-1 text-base font-medium leading-[1.35]">
               <LinkTo href={breadcrumb.homeHref} className="text-[#888e9c]">
                 Home
               </LinkTo>
@@ -77,7 +77,7 @@ export function ServicesHeroSectionShell({
                 </span>
               ))}
             </h1>
-            <p className="max-w-[796px] text-center text-base font-[510] leading-[1.35] text-[#343e56]">
+            <p className="max-w-[796px] text-center text-base font-medium leading-[1.35] text-[#343e56]">
               {description}
             </p>
           </div>

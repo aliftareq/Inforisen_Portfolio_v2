@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playball, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Outfit, Playball, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/shared/footer";
 import { cn } from "@/lib/utils";
@@ -31,6 +31,14 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// Split CTA labels (Figma Outfit Medium 500).
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-outfit-google",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Inforisen",
   description: "Inforisen UG — software company portfolio",
@@ -51,6 +59,7 @@ export default function RootLayout({
         inter.variable,
         playball.variable,
         plusJakarta.variable,
+        outfit.variable,
         "font-sans",
       )}
     >

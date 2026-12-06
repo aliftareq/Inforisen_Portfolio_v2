@@ -53,7 +53,7 @@ export function SplitCtaButton({
           </span>
           <span
             className={cn(
-              "relative z-10 whitespace-nowrap text-base leading-[1.5] font-medium",
+              "font-outfit relative z-10 whitespace-nowrap text-base leading-[1.5] font-medium",
               labelClassName,
             )}
           >
