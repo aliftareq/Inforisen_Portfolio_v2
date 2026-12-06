@@ -38,7 +38,7 @@ export function ServicesHeroSectionShell({
         <ServicesHeroAscii />
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-[1] mx-auto w-full max-w-[1920px]">
+      <div className="pointer-events-none absolute inset-0 z-[11] mx-auto w-full max-w-[1920px]">
         <HeroPillsLayer pills={pills} active={inView} />
       </div>
 
@@ -115,7 +115,7 @@ function HeroPillsLayer({
             active={active}
             index={index}
             centerAnchorX
-            fallDistancePx={Math.min(520, Math.max(160, pill.topPx - 90))}
+            fallDistancePx={pill.topPx + 56}
             className={
               rotated
                 ? "pointer-events-auto absolute flex items-center justify-center"

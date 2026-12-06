@@ -16,7 +16,7 @@ type ServicesHeroPillBubbleProps = {
 };
 
 const STAGGER = 0.065;
-const BASE_DELAY = 0.52;
+const BASE_DELAY = 0.24;
 
 function getFallDistancePx(fallDistancePx: number | undefined, index: number) {
   if (fallDistancePx != null) return fallDistancePx;
