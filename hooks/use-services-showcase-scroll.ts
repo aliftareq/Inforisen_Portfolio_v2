@@ -8,17 +8,11 @@ import { useEffect, type RefObject } from "react";
 
 import {
   SERVICES_SHOWCASE_CLIP_RADIUS,
-  SERVICES_SHOWCASE_REVEAL_EASE_POWER,
+  SERVICES_SHOWCASE_LEAVE_HIDE_OFFSET,
   SERVICES_SHOWCASE_REVEAL_END,
   SERVICES_SHOWCASE_REVEAL_START,
   SERVICES_SHOWCASE_SCRUB,
-  SERVICES_SHOWCASE_STICKY_TOP,
 } from "@/lib/services/showcase-scroll";
-
-function easeReveal(progress: number) {
-  const t = Math.min(1, Math.max(0, progress));
-  return 1 - (1 - t) ** SERVICES_SHOWCASE_REVEAL_EASE_POWER;
-}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,19 +20,26 @@ type UseServicesShowcaseScrollOptions = {
   stackRef: RefObject<HTMLElement | null>;
 };
 
-function formatPanelClip(topPercent: number, bottomPercent: number) {
-  const top = Math.min(100, Math.max(0, topPercent));
-  const bottom = Math.min(100, Math.max(0, bottomPercent));
-  return `inset(${top}% 0% ${bottom}% 0% round ${SERVICES_SHOWCASE_CLIP_RADIUS})`;
-}
+const CLIP_OPEN = `inset(0% 0% 0% 0% round ${SERVICES_SHOWCASE_CLIP_RADIUS})`;
+const CLIP_CLOSED_BOTTOM = `inset(0% 0% 100% 0% round ${SERVICES_SHOWCASE_CLIP_RADIUS})`;
+const CLIP_CLOSED_TOP = `inset(100% 0% 0% 0% round ${SERVICES_SHOWCASE_CLIP_RADIUS})`;
 
-function setPanelClip(el: HTMLElement, topPercent: number, bottomPercent: number) {
-  const clip = formatPanelClip(topPercent, bottomPercent);
+const HANDOFF_DURATION = 1;
+const LEAVE_HIDE_START = SERVICES_SHOWCASE_LEAVE_HIDE_OFFSET;
+const LEAVE_HIDE_DURATION = HANDOFF_DURATION - LEAVE_HIDE_START;
+
+function setPanelClipShell(el: HTMLElement, clip: string) {
+  gsap.set(el, { clipPath: clip, webkitClipPath: clip, force3D: true });
   el.style.clipPath = clip;
-  el.style.webkitClipPath = clip;
+  el.style.setProperty("-webkit-clip-path", clip);
 }
 
 function clearPanelClip(el: HTMLElement) {
+  el.style.clipPath = "none";
+  el.style.setProperty("-webkit-clip-path", "none");
+}
+
+function resetPanelClip(el: HTMLElement) {
   el.style.removeProperty("clip-path");
   el.style.removeProperty("-webkit-clip-path");
 }
@@ -58,7 +59,7 @@ export function useServicesShowcaseScroll({
     );
 
     if (reduceMotion) {
-      shells.forEach(clearPanelClip);
+      shells.forEach(resetPanelClip);
       return;
     }
 
@@ -80,108 +81,132 @@ export function useServicesShowcaseScroll({
             ".services-showcase-card",
             stack,
           );
-          const triggers: ScrollTrigger[] = [];
+          const shellByCard = cards.map(
+            (card) =>
+              card.querySelector<HTMLElement>(
+                ".services-showcase-card__panel-shell",
+              )!,
+          );
+          const timelines: gsap.core.Timeline[] = [];
+          const extraTriggers: ScrollTrigger[] = [];
 
-          cards.forEach((card, index) => {
-            const shell = card.querySelector<HTMLElement>(
-              ".services-showcase-card__panel-shell",
-            );
+          shellByCard.forEach((shell, index) => {
             if (!shell) return;
+            if (index === 0) {
+              setPanelClipShell(shell, CLIP_CLOSED_BOTTOM);
+            } else {
+              setPanelClipShell(shell, CLIP_CLOSED_BOTTOM);
+            }
+          });
 
-            const nextCard = cards[index + 1];
-            const isLast = !nextCard;
-            let revealProgress = 0;
-            let hideProgress = 0;
-            let lastCardLockedOpen = false;
-
-            const applyClip = () => {
-              if (isLast && lastCardLockedOpen) {
-                clearPanelClip(shell);
-                return;
-              }
-
-              if (nextCard && hideProgress > 0) {
-                if (hideProgress >= 0.995) {
-                  setPanelClip(shell, 100, 0);
-                  return;
-                }
-                setPanelClip(shell, easeReveal(hideProgress) * 100, 0);
-                return;
-              }
-
-              const opened = easeReveal(revealProgress);
-              if (opened >= 0.995) {
-                clearPanelClip(shell);
-                return;
-              }
-
-              setPanelClip(shell, 0, (1 - opened) * 100);
-            };
-
-            setPanelClip(shell, 0, 100);
-
-            triggers.push(
-              ScrollTrigger.create({
-                trigger: card,
+          const firstShell = shellByCard[0];
+          if (firstShell) {
+            const revealFirst = gsap.timeline({
+              defaults: { ease: "none", duration: HANDOFF_DURATION },
+              scrollTrigger: {
+                trigger: cards[0],
                 start: SERVICES_SHOWCASE_REVEAL_START,
                 end: SERVICES_SHOWCASE_REVEAL_END,
                 scrub: SERVICES_SHOWCASE_SCRUB,
                 invalidateOnRefresh: true,
-                onUpdate(self) {
-                  if (!lastCardLockedOpen) {
-                    revealProgress = self.progress;
-                  }
-                  applyClip();
-                },
-              }),
+              },
+            });
+            revealFirst.fromTo(
+              firstShell,
+              {
+                clipPath: CLIP_CLOSED_BOTTOM,
+                webkitClipPath: CLIP_CLOSED_BOTTOM,
+              },
+              {
+                clipPath: CLIP_OPEN,
+                webkitClipPath: CLIP_OPEN,
+                immediateRender: false,
+              },
+              0,
+            );
+            timelines.push(revealFirst);
+          }
+
+          for (let i = 1; i < cards.length; i += 1) {
+            const leavingShell = shellByCard[i - 1];
+            const enteringShell = shellByCard[i];
+            if (!leavingShell || !enteringShell) continue;
+
+            setPanelClipShell(enteringShell, CLIP_CLOSED_BOTTOM);
+
+            const handoff = gsap.timeline({
+              defaults: { ease: "none", duration: HANDOFF_DURATION },
+              scrollTrigger: {
+                trigger: cards[i],
+                start: SERVICES_SHOWCASE_REVEAL_START,
+                end: SERVICES_SHOWCASE_REVEAL_END,
+                scrub: SERVICES_SHOWCASE_SCRUB,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            handoff.fromTo(
+              enteringShell,
+              {
+                clipPath: CLIP_CLOSED_BOTTOM,
+                webkitClipPath: CLIP_CLOSED_BOTTOM,
+              },
+              {
+                clipPath: CLIP_OPEN,
+                webkitClipPath: CLIP_OPEN,
+                immediateRender: false,
+                duration: HANDOFF_DURATION,
+              },
+              0,
             );
 
-            if (isLast) {
-              triggers.push(
-                ScrollTrigger.create({
-                  trigger: card,
-                  start: SERVICES_SHOWCASE_REVEAL_END,
-                  endTrigger: stack,
-                  end: "bottom bottom",
-                  invalidateOnRefresh: true,
-                  onToggle(self) {
-                    lastCardLockedOpen = self.isActive;
-                    if (lastCardLockedOpen) {
-                      revealProgress = 1;
-                      clearPanelClip(shell);
-                    }
-                    applyClip();
-                  },
-                }),
-              );
-            } else {
-              triggers.push(
-                ScrollTrigger.create({
-                  trigger: nextCard,
-                  start: "top bottom",
-                  end: `top ${SERVICES_SHOWCASE_STICKY_TOP}`,
-                  scrub: SERVICES_SHOWCASE_SCRUB,
-                  invalidateOnRefresh: true,
-                  onUpdate(self) {
-                    hideProgress = self.progress;
-                    applyClip();
-                  },
-                  onLeaveBack() {
-                    hideProgress = 0;
-                    applyClip();
-                  },
-                }),
-              );
-            }
-          });
+            handoff.fromTo(
+              leavingShell,
+              {
+                clipPath: CLIP_OPEN,
+                webkitClipPath: CLIP_OPEN,
+              },
+              {
+                clipPath: CLIP_CLOSED_TOP,
+                webkitClipPath: CLIP_CLOSED_TOP,
+                immediateRender: false,
+                duration: LEAVE_HIDE_DURATION,
+              },
+              LEAVE_HIDE_START,
+            );
+
+            timelines.push(handoff);
+          }
+
+          const lastShell = shellByCard[shellByCard.length - 1];
+          const lastCard = cards[cards.length - 1];
+          if (lastShell && lastCard) {
+            const lastPinned = ScrollTrigger.create({
+              trigger: lastCard,
+              start: SERVICES_SHOWCASE_REVEAL_END,
+              endTrigger: stack,
+              end: "bottom bottom",
+              invalidateOnRefresh: true,
+              onToggle(self) {
+                if (self.isActive) {
+                  clearPanelClip(lastShell);
+                }
+              },
+            });
+            extraTriggers.push(lastPinned);
+          }
 
           return () => {
-            triggers.forEach((trigger) => trigger.kill());
+            timelines.forEach((tl) => {
+              tl.scrollTrigger?.kill();
+              tl.kill();
+            });
+            extraTriggers.forEach((trigger) => trigger.kill());
           };
         });
 
         mm.add("(max-width: 63.99rem)", () => {
-          shells.forEach(clearPanelClip);
+          shells.forEach(resetPanelClip);
         });
       }, stack);
 
@@ -210,7 +235,7 @@ export function useServicesShowcaseScroll({
       images.forEach((img) => {
         img.removeEventListener("load", onImageLoad);
       });
-      shells.forEach(clearPanelClip);
+      shells.forEach(resetPanelClip);
       ctx?.revert();
     };
   }, [lenis, reduceMotion, stackRef]);

@@ -7,7 +7,8 @@
 @media (width >= 64rem) {
   .services-showcase-stack {
     --showcase-stack-step: clamp(1.5rem, 4.5vh, 3.5rem);
-    --showcase-stack-peeks: 6;
+    /* Shorter than full stack runway — only enough for last-card sticky + brief hold */
+    --showcase-scroll-tail-runway: clamp(6rem, 18vh, 11rem);
 
     gap: 6.25rem;
   }
@@ -17,11 +18,11 @@
     width: 100%;
     pointer-events: none;
     height: calc(
-      (100vh - 5.5rem) + var(--showcase-stack-peeks) * var(--showcase-stack-step)
+      (100vh - 5.5rem) * 0.28 + var(--showcase-scroll-tail-runway)
     );
   }
 
-  .services-showcase-card:not(:last-child) {
+  .services-showcase-stack > .services-showcase-card:not(:last-of-type) {
     margin-bottom: var(--showcase-stack-step);
   }
 }
@@ -61,8 +62,16 @@
 }
 
 @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
-  .services-showcase-card__panel-shell {
+  .services-showcase-stack
+    > .services-showcase-card:not(:last-of-type)
+    .services-showcase-card__panel-shell {
     clip-path: inset(0% 0% 100% 0% round 1.5rem);
+  }
+
+  .services-showcase-stack
+    > .services-showcase-card:last-of-type
+    .services-showcase-card__panel-shell {
+    clip-path: none;
   }
 
   .services-showcase-card__panel {
