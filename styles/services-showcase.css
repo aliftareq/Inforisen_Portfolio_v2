@@ -77,6 +77,13 @@
   .services-showcase-card__panel {
     transform: none;
   }
+
+  /* No clip/reveal on images — hide until that card’s handoff starts (JS toggles opacity). */
+  .services-showcase-stack
+    > .services-showcase-card:not(:first-of-type)
+    .services-showcase-card__media {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

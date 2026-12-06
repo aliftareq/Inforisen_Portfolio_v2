@@ -44,6 +44,15 @@ function resetPanelClip(el: HTMLElement) {
   el.style.removeProperty("-webkit-clip-path");
 }
 
+function setMediaHidden(media: HTMLElement | null, hidden: boolean) {
+  if (!media) return;
+  gsap.set(media, { opacity: hidden ? 0 : 1 });
+}
+
+function resetMedia(media: HTMLElement) {
+  media.style.removeProperty("opacity");
+}
+
 export function useServicesShowcaseScroll({
   stackRef,
 }: UseServicesShowcaseScrollOptions) {
@@ -57,9 +66,13 @@ export function useServicesShowcaseScroll({
     const shells = stack.querySelectorAll<HTMLElement>(
       ".services-showcase-card__panel-shell",
     );
+    const mediaBlocks = stack.querySelectorAll<HTMLElement>(
+      ".services-showcase-card__media",
+    );
 
     if (reduceMotion) {
       shells.forEach(resetPanelClip);
+      mediaBlocks.forEach(resetMedia);
       return;
     }
 
@@ -87,16 +100,16 @@ export function useServicesShowcaseScroll({
                 ".services-showcase-card__panel-shell",
               )!,
           );
+          const mediaByCard = cards.map((card) =>
+            card.querySelector<HTMLElement>(".services-showcase-card__media"),
+          );
           const timelines: gsap.core.Timeline[] = [];
           const extraTriggers: ScrollTrigger[] = [];
 
           shellByCard.forEach((shell, index) => {
             if (!shell) return;
-            if (index === 0) {
-              setPanelClipShell(shell, CLIP_CLOSED_BOTTOM);
-            } else {
-              setPanelClipShell(shell, CLIP_CLOSED_BOTTOM);
-            }
+            setPanelClipShell(shell, CLIP_CLOSED_BOTTOM);
+            setMediaHidden(mediaByCard[index], index !== 0);
           });
 
           const firstShell = shellByCard[0];
@@ -130,9 +143,11 @@ export function useServicesShowcaseScroll({
           for (let i = 1; i < cards.length; i += 1) {
             const leavingShell = shellByCard[i - 1];
             const enteringShell = shellByCard[i];
+            const enteringMedia = mediaByCard[i];
             if (!leavingShell || !enteringShell) continue;
 
             setPanelClipShell(enteringShell, CLIP_CLOSED_BOTTOM);
+            setMediaHidden(enteringMedia, true);
 
             const handoff = gsap.timeline({
               defaults: { ease: "none", duration: HANDOFF_DURATION },
@@ -142,6 +157,9 @@ export function useServicesShowcaseScroll({
                 end: SERVICES_SHOWCASE_REVEAL_END,
                 scrub: SERVICES_SHOWCASE_SCRUB,
                 invalidateOnRefresh: true,
+                onUpdate(self) {
+                  setMediaHidden(enteringMedia, self.progress <= 0);
+                },
               },
             });
 
@@ -202,11 +220,15 @@ export function useServicesShowcaseScroll({
               tl.kill();
             });
             extraTriggers.forEach((trigger) => trigger.kill());
+            mediaByCard.forEach((media) => {
+              if (media) resetMedia(media);
+            });
           };
         });
 
         mm.add("(max-width: 63.99rem)", () => {
           shells.forEach(resetPanelClip);
+          mediaBlocks.forEach(resetMedia);
         });
       }, stack);
 
@@ -236,6 +258,7 @@ export function useServicesShowcaseScroll({
         img.removeEventListener("load", onImageLoad);
       });
       shells.forEach(resetPanelClip);
+      mediaBlocks.forEach(resetMedia);
       ctx?.revert();
     };
   }, [lenis, reduceMotion, stackRef]);

@@ -101,7 +101,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
   );
 
   const imageBlock = (
-    <div className="relative min-h-[240px] flex-1 overflow-hidden rounded-3xl bg-[#d9d9d9] lg:min-h-[572px]">
+    <div className="services-showcase-card__media relative min-h-[240px] flex-1 overflow-hidden rounded-3xl bg-[#d9d9d9] lg:min-h-[572px]">
       <Image
         src={assets.previewImage}
         alt=""
