@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { SplitNumberedCardList } from "@/components/shared/split-numbered-card-list";
 import { servicesPageData } from "@/data/services/page";
 
 export function ServicesWhyChooseSection() {
@@ -59,47 +60,16 @@ export function ServicesWhyChooseSection() {
             />
           </div>
 
-          <div className="flex flex-1 flex-col gap-3 rounded-3xl bg-[#ededed] p-3">
-            {items.map((item) => (
-              <div key={item.index} className="flex gap-3">
-                <div className="relative h-[210px] w-9 shrink-0">
-                  <span
-                    className="absolute inset-0 rounded-[100px] bg-white"
-                    aria-hidden
-                  />
-                  <div className="absolute inset-0 flex flex-col items-center justify-between py-4">
-                    <span className="text-sm font-medium text-[#202020]">
-                      {item.index}
-                    </span>
-                    <div className="flex flex-col gap-[3px]">
-                      <span className="h-0.5 w-[19px] rounded-full bg-[#202020]" />
-                      <span className="h-0.5 w-[19px] rounded-full bg-[#202020]" />
-                      <span className="h-0.5 w-[19px] rounded-full bg-[#dedede]" />
-                    </div>
-                  </div>
-                </div>
-                <div className="flex min-h-[210px] flex-1 flex-col justify-between rounded-2xl bg-white p-5">
-                  <div className="flex size-9 items-center justify-center rounded-[9px] bg-[#f2f2f2]">
-                    <Image
-                      src={assets.featureIcon}
-                      alt=""
-                      width={20}
-                      height={20}
-                      className="size-5"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2.5">
-                    <h3 className="text-xl font-medium leading-[1.35] text-[#222e48]">
-                      {item.title}
-                    </h3>
-                    <p className="text-base leading-[1.3] text-[#404a60]">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SplitNumberedCardList
+            className="flex-1 rounded-[24px] bg-[#ededed] p-3"
+            items={items.map((item) => ({
+              id: item.index,
+              number: item.index,
+              icon: assets.featureIcon,
+              title: item.title,
+              description: item.description,
+            }))}
+          />
         </div>
       </div>
     </section>

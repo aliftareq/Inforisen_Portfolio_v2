@@ -8,6 +8,8 @@ import { servicesPageData } from "@/data/services/page";
 
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 
+import { ServicesProjectsStack } from "./services-projects-stack";
+
 export function ServicesProjectsSection() {
   const { projects } = servicesPageData;
   const { header, headline, description, items, assets } = projects;
@@ -15,7 +17,7 @@ export function ServicesProjectsSection() {
   return (
     <section className="w-full bg-white px-3 py-8 lg:px-[15px] lg:py-0">
       <SectionScrollProvider
-        className="w-full overflow-hidden rounded-[34px] bg-black py-16 text-white lg:py-[100px]"
+        className="w-full rounded-[34px] bg-black py-16 text-white lg:py-[100px]"
         aria-labelledby="services-projects-title"
       >
         <div className="info_container flex flex-col gap-12 lg:gap-16">
@@ -40,11 +42,11 @@ export function ServicesProjectsSection() {
             </div>
           </div>
 
-          <ul className="flex flex-col gap-5">
+          <ServicesProjectsStack>
             {items.map((project, index) => (
               <li
                 key={`${project.title}-${index}`}
-                className="flex flex-col gap-6 rounded-3xl bg-[#171717] p-6 lg:flex-row lg:items-center lg:justify-between"
+                className="stacking-cards__card flex flex-col gap-6 rounded-3xl bg-[#171717] p-6 lg:flex-row lg:items-center lg:justify-between"
               >
                 <div className="relative h-[220px] w-full overflow-hidden rounded-2xl bg-[#323232] lg:h-[390px] lg:max-w-[640px]">
                   <Image
@@ -75,7 +77,7 @@ export function ServicesProjectsSection() {
                 </div>
               </li>
             ))}
-          </ul>
+          </ServicesProjectsStack>
         </div>
       </SectionScrollProvider>
     </section>

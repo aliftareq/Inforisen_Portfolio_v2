@@ -1,5 +1,5 @@
 import { ContactSection } from "@/components/pages/homepage/contact-section";
-import { TestimonialsSection } from "@/components/pages/homepage/testimonials-section";
+import { TestimonialsSection } from "@/components/shared/testimonials-section";
 import { Navbar } from "@/components/shared/navbar";
 
 import { ServicesBenefitsSection } from "./services-benefits-section";

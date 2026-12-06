@@ -4,7 +4,7 @@ import { HeroSection } from "@/components/pages/homepage/hero-section";
 import { ProjectsSection } from "@/components/pages/homepage/projects-section";
 import { ServicesSection } from "@/components/pages/homepage/services-section";
 import { HumanXAiSection } from "@/components/pages/homepage/human-x-ai-section";
-import { TestimonialsSection } from "@/components/pages/homepage/testimonials-section";
+import { TestimonialsSection } from "@/components/shared/testimonials-section";
 import { FaqSection } from "@/components/pages/homepage/faq-section";
 import { ContactSection } from "@/components/pages/homepage/contact-section";
 import { BlogSection } from "@/components/pages/homepage/blog-section";
