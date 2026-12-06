@@ -73,11 +73,11 @@ export function Footer({ className }: FooterProps) {
         />
         <div
           className={cn(
-            "relative isolate w-full overflow-hidden bg-[#0a1628] text-white",
+            "relative w-full overflow-hidden text-white",
             "rounded-[48px] lg:rounded-[36px] min-[1440px]:rounded-[48px]",
           )}
         >
-        <div className="pointer-events-none absolute inset-0 z-0 min-h-[600px]">
+        <div className="pointer-events-none absolute inset-0 -z-10 min-h-[600px]">
           <Image
             src={assets.backgroundSrc}
             alt=""
