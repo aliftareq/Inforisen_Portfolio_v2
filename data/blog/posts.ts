@@ -6,7 +6,7 @@ const defaultCategoryId = "category-1";
 
 export const blogPostTemplate = {
   title: "Shaping the Future of Technology & Digital Innovation",
-  authorName: "Seam RaHman",
+  authorName: "Seam Rahman",
   authorRole: "Author",
   publishedAt: "December 24, 2026",
   coverSrc: `${assetBase}/cover.png`,
