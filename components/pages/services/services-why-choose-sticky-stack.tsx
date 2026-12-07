@@ -8,6 +8,13 @@ import type { ServicesWhyChooseItem } from "@/types/services/page";
 
 const stickyTop = "var(--why-choose-sticky-top, 5.5rem)";
 
+/**
+ * vh between card steps (feel of stack speed). rem term tuned so total runway
+ * stays ~same — next section still arrives at the current pace.
+ */
+const SCROLL_VH_PER_CARD_STEP = 20;
+const CARD_ROW_HEIGHT_REM = 11.1;
+
 type ServicesWhyChooseStickyStackProps = {
   items: ServicesWhyChooseItem[];
   featureIconSrc: string;
@@ -69,7 +76,7 @@ export function ServicesWhyChooseStickyStack({
   featureIconSrc,
   className,
 }: ServicesWhyChooseStickyStackProps) {
-  const scrollMinHeight = `calc(${(items.length - 1) * 42}vh + ${items.length * 15.5}rem)`;
+  const scrollMinHeight = `calc(${Math.max(items.length - 1, 0) * SCROLL_VH_PER_CARD_STEP}vh + ${items.length * CARD_ROW_HEIGHT_REM}rem)`;
 
   return (
     <div className="flex min-h-0 flex-col">
@@ -93,7 +100,7 @@ export function ServicesWhyChooseStickyStack({
       </ContainerScroll>
       <div
         aria-hidden
-        className="hidden shrink-0 lg:block lg:h-[clamp(8rem,22vh,14rem)]"
+        className="hidden shrink-0 lg:block lg:h-[clamp(3.5rem,8vh,6rem)]"
       />
     </div>
   );
