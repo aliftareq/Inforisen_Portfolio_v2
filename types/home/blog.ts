@@ -1,18 +1,9 @@
+import type { BlogPostPreview } from "@/types/blog/post";
+
 export type BlogSectionHeader = {
   index: string;
   title: string;
   tag: string;
-};
-
-export type BlogPostPreview = {
-  id: string;
-  slug: string;
-  title: string;
-  authorName: string;
-  authorRole: string;
-  publishedAt: string;
-  coverSrc: string;
-  authorAvatarSrc: string;
 };
 
 export type BlogData = {
@@ -33,3 +24,5 @@ export type BlogData = {
     ctaButtonBg: string;
   };
 };
+
+export type { BlogPostPreview };
