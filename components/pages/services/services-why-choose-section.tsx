@@ -1,7 +1,10 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import { SplitNumberedCardList } from "@/components/shared/split-numbered-card-list";
+import { ServicesWhyChooseStickyStack } from "@/components/pages/services/services-why-choose-sticky-stack";
 import { servicesPageData } from "@/data/services/page";
+import { WHY_CHOOSE_STICKY_TOP } from "@/lib/stacking-cards/constants";
 
 export function ServicesWhyChooseSection() {
   const { whyChoose } = servicesPageData;
@@ -49,27 +52,53 @@ export function ServicesWhyChooseSection() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-9">
-          <div className="relative h-[280px] w-full overflow-hidden rounded-2xl lg:h-[420px] lg:w-[722px] lg:shrink-0">
-            <Image
-              src={assets.meetingImage}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 722px"
-            />
+        <div
+          className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,722px)_minmax(0,1fr)] lg:items-stretch lg:gap-9"
+          style={
+            {
+              "--why-choose-sticky-top": WHY_CHOOSE_STICKY_TOP,
+            } as CSSProperties
+          }
+        >
+          <div className="relative min-h-0 lg:col-start-1 lg:row-start-1">
+            <div
+              className="lg:sticky lg:w-full"
+              style={{ top: "var(--why-choose-sticky-top)" }}
+            >
+              <div className="relative h-[280px] w-full overflow-hidden rounded-2xl lg:h-[420px]">
+                <Image
+                  src={assets.meetingImage}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 722px"
+                />
+              </div>
+            </div>
           </div>
 
-          <SplitNumberedCardList
-            className="flex-1 rounded-[24px] bg-[#ededed] p-3"
-            items={items.map((item) => ({
-              id: item.index,
-              number: item.index,
-              icon: assets.featureIcon,
-              title: item.title,
-              description: item.description,
-            }))}
-          />
+          <div className="min-h-0 min-w-0 lg:col-start-2 lg:row-start-1">
+            <div className="lg:hidden">
+              <SplitNumberedCardList
+                className="rounded-[24px] bg-[#ededed] p-3"
+                items={items.map((item) => ({
+                  id: item.index,
+                  number: item.index,
+                  icon: assets.featureIcon,
+                  title: item.title,
+                  description: item.description,
+                }))}
+              />
+            </div>
+
+            <div className="hidden lg:block">
+              <ServicesWhyChooseStickyStack
+                items={items}
+                featureIconSrc={assets.featureIcon}
+                className="rounded-[24px]"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
