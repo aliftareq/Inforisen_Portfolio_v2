@@ -28,13 +28,16 @@ export type AboutWhyWorkFeature = {
   icon: string;
 };
 
-export type AboutPageData = {
-  hero: ServicesHeroData & {
-    carousel: {
-      wideSrc: string;
-      narrowSrc: string;
-    };
+export type AboutHeroData = Omit<ServicesHeroData, "assets"> & {
+  carousel: {
+    wideSrc: string;
+    narrowSrc: string;
   };
+  assets: ServicesHeroData["assets"];
+};
+
+export type AboutPageData = {
+  hero: AboutHeroData;
   teamIntro: {
     statementPrimary: string;
     statementSecondary: string;

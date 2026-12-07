@@ -4,11 +4,19 @@ import Image from "next/image";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 
+import { AboutHeroBackground } from "@/components/pages/about/about-hero-background";
 import { AboutHeroTeamCarousel } from "@/components/pages/about/about-hero-team-carousel";
+import { AboutHeroAscii } from "@/components/pages/about/about-hero-ascii";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
+import "@/styles/services-hero-frame.css";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { aboutPageData } from "@/data/about/page";
+
+/** 920px = 471 copy/CTA + 49 gap + 400 carousel (Figma). */
+const HERO_COPY_ROW_PX = 471;
+const HERO_GAP_ROW_PX = 49;
+const HERO_CAROUSEL_ROW_PX = 400;
 
 export function AboutHeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -19,54 +27,30 @@ export function AboutHeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate w-full overflow-hidden bg-[#f5f5f5]"
+      className="relative isolate grid h-[920px] w-full overflow-hidden bg-[#f5f5f5]"
       style={{
-        minHeight: 938,
+        gridTemplateRows: `${HERO_COPY_ROW_PX}px ${HERO_GAP_ROW_PX}px ${HERO_CAROUSEL_ROW_PX}px`,
         backgroundImage:
-          "linear-gradient(180deg, rgba(244, 244, 245, 0.35) 42.69%, rgba(155, 203, 255, 0.35) 100%)",
+          "linear-gradient(180deg, rgba(244, 244, 245, 0.35) 42.693%, rgba(155, 203, 255, 0.35) 100%), linear-gradient(90deg, rgb(245, 245, 245) 0%, rgb(245, 245, 245) 100%)",
       }}
     >
-      <div className="pointer-events-none absolute top-[-736px] left-1/2 h-[1025px] w-[2500px] max-w-none -translate-x-1/2 opacity-70">
-        <Image
-          src={assets.skyEllipses}
-          alt=""
-          width={2500}
-          height={1025}
-          className="h-full w-full max-w-none -scale-y-100 object-cover"
-          priority
-        />
+      <div className="absolute inset-0 z-0" aria-hidden>
+        <AboutHeroBackground assets={assets} skyOnly />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-[min(945px,100%)] max-w-[1920px]">
-        <Image
-          src={assets.heroBackground}
-          alt=""
-          fill
-          className="object-cover object-top"
-          sizes="100vw"
-          priority
-        />
+      <div className="absolute inset-0 z-[2]" aria-hidden>
+        <AboutHeroBackground assets={assets} sceneOnly />
       </div>
 
-      <div className="pointer-events-none absolute top-[757px] right-[-81px] h-[197px] w-[722px] mix-blend-screen opacity-60 max-lg:hidden">
-        <Image
-          src="/images/pages/about/hero/cloud.png"
-          alt=""
-          fill
-          className="object-cover"
-          sizes="722px"
-        />
+      <div className="absolute inset-0 z-[3] pointer-events-none">
+        <AboutHeroAscii />
       </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-[280px] z-[1] h-[611px] bg-white blur-[100px]" />
-      <div className="pointer-events-none absolute bottom-[280px] left-[calc(50%-846px)] z-[1] h-[611px] w-[746px] bg-white blur-[100px] max-lg:hidden" />
-      <div className="pointer-events-none absolute bottom-[280px] left-[calc(50%+806px)] z-[1] h-[611px] w-[746px] bg-white blur-[100px] max-lg:hidden" />
 
       <ServicesHeroContentReveal
         active={inView}
-        className="relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 px-4 pt-[171px] pb-[420px]"
+        className="pointer-events-none relative z-10 row-start-1 mx-auto flex h-[471px] w-full max-w-[812px] flex-col items-center gap-12 overflow-hidden px-4 pt-[110px]"
       >
-        <div className="flex w-full flex-col items-center gap-[18px]">
+        <div className="flex w-full shrink-0 flex-col items-center gap-[18px]">
           <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">
             <div className="flex items-center gap-1 text-base font-medium leading-[1.35]">
               <LinkTo href={breadcrumb.homeHref} className="text-[#888e9c]">
@@ -104,13 +88,16 @@ export function AboutHeroSection() {
           arrowSrc={assets.ctaArrow}
           buttonBgSrc={assets.ctaButtonBg}
           labelClassName="text-white"
-          className="pointer-events-auto"
+          className="pointer-events-auto shrink-0"
         />
       </ServicesHeroContentReveal>
+
+      <div className="relative z-10 row-start-2 shrink-0" aria-hidden />
 
       <AboutHeroTeamCarousel
         wideSrc={carousel.wideSrc}
         narrowSrc={carousel.narrowSrc}
+        className="relative z-10 row-start-3"
       />
     </section>
   );
