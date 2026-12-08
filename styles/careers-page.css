@@ -1,0 +1,52 @@
+/* Careers route — responsive spacing + gallery carousel height */
+
+.careers-page {
+  --careers-section-py: 4rem;
+  --careers-section-gap: 2.5rem;
+  --careers-intro-overlap: clamp(7.5rem, 28vw, 14rem);
+  --careers-gallery-height: 260px;
+}
+
+@media (width >= 40rem) {
+  .careers-page {
+    --careers-section-py: 5rem;
+    --careers-section-gap: 3rem;
+    --careers-intro-overlap: clamp(12rem, 38vw, 22rem);
+    --careers-gallery-height: 320px;
+  }
+}
+
+@media (width >= 64rem) {
+  .careers-page {
+    --careers-section-py: 6.25rem;
+    --careers-section-gap: 4rem;
+    --careers-intro-overlap: 34.5rem;
+    --careers-gallery-height: 400px;
+  }
+}
+
+.careers-page .careers-section-pad {
+  padding-block: var(--careers-section-py);
+}
+
+.careers-page .careers-section-gap {
+  gap: var(--careers-section-gap);
+}
+
+.careers-intro {
+  margin-top: calc(-1 * var(--careers-intro-overlap));
+}
+
+.careers-gallery .about-hero-carousel {
+  --about-hero-carousel-height: var(--careers-gallery-height);
+}
+
+@media (width < 40rem) {
+  .careers-gallery .about-hero-carousel__slide--wide {
+    width: min(300px, 78vw);
+  }
+
+  .careers-gallery .about-hero-carousel__slide--narrow {
+    width: min(200px, 52vw);
+  }
+}

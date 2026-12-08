@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="71.3976" height="59.0769" viewBox="0 0 71.3976 59.0769" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147242609" filter="url(#filter0_d_0_271)">
+<path id="Rectangle 1000001644" d="M5.53846 9.23077C5.53846 6.17196 8.01812 3.69231 11.0769 3.69231H60.3157C64.1827 3.69231 66.8593 7.55468 65.5015 11.1755L51.6554 48.0985C50.8447 50.2602 48.7782 51.6923 46.4695 51.6923H11.0769C8.01811 51.6923 5.53846 49.2127 5.53846 46.1538V9.23077Z" fill="url(#paint0_linear_0_271)"/>
+<g id="fi_3838680">
+<path id="path2" d="M36.2516 26.9549L32.3429 23.0462C32.055 22.7582 32.055 22.2901 32.3429 22.0021C32.6309 21.7141 33.0991 21.7141 33.3871 22.0021L38.5563 27.1712C38.845 27.4592 38.845 27.9274 38.5563 28.2154L33.3871 33.3846C33.0991 33.6726 32.6309 33.6726 32.3429 33.3846C32.055 33.0966 32.055 32.6284 32.3429 32.3404L36.2516 28.4318H24.7421C24.3344 28.4318 24.0036 28.1009 24.0036 27.6933C24.0036 27.2857 24.3344 26.9549 24.7421 26.9549H36.2516Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_271" x="0" y="1.19209e-07" width="75.1432" height="59.0769" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.84615"/>
+<feGaussianBlur stdDeviation="2.76923"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_271"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_271" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_271" x1="36.9231" y1="3.69231" x2="36.9231" y2="51.6923" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1486FF"/>
+<stop offset="1" stop-color="#76B8FF"/>
+</linearGradient>
+</defs>
+</svg>

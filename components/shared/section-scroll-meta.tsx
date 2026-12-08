@@ -108,6 +108,8 @@ export type SectionMetaRowProps = {
   indexClassName?: string;
   titleClassName?: string;
   tagClassName?: string;
+  /** Figma-static row (no scroll-driven slide) */
+  staticMeta?: boolean;
 };
 
 function progressToOffsets(
@@ -123,7 +125,7 @@ function progressToOffsets(
   };
 }
 
-export function SectionMetaRow({
+function SectionMetaRowStatic({
   header,
   sectionLineSrc,
   titleId,
@@ -133,6 +135,86 @@ export function SectionMetaRow({
   titleClassName = "text-brand",
   tagClassName = "text-black",
 }: SectionMetaRowProps) {
+  return (
+    <div
+      className={cn(
+        "flex w-full min-w-0 flex-nowrap items-end justify-between gap-4 border-b border-dashed pb-4",
+        borderClassName,
+        className,
+      )}
+    >
+      <div className="flex shrink-0 items-center gap-3">
+        <span className="flex h-[41px] w-0 items-center justify-center">
+          <span className="relative block h-0 w-[41px] rotate-90">
+            <Image
+              src={sectionLineSrc}
+              alt=""
+              width={41}
+              height={2}
+              className="block size-full max-w-none"
+            />
+          </span>
+        </span>
+        <div className="flex flex-col items-start gap-1">
+          <span
+            className={cn(
+              "text-sm leading-[1.35] font-[510]",
+              indexClassName,
+            )}
+          >
+            {header.index}
+          </span>
+          <span
+            id={titleId}
+            className={cn(
+              "text-base leading-[1.35] font-[510]",
+              titleClassName,
+            )}
+          >
+            {header.title}
+          </span>
+        </div>
+      </div>
+      {header.tag ? (
+        <p
+          className={cn(
+            "shrink-0 text-base leading-[1.35] font-[510] whitespace-nowrap",
+            tagClassName,
+          )}
+        >
+          {header.tag}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export function SectionMetaRow({
+  header,
+  sectionLineSrc,
+  titleId,
+  className,
+  borderClassName = "border-[#c1c4cc]",
+  indexClassName = "text-[#4f586d]",
+  titleClassName = "text-brand",
+  tagClassName = "text-black",
+  staticMeta = false,
+}: SectionMetaRowProps) {
+  if (staticMeta) {
+    return (
+      <SectionMetaRowStatic
+        header={header}
+        sectionLineSrc={sectionLineSrc}
+        titleId={titleId}
+        className={className}
+        borderClassName={borderClassName}
+        indexClassName={indexClassName}
+        titleClassName={titleClassName}
+        tagClassName={tagClassName}
+      />
+    );
+  }
+
   const reduceMotion = useReducedMotion();
   const sectionRef = useContext(SectionScrollRefContext);
   const pin = useSectionScrollPin();
