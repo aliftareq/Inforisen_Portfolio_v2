@@ -145,9 +145,11 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
+    overflow-x: clip;
   }
 }
 
@@ -173,8 +175,9 @@
 
   @media (width >= 64rem) {
     .info_container {
-      width: var(--info-container-max);
-      max-width: var(--info-container-max);
+      /* Cap at 1320px but never exceed the viewport (avoids horizontal scroll). */
+      width: min(var(--info-container-max), 100%);
+      max-width: min(var(--info-container-max), 100%);
       padding-inline: 0;
     }
   }

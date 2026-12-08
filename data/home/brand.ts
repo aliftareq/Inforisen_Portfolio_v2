@@ -1,6 +1,6 @@
 import type { BrandData } from "@/types/home/brand";
 
-const logoBase = "/images/home/brand";
+const logoBase = "/images/pages/home/brand";
 
 const rowPattern = [
   "logo-1",

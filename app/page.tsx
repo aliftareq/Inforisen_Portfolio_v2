@@ -34,7 +34,7 @@ export default function Home() {
       <Navbar
         variant="overlay"
         entranceMotion
-        className="col-start-1 row-start-1 self-start !px-[max(1.5rem,calc((100%-1320px)/2))] pt-[max(2.25rem,env(safe-area-inset-top))] pb-3"
+        className="col-start-1 row-start-1 self-start px-[max(1.5rem,calc((100%-1320px)/2))]! pt-[max(2.25rem,env(safe-area-inset-top))] pb-3"
       />
     </div>
   );
