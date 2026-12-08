@@ -146,8 +146,8 @@ export const footerData: FooterData = {
     copyrightSuffix: "all rights reserved.",
     links: [
       { label: "Terms and Conditions", href: "/terms" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Refund Policy", href: "/refund" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Refund Policy", href: "/refund-policy" },
     ],
   },
 };

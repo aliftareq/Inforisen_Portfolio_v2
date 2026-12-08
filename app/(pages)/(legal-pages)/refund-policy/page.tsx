@@ -1,9 +1,6 @@
-import React from 'react'
+import { LegalPage } from "../_components/legal-page";
+import { refundPolicyPageData } from "@/data/legal/refund";
 
-const RefundPolicyPage = () => {
-  return (
-    <div>RefundPolicyPage</div>
-  )
+export default function RefundPolicyPage() {
+  return <LegalPage data={refundPolicyPageData} />;
 }
-
-export default RefundPolicyPage

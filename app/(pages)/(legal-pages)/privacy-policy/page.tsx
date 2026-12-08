@@ -1,9 +1,6 @@
-import React from 'react'
+import { LegalPage } from "../_components/legal-page";
+import { privacyPolicyPageData } from "@/data/legal/privacy";
 
-const PrivacyPolicyPage = () => {
-  return (
-    <div>PrivacyPolicyPage</div>
-  )
+export default function PrivacyPolicyPage() {
+  return <LegalPage data={privacyPolicyPageData} />;
 }
-
-export default PrivacyPolicyPage
