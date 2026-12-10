@@ -1,14 +1,21 @@
-import Image from "next/image";
+"use client";
 
+import Image from "next/image";
+import { useReducedMotion } from "motion/react";
+
+import { Marquee } from "@/components/ui/marquee";
 import type { AboutPageData } from "@/types/about/page";
+import { cn } from "@/lib/utils";
+
+import "@/styles/about-mission.css";
 
 type AboutMissionGalleryProps = {
   gallery: AboutPageData["mission"]["gallery"];
 };
 
-type TileSpec = { variant: "tall" | "short"; key: string };
+type TileVariant = "tall" | "short";
 
-const LEFT_PATTERN: TileSpec["variant"][] = [
+const LEFT_PATTERN: TileVariant[] = [
   "tall",
   "short",
   "tall",
@@ -16,7 +23,7 @@ const LEFT_PATTERN: TileSpec["variant"][] = [
   "tall",
 ];
 
-const RIGHT_PATTERN: TileSpec["variant"][] = [
+const RIGHT_PATTERN: TileVariant[] = [
   "short",
   "tall",
   "short",
@@ -29,15 +36,16 @@ function MissionTile({
   variant,
   gallery,
 }: {
-  variant: TileSpec["variant"];
+  variant: TileVariant;
   gallery: AboutMissionGalleryProps["gallery"];
 }) {
   const tall = variant === "tall";
   return (
     <div
-      className={`relative w-full shrink-0 overflow-hidden rounded-2xl bg-[rgba(49,49,49,0.66)] ${
-        tall ? "h-[338px]" : "h-[180px]"
-      }`}
+      className={cn(
+        "relative w-full shrink-0 overflow-hidden rounded-2xl bg-[rgba(49,49,49,0.66)]",
+        tall ? "h-[338px]" : "h-[180px]",
+      )}
     >
       {tall ? (
         <Image
@@ -69,52 +77,99 @@ function MissionTile({
   );
 }
 
-function MissionColumn({
+function MissionTileTrack({
   pattern,
-  direction,
   gallery,
-  prefix,
+  idPrefix,
 }: {
-  pattern: TileSpec["variant"][];
-  direction: "up" | "down";
+  pattern: TileVariant[];
   gallery: AboutMissionGalleryProps["gallery"];
-  prefix: string;
+  idPrefix: string;
 }) {
-  const sequence = [...pattern, ...pattern].map((variant, index) => ({
-    variant,
-    key: `${prefix}-${variant}-${index}`,
-  }));
+  return pattern.map((variant, index) => (
+    <MissionTile
+      key={`${idPrefix}-${variant}-${index}`}
+      variant={variant}
+      gallery={gallery}
+    />
+  ));
+}
+
+function MissionMarqueeColumn({
+  pattern,
+  gallery,
+  idPrefix,
+  reverse = false,
+  durationClass,
+  staticOnly = false,
+}: {
+  pattern: TileVariant[];
+  gallery: AboutMissionGalleryProps["gallery"];
+  idPrefix: string;
+  reverse?: boolean;
+  durationClass: string;
+  staticOnly?: boolean;
+}) {
+  const tiles = (
+    <MissionTileTrack
+      pattern={pattern}
+      gallery={gallery}
+      idPrefix={idPrefix}
+    />
+  );
+
+  if (staticOnly) {
+    return (
+      <div className="flex h-full w-[295px] shrink-0 flex-col gap-2 overflow-hidden">
+        {tiles}
+      </div>
+    );
+  }
 
   return (
-    <div
-      className={`about-mission__column w-[295px] ${
-        direction === "up" ? "about-mission__column--up" : "about-mission__column--down"
-      }`}
+    <Marquee
+      vertical
+      reverse={reverse}
+      repeat={2}
+      className={cn(
+        "h-full w-[295px] min-h-0 shrink-0 p-0 [--gap:8px]",
+        durationClass,
+      )}
     >
-      {sequence.map((tile) => (
-        <MissionTile key={tile.key} variant={tile.variant} gallery={gallery} />
-      ))}
-    </div>
+      {tiles}
+    </Marquee>
   );
 }
 
 export function AboutMissionGallery({ gallery }: AboutMissionGalleryProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className="relative h-full min-h-[560px] w-full overflow-hidden lg:min-h-[950px] lg:w-[602px]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[183px] bg-gradient-to-b from-black to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[183px] bg-gradient-to-t from-black to-transparent" />
-      <div className="flex gap-3">
-        <MissionColumn
+    <div className="relative h-[560px] w-full min-h-0 shrink-0 overflow-hidden lg:h-[950px] lg:w-[602px]">
+      <div className="about-mission__fade-bottom" aria-hidden>
+        <div className="about-mission__fade-bottom__inner">
+          <div className="about-mission__fade-gradient size-full" />
+        </div>
+      </div>
+      <div
+        className="about-mission__fade-gradient pointer-events-none absolute inset-x-0 top-0 z-10 h-[183px] lg:hidden"
+        aria-hidden
+      />
+      <div className="flex h-full gap-3 overflow-hidden">
+        <MissionMarqueeColumn
           pattern={LEFT_PATTERN}
-          direction="up"
           gallery={gallery}
-          prefix="left"
+          idPrefix="left"
+          durationClass="[--duration:28s]"
+          staticOnly={Boolean(reduceMotion)}
         />
-        <MissionColumn
+        <MissionMarqueeColumn
           pattern={RIGHT_PATTERN}
-          direction="down"
           gallery={gallery}
-          prefix="right"
+          idPrefix="right"
+          reverse
+          durationClass="[--duration:32s]"
+          staticOnly={Boolean(reduceMotion)}
         />
       </div>
     </div>

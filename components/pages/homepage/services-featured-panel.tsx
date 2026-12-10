@@ -109,7 +109,7 @@ function ServiceCopyBlockInner({
       )}
       aria-hidden={!isActive && copyClass === "" ? true : undefined}
     >
-      <div className="flex flex-col gap-[18px]">
+      <div className="services-featured-card__copy-body">
         <div className="flex flex-col gap-6">
           <p className="font-jakarta text-[28px] leading-none font-semibold text-white">
             <span>{positionLabel}</span>
@@ -286,7 +286,7 @@ export function ServicesFeaturedPanel({
       {services.map((service, index) => (
         <div
           key={`mobile-${service.position}`}
-          className="flex w-full min-w-0 flex-col items-stretch gap-10 rounded-[24px] bg-black p-6 sm:p-[34px]"
+          className="flex w-full min-w-0 flex-col items-stretch gap-[34px] rounded-[24px] bg-black p-6 lg:p-[34px]"
         >
           <ServiceCopyBlockInner
             service={service}
@@ -311,7 +311,7 @@ export function ServicesFeaturedPanel({
       {/* Desktop: scroll-driven single card */}
       <div
         ref={rootRef}
-        className="services-featured-card hidden w-full min-w-0 flex-col items-stretch justify-between gap-10 rounded-[24px] bg-black p-6 sm:p-[34px] lg:flex lg:flex-row lg:items-center lg:gap-8"
+        className="services-featured-card hidden w-full min-w-0 flex-col items-stretch gap-[34px] rounded-[24px] bg-black p-6 lg:flex lg:flex-row lg:items-center lg:gap-[34px] lg:p-[34px]"
       >
         <div className="services-featured-card__copy-stack">
           {services.map((service, index) => (

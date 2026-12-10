@@ -5,6 +5,7 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 
 import { AboutHeroAscii } from "@/components/pages/about/about-hero-ascii";
+import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
 import { AboutHeroBackground } from "@/components/pages/about/about-hero-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { LinkTo } from "@/components/shared/link-to";
@@ -43,9 +44,12 @@ export function BlogHeroSection() {
         <AboutHeroBackground assets={backgroundAssets} sceneOnly />
       </div>
 
-      <div className="absolute inset-0 z-[3] pointer-events-none">
+      <HeroAsciiSkyDriftShell
+        active={inView}
+        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
+      >
         <AboutHeroAscii />
-      </div>
+      </HeroAsciiSkyDriftShell>
 
       <ServicesHeroContentReveal
         active={inView}

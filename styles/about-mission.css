@@ -1,38 +1,55 @@
-@keyframes about-mission-scroll-up {
-  from {
-    transform: translateY(0);
+/* Figma 26289:19863 / 26289:19862 — gradient masks, backdrop-blur 0. */
+.about-mission__fade-gradient {
+  background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: blur(0px);
+}
+
+/* Top mask: frame top, 771×183, bleeds left over gallery (node 26289:19863). */
+.about-mission__fade-top {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  z-index: 20;
+  height: 183px;
+  width: min(771px, 100%);
+  background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: blur(0px);
+}
+
+@media (width >= 64rem) {
+  .about-mission__fade-top {
+    right: -69px;
+    width: 771px;
   }
-  to {
-    transform: translateY(-50%);
+}
+
+/* Bottom mask: top 768px in 950px gallery, -85px left, flipped (node 26289:19862). */
+.about-mission__fade-bottom {
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
+  left: -85px;
+  width: min(771px, calc(100% + 85px));
+  height: 183px;
+}
+
+.about-mission__fade-bottom__inner {
+  height: 100%;
+  width: 100%;
+  transform: scaleY(-1);
+}
+
+@media (width >= 64rem) {
+  .about-mission__fade-bottom {
+    top: 768px;
+    width: 771px;
   }
 }
 
-@keyframes about-mission-scroll-down {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.about-mission__column {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.about-mission__column--up {
-  animation: about-mission-scroll-up 28s linear infinite;
-}
-
-.about-mission__column--down {
-  animation: about-mission-scroll-down 32s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-mission__column--up,
-  .about-mission__column--down {
-    animation: none;
+@media (width < 64rem) {
+  .about-mission__fade-bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
   }
 }

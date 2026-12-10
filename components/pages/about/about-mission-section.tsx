@@ -13,9 +13,13 @@ export function AboutMissionSection() {
 
   return (
     <section className="w-full bg-white px-3 py-10 lg:px-5 lg:py-12">
-      <div className="mx-auto max-w-[1880px] overflow-hidden rounded-[48px] bg-black">
-        <div className="info_container flex flex-col gap-10 py-12 lg:flex-row lg:items-stretch lg:gap-6 lg:py-[100px]">
-          <div className="flex w-full max-w-[608px] flex-col justify-between gap-16 lg:gap-[300px]">
+      <div className="relative isolate mx-auto max-w-[1880px] overflow-hidden rounded-[48px] bg-black py-12 lg:pb-[100px] lg:pt-0">
+        <div className="info_container relative flex w-full min-w-0 flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+          <div
+            className="about-mission__fade-top hidden lg:block"
+            aria-hidden
+          />
+          <div className="flex w-full max-w-[608px] flex-col justify-between gap-16 lg:min-h-[950px] lg:justify-start lg:gap-[300px] lg:pt-[100px]">
             <div className="flex flex-col gap-16">
               <div className="flex flex-col gap-7">
                 <div className="flex items-center gap-3">
@@ -56,9 +60,8 @@ export function AboutMissionSection() {
               <SplitCtaButton
                 href={cta.href}
                 label={cta.label}
-                arrowSrc={assets.ctaArrow}
-                buttonBgSrc={assets.ctaButtonBg}
-                labelClassName="text-black"
+                variant={cta.variant}
+                className="max-w-full shrink-0 sm:max-w-none"
               />
             </div>
 

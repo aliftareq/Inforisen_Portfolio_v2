@@ -5,6 +5,7 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 
 import { ServicesHeroAscii } from "@/components/pages/services/services-hero-ascii";
+import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { ServicesHeroPillBubble } from "@/components/pages/services/services-hero-pill-bubble";
@@ -34,9 +35,12 @@ export function ServicesHeroSectionShell({
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 
-      <div className="absolute inset-0 z-[1]">
+      <HeroAsciiSkyDriftShell
+        active={inView}
+        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[1]"
+      >
         <ServicesHeroAscii />
-      </div>
+      </HeroAsciiSkyDriftShell>
 
       <div className="pointer-events-none absolute inset-0 z-[11] mx-auto w-full max-w-[1920px]">
         <HeroPillsLayer pills={pills} active={inView} />

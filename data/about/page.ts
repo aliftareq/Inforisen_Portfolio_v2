@@ -111,7 +111,7 @@ export const aboutPageData: AboutPageData = {
     },
     description:
       "Our mission is to simplify complex challenges through human creativity and innovative technology, helping businesses grow with confidence.",
-    cta: { label: "View Our Work", href: "/projects" },
+    cta: { label: "View Our Work", href: "/projects", variant: "white" },
     wordmark: {
       before: "INF",
       after: "RISEN",
@@ -124,8 +124,6 @@ export const aboutPageData: AboutPageData = {
     },
     assets: {
       sectionLine: "/images/pages/home/about/section-line.svg",
-      ctaArrow,
-      ctaButtonBg,
     },
   },
   whyWork: {

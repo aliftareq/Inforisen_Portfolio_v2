@@ -1,10 +1,12 @@
 /* Services featured card — BEM (layout helpers; Tailwind handles outer shell) */
+/* Figma 26086:32228 — padding 34, copy column 433×326, column gap 34, copy→CTA gap 32 */
 
 .services-featured-card__copy-stack {
   position: relative;
   width: 100%;
   max-width: 433px;
   min-width: 0;
+  height: 326px;
   min-height: 326px;
   overflow: hidden;
   isolation: isolate;
@@ -16,8 +18,14 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 2rem;
+  gap: 32px;
   will-change: transform, opacity;
+}
+
+.services-featured-card__copy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 @media (min-width: 1024px) {
@@ -27,10 +35,14 @@
 
   .services-featured-card__copy--2 {
     z-index: 2;
+    visibility: hidden;
+    opacity: 0;
   }
 
   .services-featured-card__copy--3 {
     z-index: 3;
+    visibility: hidden;
+    opacity: 0;
   }
 }
 
@@ -43,7 +55,7 @@
 .services-featured-card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;

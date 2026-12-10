@@ -3,20 +3,13 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
+import { ServicesHeroSkyDrift } from "@/components/pages/services/services-hero-sky-drift";
+
 const easeReveal = [0.22, 1, 0.36, 1] as const;
 const REVEAL_DURATION = 1.3;
 
-const DRIFT_X_DURATION = 7;
-const DRIFT_Y_DURATION = 5.5;
-
 const CLIP_FROM = "circle(0% at 50% 35%)";
 const CLIP_TO = "circle(150% at 50% 35%)";
-
-const driftTransition = {
-  repeat: Infinity,
-  repeatType: "mirror" as const,
-  ease: "easeInOut" as const,
-};
 
 type ServicesHeroFrameRevealProps = {
   children: ReactNode;
@@ -48,31 +41,12 @@ export function ServicesHeroFrameReveal({
         willChange: reduceMotion ? undefined : "clip-path",
       }}
     >
-      <motion.div
+      <ServicesHeroSkyDrift
+        active={active}
         className="services-hero-frame-drift absolute inset-0"
-        initial={false}
-        animate={
-          reduceMotion
-            ? { x: "0%", y: "0%" }
-            : {
-                x: ["-6%", "6%"],
-                y: ["0%", "-2.5%"],
-              }
-        }
-        transition={
-          reduceMotion
-            ? undefined
-            : {
-                x: { ...driftTransition, duration: DRIFT_X_DURATION },
-                y: { ...driftTransition, duration: DRIFT_Y_DURATION },
-              }
-        }
-        style={{
-          willChange: reduceMotion ? undefined : "transform",
-        }}
       >
         <div className="services-hero-frame-bleed">{children}</div>
-      </motion.div>
+      </ServicesHeroSkyDrift>
     </motion.div>
   );
 }

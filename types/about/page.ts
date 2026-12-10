@@ -1,3 +1,4 @@
+import type { SplitCtaVariant } from "@/lib/split-cta-presets";
 import type { SectionMetaHeader } from "@/types/shared/section-meta";
 import type { ServicesHeroData } from "@/types/services/page";
 
@@ -65,7 +66,7 @@ export type AboutPageData = {
     header: SectionMetaHeader;
     headline: { prefix: string; accent: string };
     description: string;
-    cta: { label: string; href: string };
+    cta: { label: string; href: string; variant: SplitCtaVariant };
     wordmark: { before: string; after: string; photoSrc: string };
     gallery: {
       tallSrc: string;
@@ -74,8 +75,6 @@ export type AboutPageData = {
     };
     assets: {
       sectionLine: string;
-      ctaArrow: string;
-      ctaButtonBg: string;
     };
   };
   whyWork: {

@@ -30,9 +30,14 @@ export function HeroFeatureCard({
   const offset = slideFrom === "left" ? -56 : 56;
 
   return (
-    <div className={cn("absolute top-0 size-[300.586px]", className)}>
+    <div
+      className={cn(
+        "absolute top-0 size-[300.586px] overflow-hidden",
+        className,
+      )}
+    >
       <motion.div
-        className="relative size-full"
+        className="relative size-full overflow-hidden"
         initial={reduceMotion ? false : { opacity: 0, x: offset }}
         animate={{ opacity: 1, x: 0 }}
         transition={{
@@ -78,16 +83,17 @@ export function HeroFeatureCard({
           className="absolute top-1/2 left-1/2 size-[45px] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
         />
       </div>
+      {/* Figma 26086:33408 — title + body, 16px vertical gap */}
       <div
         className={cn(
-          "absolute top-[131px] flex w-[248.929px] flex-col gap-16",
-          mirrored ? "right-[26.19px] items-start" : "left-[25.71px]",
+          "absolute top-[131px] flex w-[248.929px] flex-col gap-4",
+          mirrored ? "right-[26.19px] items-end text-right" : "left-[25.71px]",
         )}
       >
-        <h3 className="text-[28px] leading-[1.5] font-normal text-[#4e6988]">
+        <h3 className="text-[28px] leading-[1.3] font-normal text-[#4e6988]">
           {title}
         </h3>
-        <p className="text-base leading-[1.2] text-[#56708b] opacity-80">
+        <p className="max-w-full text-base leading-[1.2] text-[#56708b] opacity-80">
           {description}
         </p>
       </div>

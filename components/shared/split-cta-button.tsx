@@ -86,6 +86,8 @@ type SplitCtaButtonProps = {
   labelClassName?: string;
   size?: SplitCtaSize;
   className?: string;
+  tabIndex?: number;
+  "aria-hidden"?: boolean;
 };
 
 /** Figma split CTA (arrow tile + label tile) */
@@ -98,6 +100,8 @@ export function SplitCtaButton({
   labelClassName: labelClassNameProp,
   size = "md",
   className,
+  tabIndex,
+  "aria-hidden": ariaHidden,
 }: SplitCtaButtonProps) {
   const preset = splitCtaPresets[variant];
   const arrowSrc = arrowSrcProp ?? preset.arrowSrc;
@@ -108,6 +112,8 @@ export function SplitCtaButton({
   return (
     <LinkTo
       href={href}
+      tabIndex={tabIndex}
+      aria-hidden={ariaHidden}
       className={cn(
         "relative inline-grid grid-cols-[max-content_max-content] place-items-start leading-none",
         s.root,

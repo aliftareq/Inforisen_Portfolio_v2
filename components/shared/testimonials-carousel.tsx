@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { forwardRef } from "react";
+import { useReducedMotion } from "motion/react";
 
+import { Marquee } from "@/components/ui/marquee";
 import type { TestimonialItem, TestimonialsData } from "@/types/home/testimonials";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ type TestimonialsCarouselProps = {
   className?: string;
 };
 
-function TestimonialCard({
+export function TestimonialCard({
   item,
   assets,
   className,
@@ -24,7 +25,7 @@ function TestimonialCard({
   return (
     <article
       className={cn(
-        "relative flex w-[785px] max-w-[min(785px,calc(100vw-3rem))] shrink-0 snap-start items-center gap-2 rounded-2xl bg-[#eee] p-2",
+        "relative flex w-[785px] max-w-[min(785px,calc(100vw-3rem))] shrink-0 items-center gap-2 rounded-2xl bg-[#eee] p-2",
         className,
       )}
     >
@@ -98,30 +99,45 @@ function TestimonialCard({
   );
 }
 
-export const TestimonialsCarousel = forwardRef<
-  HTMLDivElement,
-  TestimonialsCarouselProps
->(function TestimonialsCarousel({ items, assets, className }, ref) {
+export function TestimonialsCarousel({
+  items,
+  assets,
+  className,
+}: TestimonialsCarouselProps) {
+  const reduceMotion = useReducedMotion();
+
+  const cards = items.map((item) => (
+    <TestimonialCard key={item.id} item={item} assets={assets} />
+  ));
+
+  if (reduceMotion) {
+    return (
+      <div className={cn("w-full min-w-0", className)}>
+        <div
+          className="flex w-full gap-4 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
+          role="region"
+          aria-label="Client testimonials"
+        >
+          {cards}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={cn("w-full min-w-0", className)}>
-      <div
-        ref={ref}
-        className="flex w-full gap-4 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
+      <Marquee
+        pauseOnHover
+        repeat={2}
+        className="w-full p-0 [--duration:80s] [--gap:1rem]"
         role="region"
         aria-label="Client testimonials"
       >
-        {items.map((item, index) => (
-          <TestimonialCard
-            key={item.id}
-            item={item}
-            assets={assets}
-            className={index === items.length - 1 ? "bg-[#f5f5f5]" : undefined}
-          />
-        ))}
-      </div>
+        {cards}
+      </Marquee>
     </div>
   );
-});
+}
 
 export function TestimonialsNavButtons({
   assets,
