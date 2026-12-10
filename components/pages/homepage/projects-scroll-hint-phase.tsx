@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 
@@ -22,7 +21,6 @@ type ProjectsScrollHintPhaseProps = {
 export function ProjectsScrollHintPhase({ children }: ProjectsScrollHintPhaseProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useSectionScrollRef();
-  const lenis = useLenis();
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,9 +29,6 @@ export function ProjectsScrollHintPhase({ children }: ProjectsScrollHintPhasePro
     const section = sectionRef?.current;
     const wrap = wrapRef.current;
     if (!section || !wrap) return;
-
-    const onLenisScroll = () => ScrollTrigger.update();
-    lenis?.on("scroll", onLenisScroll);
 
     const trigger = ScrollTrigger.create({
       trigger: section,
@@ -62,11 +57,10 @@ export function ProjectsScrollHintPhase({ children }: ProjectsScrollHintPhasePro
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
-      lenis?.off("scroll", onLenisScroll);
       window.removeEventListener("resize", onResize);
       trigger.kill();
     };
-  }, [lenis, reduceMotion, sectionRef]);
+  }, [reduceMotion, sectionRef]);
 
   return (
     <div

@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, type RefObject } from "react";
 
@@ -46,7 +45,6 @@ export function useStackingCardsScroll({
   cardSelector = ".stacking-cards__card",
 }: UseStackingCardsScrollOptions) {
   const reduceMotion = useReducedMotion();
-  const lenis = useLenis();
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -63,9 +61,6 @@ export function useStackingCardsScroll({
       resetScale();
       return;
     }
-
-    const onLenisScroll = () => ScrollTrigger.update();
-    lenis?.on("scroll", onLenisScroll);
 
     let disposed = false;
     let ctx: gsap.Context | undefined;
@@ -131,7 +126,6 @@ export function useStackingCardsScroll({
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
-      lenis?.off("scroll", onLenisScroll);
       window.removeEventListener("resize", onResize);
       images.forEach((img) => {
         img.removeEventListener("load", onImageLoad);
@@ -139,5 +133,5 @@ export function useStackingCardsScroll({
       ctx?.revert();
       resetScale();
     };
-  }, [cardSelector, lenis, reduceMotion, wrapperRef]);
+  }, [cardSelector, reduceMotion, wrapperRef]);
 }

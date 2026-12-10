@@ -136,13 +136,13 @@ export function Navbar({
                 "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
               )}
             >
-              <span className="relative h-[30px] w-[36.687px] shrink-0 overflow-hidden">
+              <span className="relative flex h-[30px] w-[36.687px] shrink-0 items-center justify-center">
                 <Image
                   src={cta.iconSrc}
                   alt=""
-                  width={57}
-                  height={38}
-                  className="pointer-events-none absolute top-[-13.87%] left-[-27.5%] h-[127.02%] w-[155.31%] max-w-none object-cover"
+                  width={37}
+                  height={30}
+                  className="h-[30px] w-[36.687px] object-contain"
                 />
               </span>
               <span className="whitespace-nowrap text-[18px] font-[510] leading-[1.3] text-[#202020]">
@@ -160,13 +160,13 @@ export function Navbar({
               "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
             )}
           >
-            <span className="relative h-[30px] w-[36.687px] shrink-0 overflow-hidden">
+            <span className="relative flex h-[30px] w-[36.687px] shrink-0 items-center justify-center">
               <Image
                 src={cta.iconSrc}
                 alt=""
-                width={57}
-                height={38}
-                className="pointer-events-none absolute top-[-13.87%] left-[-27.5%] h-[127.02%] w-[155.31%] max-w-none object-cover"
+                width={37}
+                height={30}
+                className="h-[30px] w-[36.687px] object-contain"
               />
             </span>
             <span className="whitespace-nowrap text-[18px] font-[510] leading-[1.3] text-[#202020]">

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -41,7 +40,6 @@ export function ProjectsHeroCube({
 }: ProjectsHeroCubeProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useSectionScrollRef();
-  const lenis = useLenis();
   const containerRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
@@ -66,9 +64,6 @@ export function ProjectsHeroCube({
     if (!section || !wrapper) return;
 
     wrapper.style.setProperty("--cube-rx", "0deg");
-
-    const onLenisScroll = () => ScrollTrigger.update();
-    lenis?.on("scroll", onLenisScroll);
 
     const trigger = ScrollTrigger.create({
       trigger: section,
@@ -103,12 +98,11 @@ export function ProjectsHeroCube({
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
-      lenis?.off("scroll", onLenisScroll);
       window.removeEventListener("resize", onResize);
       ro.disconnect();
       trigger.kill();
     };
-  }, [lenis, reduceMotion, sectionRef, sources.length]);
+  }, [reduceMotion, sectionRef, sources.length]);
 
   if (reduceMotion) {
     return (

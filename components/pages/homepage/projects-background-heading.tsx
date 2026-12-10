@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
@@ -23,7 +22,6 @@ export function ProjectsBackgroundHeading({
 }: ProjectsBackgroundHeadingProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useSectionScrollRef();
-  const lenis = useLenis();
   const headingRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -64,9 +62,6 @@ export function ProjectsBackgroundHeading({
         : 0;
     };
 
-    const onLenisScroll = () => ScrollTrigger.update();
-    lenis?.on("scroll", onLenisScroll);
-
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: "top top",
@@ -88,11 +83,10 @@ export function ProjectsBackgroundHeading({
     });
 
     return () => {
-      lenis?.off("scroll", onLenisScroll);
       window.removeEventListener("resize", onResize);
       trigger.kill();
     };
-  }, [lenis, reduceMotion, sectionRef]);
+  }, [reduceMotion, sectionRef]);
 
   return (
     <div

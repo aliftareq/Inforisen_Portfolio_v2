@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, type RefObject } from "react";
 
@@ -41,7 +40,6 @@ export function useServicesScroll({
   onActiveIndex,
 }: UseServicesScrollOptions) {
   const reduceMotion = useReducedMotion();
-  const lenis = useLenis();
   const onActiveIndexRef = useRef(onActiveIndex);
   onActiveIndexRef.current = onActiveIndex;
 
@@ -54,8 +52,6 @@ export function useServicesScroll({
     let mmCleanup: (() => void) | undefined;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const onLenisScroll = () => ScrollTrigger.update();
-
     const refreshAll = () => {
       ScrollTrigger.refresh();
     };
@@ -64,7 +60,6 @@ export function useServicesScroll({
       disposed = true;
       cancelAnimationFrame(raf);
       if (refreshTimer) clearTimeout(refreshTimer);
-      lenis?.off("scroll", onLenisScroll);
       ScrollTrigger.getById(SCROLL_TRIGGER_ID)?.kill();
       mmCleanup?.();
       ctx?.revert();
@@ -80,8 +75,6 @@ export function useServicesScroll({
         raf = requestAnimationFrame(initWhenReady);
         return;
       }
-
-      lenis?.on("scroll", onLenisScroll);
 
       ctx = gsap.context(() => {
         const mm = gsap.matchMedia();
@@ -227,7 +220,7 @@ export function useServicesScroll({
     initWhenReady();
 
     return teardown;
-  }, [lenis, reduceMotion, rootRef, sectionRef]);
+  }, [reduceMotion, rootRef, sectionRef]);
 
   useEffect(() => {
     if (reduceMotion) return;

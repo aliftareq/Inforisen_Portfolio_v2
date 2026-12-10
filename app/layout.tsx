@@ -3,8 +3,6 @@ import { Inter, Outfit, Playball, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/shared/footer";
 import { cn } from "@/lib/utils";
-import { SmoothScrollProvider } from "@/providers/smooth-scroll-provider";
-
 // Figma uses SF Pro (Regular 400 / Medium 510) as the main font and Inter
 // (Regular 400 / Medium 500) in a few text styles. SF Pro is not available on
 // Google Fonts, so it is resolved from the system font stack in globals.css
@@ -65,10 +63,8 @@ export default function RootLayout({
     >
       {/* suppressHydrationWarning: extensions may inject attrs (e.g. cz-shortcut-listen) before hydration */}
       <body suppressHydrationWarning className="flex min-h-full flex-col">
-        <SmoothScrollProvider>
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
-        </SmoothScrollProvider>
+        <main className="flex flex-1 flex-col">{children}</main>
+        <Footer />
       </body>
     </html>
   );

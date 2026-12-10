@@ -11,6 +11,6 @@ export const navbarData: NavbarData = {
   cta: {
     label: "Start a project",
     href: "/contact",
-    iconSrc: "/images/shared/cta-robot.png",
+    iconSrc: "/images/shared/project-btn-icon.png",
   },
 };
