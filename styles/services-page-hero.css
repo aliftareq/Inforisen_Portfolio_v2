@@ -1,0 +1,38 @@
+/* `/services` hero only — do not import on about/blog/careers routes */
+
+.services-page-hero .services-hero-pills-viewport {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.services-page-hero .services-hero-pills-stage {
+  position: relative;
+  width: 1920px;
+  height: 882px;
+  flex-shrink: 0;
+  transform-origin: bottom center;
+  transform: scale(calc(100vw / 1920));
+}
+
+@media (min-width: 1920px) {
+  .services-page-hero .services-hero-pills-stage {
+    transform: scale(1);
+  }
+}
+
+.services-page-hero .services-hero-frame-bleed {
+  transform-origin: center 38%;
+}
+
+.services-page-hero .services-hero-ascii-fade .gradient-ascii-container {
+  width: calc(120rem / var(--services-hero-frame-bleed-scale, 1.12));
+  height: calc(55.125rem / var(--services-hero-frame-bleed-scale, 1.12));
+}
+
+.services-page-hero .services-hero-ascii-fade .gradient-ascii-canvas {
+  width: calc(120rem / var(--services-hero-frame-bleed-scale, 1.12)) !important;
+  height: calc(55.125rem / var(--services-hero-frame-bleed-scale, 1.12)) !important;
+  max-width: none;
+  max-height: none;
+}

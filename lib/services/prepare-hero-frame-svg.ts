@@ -3,21 +3,23 @@ import path from "node:path";
 
 const FRAME_PATH = path.join(
   process.cwd(),
-  "public/images/pages/about/hero/Frame 2147243808.svg",
+  "public/images/pages/services/hero/hero-frame.svg",
 );
 
-const MARKUP_CACHE_VERSION = 5;
+const MARKUP_CACHE_VERSION = 4;
 
 let cachedMarkup: string | null = null;
 let cachedMarkupVersion: number | null = null;
 
-/** Inline Figma frame with hooks for cloud drift (single source of truth for hero bg). */
-export function getHeroFrameSvgMarkup(): string {
+/** Inline Figma Services hero frame with hooks for cloud drift. */
+export function getServicesHeroFrameSvgMarkup(): string {
   if (cachedMarkup && cachedMarkupVersion === MARKUP_CACHE_VERSION) {
     return cachedMarkup;
   }
 
   let svg = fs.readFileSync(FRAME_PATH, "utf-8");
+
+  svg = svg.replace(/<svg width="1920" height="882"\s*/, "<svg ");
 
   svg = svg.replace(
     /viewBox="0 0 1920 \d+"/,

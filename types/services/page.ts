@@ -5,7 +5,7 @@ export type ServicesHeroPill = {
   rotationDeg?: number;
   /** Horizontal offset from section center at 1920px design width */
   offsetX: number;
-  /** Distance from top of hero at 920px design height */
+  /** Distance from top of hero at 920px Figma pill layout (scaled in UI to 882px hero) */
   topPx: number;
   /** Figma rotation wrapper (axis-aligned bbox), when `rotationDeg` is set */
   boxWidthPx?: number;
@@ -22,6 +22,8 @@ export type ServicesHeroData = {
   cta: { label: string; href: string };
   pills: ServicesHeroPill[];
   assets: {
+    skyEllipses: string;
+    heroBackground: string;
     breadcrumbArrow: string;
     ctaArrow: string;
     ctaButtonBg: string;

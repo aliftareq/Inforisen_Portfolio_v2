@@ -5,13 +5,39 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 
 import { ServicesHeroAscii } from "@/components/pages/services/services-hero-ascii";
-import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
-import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
+import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { ServicesHeroPillBubble } from "@/components/pages/services/services-hero-pill-bubble";
+import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
+import "@/styles/services-hero-frame.css";
+import "@/styles/services-page-hero.css";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import type { ServicesHeroData, ServicesHeroPill } from "@/types/services/page";
+
+/** Figma `hero-frame.svg` height (55.125rem @ 16px). Pill data was authored at 920px. */
+const SERVICES_HERO_HEIGHT_PX = 882;
+const SERVICES_HERO_PILL_LAYOUT_HEIGHT_PX = 920;
+const SERVICES_HERO_PILL_BOTTOM_PAD_PX = 12;
+
+function scalePillTopPx(topPx: number) {
+  return (topPx / SERVICES_HERO_PILL_LAYOUT_HEIGHT_PX) * SERVICES_HERO_HEIGHT_PX;
+}
+
+function pillVerticalExtent(pill: ServicesHeroPill) {
+  const topPx = scalePillTopPx(pill.topPx);
+  const boxScale = SERVICES_HERO_HEIGHT_PX / SERVICES_HERO_PILL_LAYOUT_HEIGHT_PX;
+  const boxHeight = (pill.boxHeightPx ?? 54) * boxScale;
+  return topPx + boxHeight;
+}
+
+function servicesHeroPillTopOffset(pills: ServicesHeroPill[]) {
+  const maxExtent = Math.max(...pills.map(pillVerticalExtent));
+  return Math.max(
+    0,
+    SERVICES_HERO_HEIGHT_PX - SERVICES_HERO_PILL_BOTTOM_PAD_PX - maxExtent,
+  );
+}
 
 type ServicesHeroSectionShellProps = {
   hero: ServicesHeroData;
@@ -30,20 +56,23 @@ export function ServicesHeroSectionShell({
   return (
     <section
       ref={sectionRef}
-      className="relative isolate w-full bg-[#f5f5f5]"
-      style={{ height: 920 }}
+      className="services-page-hero relative isolate grid h-[882px] w-full overflow-hidden bg-[#f5f5f5]"
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 
       <HeroAsciiSkyDriftShell
         active={inView}
-        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[1]"
+        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
       >
         <ServicesHeroAscii />
       </HeroAsciiSkyDriftShell>
 
-      <div className="pointer-events-none absolute inset-0 z-[11] mx-auto w-full max-w-[1920px]">
-        <HeroPillsLayer pills={pills} active={inView} />
+      <div
+        className="services-hero-pills-viewport pointer-events-none absolute inset-0 z-[11] overflow-hidden"
+      >
+        <div className="services-hero-pills-stage">
+          <HeroPillsLayer pills={pills} active={inView} />
+        </div>
       </div>
 
       <ServicesHeroContentReveal
@@ -109,17 +138,20 @@ function HeroPillsLayer({
   pills: ServicesHeroPill[];
   active: boolean;
 }) {
+  const topOffset = servicesHeroPillTopOffset(pills);
+
   return (
-    <div className="pointer-events-none absolute inset-0 z-[3] hidden lg:block">
+    <div className="pointer-events-none absolute inset-0 hidden lg:block">
       {pills.map((pill, index) => {
         const rotated = pill.rotationDeg != null && pill.rotationDeg !== 0;
+        const topPx = scalePillTopPx(pill.topPx) + topOffset;
         return (
           <ServicesHeroPillBubble
             key={pill.label}
             active={active}
             index={index}
             centerAnchorX
-            fallDistancePx={pill.topPx + 56}
+            fallDistancePx={topPx + 56}
             className={
               rotated
                 ? "pointer-events-auto absolute flex items-center justify-center"
@@ -127,7 +159,7 @@ function HeroPillsLayer({
             }
             style={{
               left: `calc(50% + ${pill.offsetX}px)`,
-              top: pill.topPx,
+              top: topPx,
               ...(rotated && pill.boxWidthPx && pill.boxHeightPx
                 ? { width: pill.boxWidthPx, height: pill.boxHeightPx }
                 : {}),

@@ -45,7 +45,7 @@ export function ServicesHeroFrameReveal({
         active={active}
         className="services-hero-frame-drift absolute inset-0"
       >
-        <div className="services-hero-frame-bleed">{children}</div>
+        <div className="services-hero-frame-bleed absolute inset-0">{children}</div>
       </ServicesHeroSkyDrift>
     </motion.div>
   );

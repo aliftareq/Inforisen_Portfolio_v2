@@ -1,4 +1,4 @@
-/* Masks sky to hero bounds only — not used on pill/copy wrappers */
+/* Shared sky frame + ASCII mask (about, blog, careers, services ASCII curve, etc.) */
 .services-hero-frame-viewport {
   overflow: hidden;
 }
@@ -17,7 +17,6 @@
   max-height: none;
 }
 
-/* Upper curved sky — elliptical mask aligned with canvas glyph field */
 .services-hero-ascii-fade {
   -webkit-mask-image: radial-gradient(
     ellipse 88% 52% at 50% 14%,
@@ -37,26 +36,26 @@
   transform: translateZ(0);
 }
 
-/* Extra bleed so ±6% horizontal pan never exposes empty edges */
 .services-hero-frame-bleed {
+  --services-hero-frame-bleed-scale: 1.12;
   position: absolute;
   inset: 0;
-  transform: scale(1.12) translateZ(0);
+  transform: scale(var(--services-hero-frame-bleed-scale)) translateZ(0);
   transform-origin: center center;
 }
 
 .services-hero-frame-root {
   position: absolute;
   inset: 0;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .services-hero-frame {
   display: block;
-  height: 100%;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
   min-width: 100%;
+  min-height: 100%;
   max-width: none;
   transform: translateZ(0);
 }
@@ -81,6 +80,7 @@
   }
 
   .services-hero-frame-bleed {
+    --services-hero-frame-bleed-scale: 1;
     transform: none;
   }
 }
