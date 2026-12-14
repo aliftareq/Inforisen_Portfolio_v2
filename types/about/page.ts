@@ -34,7 +34,10 @@ export type AboutHeroData = Omit<ServicesHeroData, "assets"> & {
     wideSrc: string;
     narrowSrc: string;
   };
-  assets: ServicesHeroData["assets"];
+  assets: ServicesHeroData["assets"] & {
+    skyEllipses: string;
+    heroBackground: string;
+  };
 };
 
 export type AboutPageData = {

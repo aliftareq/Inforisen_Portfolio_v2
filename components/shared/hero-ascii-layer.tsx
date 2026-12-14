@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 type HeroAsciiLayerProps = {
   className?: string;
   asciiProps?: Partial<GradientASCIIProps>;
+  gradientClassName?: string;
   /** Home hero linear mask; disable when `className` supplies its own (e.g. services curve). */
   useHomeMask?: boolean;
 };
@@ -18,6 +19,7 @@ type HeroAsciiLayerProps = {
 export function HeroAsciiLayer({
   className,
   asciiProps,
+  gradientClassName = "size-full min-h-0 min-w-0",
   useHomeMask = true,
 }: HeroAsciiLayerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -67,7 +69,7 @@ export function HeroAsciiLayer({
           {...HERO_ASCII_PROPS}
           {...asciiProps}
           paused={paused}
-          className="size-full min-h-0 min-w-0"
+          className={gradientClassName}
         />
       ) : null}
     </div>

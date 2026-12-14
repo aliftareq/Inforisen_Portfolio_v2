@@ -80,7 +80,7 @@ export function Navbar({
                 height={38}
                 className={cn(
                   "h-[38px] w-[163px] object-cover",
-                  useOverlayChrome ? "object-left" : "brightness-0",
+                  useOverlayChrome && "object-left",
                 )}
                 priority
               />
@@ -104,7 +104,7 @@ export function Navbar({
               height={38}
               className={cn(
                 "h-[38px] w-[163px] object-cover",
-                useOverlayChrome ? "object-left" : "brightness-0",
+                useOverlayChrome && "object-left",
               )}
               priority
             />
@@ -145,7 +145,7 @@ export function Navbar({
                   className="h-[30px] w-[36.687px] object-contain"
                 />
               </span>
-              <span className="whitespace-nowrap text-[18px] font-[510] leading-[1.3] text-[#202020]">
+              <span className="text-18-l-medium whitespace-nowrap">
                 {cta.label}
               </span>
             </LinkTo>
@@ -169,7 +169,7 @@ export function Navbar({
                 className="h-[30px] w-[36.687px] object-contain"
               />
             </span>
-            <span className="whitespace-nowrap text-[18px] font-[510] leading-[1.3] text-[#202020]">
+            <span className="text-18-l-medium whitespace-nowrap">
               {cta.label}
             </span>
           </LinkTo>

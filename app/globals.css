@@ -13,6 +13,7 @@
     var(--font-inter), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-heading: var(--font-sans);
+  --font-geist: var(--font-geist-sans), var(--font-sans);
   --font-script: var(--font-playball), cursive;
   --font-jakarta: var(--font-plus-jakarta), var(--font-sans);
   --font-outfit: var(--font-outfit-google), var(--font-sans);
@@ -200,6 +201,32 @@
     }
   }
 
+  /* Services hero h1 — Geist 54px / Playball accent per Figma */
+  .services-hero-title {
+    text-align: center;
+    font-feature-settings:
+      "liga" off,
+      "clig" off;
+    font-family: var(--font-geist);
+    font-size: 3.375rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #000;
+  }
+
+  .services-hero-title-accent {
+    font-family: var(--font-script);
+    font-size: inherit;
+    font-style: normal;
+    font-weight: 400;
+    line-height: inherit;
+    color: var(--color-brand);
+    font-feature-settings:
+      "liga" off,
+      "clig" off;
+  }
+
   /* Heading: SF Pro, 58px, weight 510, black, line-height 110% */
   .text-heading {
     font-family: var(--font-sans);
@@ -219,6 +246,19 @@
     font-weight: 400;
     line-height: 1.1;
     color: var(--color-brand);
+    font-feature-settings:
+      "liga" off,
+      "clig" off;
+  }
+
+  /* 18 Text/L Text - Medium: SF Pro, 18px, weight 510, #202020, line-height 130% */
+  .text-18-l-medium {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 510;
+    line-height: 1.3;
+    color: #202020;
     font-feature-settings:
       "liga" off,
       "clig" off;

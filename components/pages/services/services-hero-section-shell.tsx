@@ -70,11 +70,11 @@ export function ServicesHeroSectionShell({
           </div>
 
           <div className="flex w-full flex-col items-center gap-4">
-            <h1 className="w-full max-w-[620px] text-center text-[54px] font-semibold leading-[1.3] text-black max-lg:text-[clamp(2rem,5vw,54px)]">
+            <h1 className="services-hero-title w-full max-w-[620px] max-lg:text-[length:clamp(2rem,5vw,3.375rem)]">
               {headline.prefix}{" "}
               {headline.accentParts.map((part, index) => (
                 <span key={part}>
-                  <span className="font-script text-brand font-normal not-italic">
+                  <span className="services-hero-title-accent not-italic">
                     {part}
                   </span>
                   {index < headline.accentParts.length - 1 ? " " : ""}

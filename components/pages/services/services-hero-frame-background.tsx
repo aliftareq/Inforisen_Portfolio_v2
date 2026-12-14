@@ -9,7 +9,7 @@ type ServicesHeroFrameBackgroundProps = {
   inView?: boolean;
 };
 
-/** Full Figma `Frame 2147243690` hero background (1920×920) with drifting cloud groups. */
+/** Inlined About hero frame SVG with drifting cloud groups. */
 export function ServicesHeroFrameBackground({
   frameMarkup,
   inView = true,

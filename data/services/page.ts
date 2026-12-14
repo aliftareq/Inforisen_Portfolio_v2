@@ -92,8 +92,6 @@ export const servicesPageData: ServicesPageData = {
       },
     ],
     assets: {
-      skyEllipses: `${heroBase}/sky-ellipses.svg`,
-      heroBackground: `${heroBase}/Frame 2147243690.svg`,
       breadcrumbArrow: `${heroBase}/breadcrumb-arrow.svg`,
       ctaArrow: "/images/pages/home/about/cta-arrow.svg",
       ctaButtonBg: "/images/pages/home/about/cta-button-bg.svg",

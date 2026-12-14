@@ -3,6 +3,20 @@
   overflow: hidden;
 }
 
+/* Figma ASCII field: 1920×882 (120rem × 55.125rem) */
+.services-hero-ascii-fade .gradient-ascii-container {
+  width: 120rem;
+  height: 55.125rem;
+  max-width: none;
+}
+
+.services-hero-ascii-fade .gradient-ascii-canvas {
+  width: 120rem !important;
+  height: 55.125rem !important;
+  max-width: none;
+  max-height: none;
+}
+
 /* Upper curved sky — elliptical mask aligned with canvas glyph field */
 .services-hero-ascii-fade {
   -webkit-mask-image: radial-gradient(
@@ -47,10 +61,6 @@
   transform: translateZ(0);
 }
 
-.services-hero-frame .services-hero-sky-glow {
-  opacity: 1;
-}
-
 .services-hero-cloud {
   transform-box: fill-box;
   transform-origin: center;
@@ -63,10 +73,6 @@
 
 .services-hero-cloud--right {
   animation: services-hero-cloud-right 10s ease-in-out infinite 0.5s;
-}
-
-.services-hero-cloud--bleed {
-  animation: services-hero-cloud-bleed 9s ease-in-out infinite 1s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,15 +102,5 @@
   }
   50% {
     transform: translate3d(-3.5%, 0.8%, 0);
-  }
-}
-
-@keyframes services-hero-cloud-bleed {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(3%, -0.6%, 0);
   }
 }

@@ -4,7 +4,7 @@ export const navbarData: NavbarData = {
   logo: {
     href: "/",
     markSrc: "/images/shared/logo-mark.png",
-    wordmarkSrc: "/images/shared/logo-wordmark.png",
+    wordmarkSrc: "/images/shared/logo-wordmark.svg",
     alt: "Inforisen",
   },
   links: [],

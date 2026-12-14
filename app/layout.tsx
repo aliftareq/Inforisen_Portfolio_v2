@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import { Inter, Outfit, Playball, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/shared/footer";
@@ -54,6 +55,7 @@ export default function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
+        GeistSans.variable,
         inter.variable,
         playball.variable,
         plusJakarta.variable,

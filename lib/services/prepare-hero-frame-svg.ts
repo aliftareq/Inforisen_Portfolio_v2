@@ -3,10 +3,10 @@ import path from "node:path";
 
 const FRAME_PATH = path.join(
   process.cwd(),
-  "public/images/pages/services/hero/Frame 2147243690.svg",
+  "public/images/pages/about/hero/Frame 2147243808.svg",
 );
 
-const MARKUP_CACHE_VERSION = 3;
+const MARKUP_CACHE_VERSION = 5;
 
 let cachedMarkup: string | null = null;
 let cachedMarkupVersion: number | null = null;
@@ -20,13 +20,13 @@ export function getHeroFrameSvgMarkup(): string {
   let svg = fs.readFileSync(FRAME_PATH, "utf-8");
 
   svg = svg.replace(
-    'viewBox="0 0 1920 920"',
-    'viewBox="0 0 1920 920" preserveAspectRatio="xMidYMid slice" class="services-hero-frame" aria-hidden="true" focusable="false"',
+    /viewBox="0 0 1920 \d+"/,
+    'viewBox="0 0 1920 882" preserveAspectRatio="xMidYMid slice" class="services-hero-frame" aria-hidden="true" focusable="false"',
   );
 
   svg = svg.replace(
-    '<g opacity="0.7" filter="url(#filter0_f_27601_9663)">',
-    '<g class="services-hero-sky-glow" opacity="1" filter="url(#filter0_f_27601_9663)">',
+    /<g opacity="0\.7" filter="(url\(#filter0_f_[^"]+\))">/,
+    '<g class="services-hero-sky-glow" opacity="1" filter="$1">',
   );
 
   svg = svg.replace(
@@ -34,10 +34,6 @@ export function getHeroFrameSvgMarkup(): string {
     'fill-opacity="0.52"',
   );
 
-  svg = svg.replace(
-    '<g opacity="0.3" style="mix-blend-mode:screen">',
-    '<g class="services-hero-cloud services-hero-cloud--bleed" opacity="0.95" style="mix-blend-mode:screen">',
-  );
   svg = svg.replace(
     '<g opacity="0.6" style="mix-blend-mode:screen">',
     '<g class="services-hero-cloud services-hero-cloud--right" opacity="1" style="mix-blend-mode:screen">',

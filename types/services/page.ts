@@ -22,8 +22,6 @@ export type ServicesHeroData = {
   cta: { label: string; href: string };
   pills: ServicesHeroPill[];
   assets: {
-    skyEllipses: string;
-    heroBackground: string;
     breadcrumbArrow: string;
     ctaArrow: string;
     ctaButtonBg: string;
