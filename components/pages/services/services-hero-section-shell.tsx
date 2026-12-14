@@ -8,36 +8,13 @@ import { ServicesHeroAscii } from "@/components/pages/services/services-hero-asc
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { ServicesHeroPillBubble } from "@/components/pages/services/services-hero-pill-bubble";
+import { ServicesHeroPillsLayer } from "@/components/pages/services/services-hero-pills-layer";
 import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
 import "@/styles/services-hero-frame.css";
 import "@/styles/services-page-hero.css";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import type { ServicesHeroData, ServicesHeroPill } from "@/types/services/page";
-
-/** Figma `hero-frame.svg` height (55.125rem @ 16px). Pill data was authored at 920px. */
-const SERVICES_HERO_HEIGHT_PX = 882;
-const SERVICES_HERO_PILL_LAYOUT_HEIGHT_PX = 920;
-const SERVICES_HERO_PILL_BOTTOM_PAD_PX = 12;
-
-function scalePillTopPx(topPx: number) {
-  return (topPx / SERVICES_HERO_PILL_LAYOUT_HEIGHT_PX) * SERVICES_HERO_HEIGHT_PX;
-}
-
-function pillVerticalExtent(pill: ServicesHeroPill) {
-  const topPx = scalePillTopPx(pill.topPx);
-  const boxScale = SERVICES_HERO_HEIGHT_PX / SERVICES_HERO_PILL_LAYOUT_HEIGHT_PX;
-  const boxHeight = (pill.boxHeightPx ?? 54) * boxScale;
-  return topPx + boxHeight;
-}
-
-function servicesHeroPillTopOffset(pills: ServicesHeroPill[]) {
-  const maxExtent = Math.max(...pills.map(pillVerticalExtent));
-  return Math.max(
-    0,
-    SERVICES_HERO_HEIGHT_PX - SERVICES_HERO_PILL_BOTTOM_PAD_PX - maxExtent,
-  );
-}
 
 type ServicesHeroSectionShellProps = {
   hero: ServicesHeroData;
@@ -49,6 +26,7 @@ export function ServicesHeroSectionShell({
   frameMarkup,
 }: ServicesHeroSectionShellProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const pillsStageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.22 });
 
   const { breadcrumb, headline, description, cta, pills, assets } = hero;
@@ -67,11 +45,16 @@ export function ServicesHeroSectionShell({
         <ServicesHeroAscii />
       </HeroAsciiSkyDriftShell>
 
-      <div
-        className="services-hero-pills-viewport pointer-events-none absolute inset-0 z-[11] overflow-hidden"
-      >
-        <div className="services-hero-pills-stage">
-          <HeroPillsLayer pills={pills} active={inView} />
+      <div className="services-hero-pills-viewport pointer-events-none absolute inset-0 z-[11] overflow-hidden">
+        <div
+          ref={pillsStageRef}
+          className="services-hero-pills-stage pointer-events-auto"
+        >
+          <ServicesHeroPillsLayer
+            pills={pills}
+            active={inView}
+            stageRef={pillsStageRef}
+          />
         </div>
       </div>
 
@@ -131,48 +114,6 @@ export function ServicesHeroSectionShell({
   );
 }
 
-function HeroPillsLayer({
-  pills,
-  active,
-}: {
-  pills: ServicesHeroPill[];
-  active: boolean;
-}) {
-  const topOffset = servicesHeroPillTopOffset(pills);
-
-  return (
-    <div className="pointer-events-none absolute inset-0 hidden lg:block">
-      {pills.map((pill, index) => {
-        const rotated = pill.rotationDeg != null && pill.rotationDeg !== 0;
-        const topPx = scalePillTopPx(pill.topPx) + topOffset;
-        return (
-          <ServicesHeroPillBubble
-            key={pill.label}
-            active={active}
-            index={index}
-            centerAnchorX
-            fallDistancePx={topPx + 56}
-            className={
-              rotated
-                ? "pointer-events-auto absolute flex items-center justify-center"
-                : "pointer-events-auto absolute"
-            }
-            style={{
-              left: `calc(50% + ${pill.offsetX}px)`,
-              top: topPx,
-              ...(rotated && pill.boxWidthPx && pill.boxHeightPx
-                ? { width: pill.boxWidthPx, height: pill.boxHeightPx }
-                : {}),
-            }}
-          >
-            <HeroServicePill rotationDeg={pill.rotationDeg} label={pill.label} />
-          </ServicesHeroPillBubble>
-        );
-      })}
-    </div>
-  );
-}
-
 function MobileHeroPills({
   pills,
   active,
@@ -194,28 +135,6 @@ function MobileHeroPills({
           </span>
         </ServicesHeroPillBubble>
       ))}
-    </div>
-  );
-}
-
-function HeroServicePill({
-  label,
-  rotationDeg = 0,
-}: {
-  label: string;
-  rotationDeg?: number;
-}) {
-  const inner = (
-    <span className="inline-flex h-[54px] items-center justify-center whitespace-nowrap rounded-full bg-white/65 px-[26px] py-2 text-lg font-medium leading-[1.3] text-[#13203b] shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] backdrop-blur-[30px]">
-      {label}
-    </span>
-  );
-
-  if (!rotationDeg) return inner;
-
-  return (
-    <div className="shrink-0" style={{ transform: `rotate(${rotationDeg}deg)` }}>
-      {inner}
     </div>
   );
 }
