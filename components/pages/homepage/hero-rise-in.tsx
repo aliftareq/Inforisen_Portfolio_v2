@@ -15,7 +15,7 @@ type HeroRiseInProps = {
   distance?: number;
 };
 
-/** Center hero copy + CTA — rises from inside the background */
+/** Center hero copy + CTA — rises from inside the background (no blur: breaks clip-path CTAs) */
 export function HeroRiseIn({
   children,
   className,
@@ -35,14 +35,12 @@ export function HeroRiseIn({
               opacity: 0,
               y: distance,
               scale: 0.98,
-              filter: "blur(10px)",
             }
       }
       animate={{
         opacity: 1,
         y: 0,
         scale: 1,
-        filter: "blur(0px)",
       }}
       transition={{
         duration,

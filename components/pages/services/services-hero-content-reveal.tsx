@@ -15,7 +15,7 @@ type ServicesHeroContentRevealProps = {
   delay?: number;
 };
 
-/** Center copy + CTA — rise/blur reveal when the hero enters view */
+/** Center copy + CTA — rise reveal when the hero enters view (no blur: breaks clip-path CTAs) */
 export function ServicesHeroContentReveal({
   active,
   children,
@@ -35,7 +35,6 @@ export function ServicesHeroContentReveal({
               opacity: 0,
               y: 52,
               scale: 0.98,
-              filter: "blur(10px)",
             }
       }
       animate={
@@ -44,13 +43,11 @@ export function ServicesHeroContentReveal({
               opacity: 1,
               y: 0,
               scale: 1,
-              filter: "blur(0px)",
             }
           : {
               opacity: 0,
               y: 52,
               scale: 0.98,
-              filter: "blur(10px)",
             }
       }
       transition={{

@@ -12,7 +12,28 @@
   --built-split-cta-label-text: 16px;
   --built-split-cta-label-leading: 1.5;
   --built-split-cta-tile: #000;
+  width: calc(var(--built-split-cta-label-offset) + var(--built-split-cta-label-w));
+  height: var(--built-split-cta-h);
+}
+
+.built-split-cta__canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+}
+
+.built-split-cta__arrow-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: visible;
+  width: var(--built-split-cta-arrow-w);
+  height: 100%;
+  pointer-events: none;
 }
 
 .built-split-cta--white {
@@ -36,6 +57,9 @@
   --built-split-cta-arrow-size: 22px;
   --built-split-cta-label-text: 15px;
   --built-split-cta-label-leading: 1.35;
+}
+
+.built-split-cta--sm .built-split-cta__canvas {
   filter: drop-shadow(0 1.846px 2.769px rgba(0, 0, 0, 0.16));
 }
 
@@ -49,8 +73,10 @@
 }
 
 .built-split-cta__arrow-shape {
-  width: var(--built-split-cta-arrow-w);
-  height: var(--built-split-cta-h);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: var(--built-split-cta-tile);
   clip-path: path(
     "M 0 6 C 0 2.69 2.69 0 6 0 H 57.7 C 61.83 0 64.52 4.18 63.09 8.11 L 48.63 48.11 C 47.74 50.45 45.52 52 43.12 52 H 6 C 2.69 52 0 49.31 0 46 V 6 Z"
@@ -99,10 +125,13 @@
 }
 
 .built-split-cta__label-row {
-  position: relative;
-  margin-left: var(--built-split-cta-label-offset);
+  position: absolute;
+  top: 0;
+  left: var(--built-split-cta-label-offset);
+  z-index: 1;
   width: var(--built-split-cta-label-w);
-  height: var(--built-split-cta-h);
+  height: 100%;
+  pointer-events: none;
 }
 
 .built-split-cta__label-text {
@@ -121,8 +150,15 @@
 }
 
 .built-split-cta__label-text .roll-label {
-  line-height: var(--built-split-cta-label-leading);
-  max-height: calc(1em * var(--built-split-cta-label-leading));
+  display: block;
+  height: 1.5em;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.built-split-cta__label-text .roll-label-line {
+  height: 1.5em;
+  line-height: 1.5em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -136,5 +172,12 @@
   .built-split-cta:hover .roll-label-line:first-child,
   .built-split-cta:focus-visible .roll-label-line:first-child {
     color: var(--color-brand);
+  }
+}
+
+@media (max-width: 639px) {
+  .built-split-cta:not(.built-split-cta--sm) {
+    transform: scale(0.86);
+    transform-origin: center center;
   }
 }

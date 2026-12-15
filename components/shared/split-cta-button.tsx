@@ -37,7 +37,7 @@ function splitCtaShellClassName(
   className?: string,
 ) {
   return cn(
-    "built-split-cta roll-label-trigger group relative inline-grid grid-cols-[max-content_max-content] place-items-start leading-none",
+    "built-split-cta roll-label-trigger group relative inline-block shrink-0 leading-none",
     variant === "white" && "built-split-cta--white",
     variant === "blur" && "built-split-cta--blur",
     size === "sm" && "built-split-cta--sm",
@@ -56,12 +56,9 @@ function SplitCtaContent({
   labelClassName: string;
 }) {
   return (
-    <>
-      <span
-        className="relative col-1 row-1"
-        style={{ width: "var(--built-split-cta-arrow-w)", height: "var(--built-split-cta-h)" }}
-      >
-        <span className="built-split-cta__arrow-shape absolute inset-0" aria-hidden />
+    <span className="built-split-cta__canvas">
+      <span className="built-split-cta__arrow-cap">
+        <span className="built-split-cta__arrow-shape" aria-hidden />
         <span
           className={cn(
             "built-split-cta__arrow-icon",
@@ -72,13 +69,16 @@ function SplitCtaContent({
           <SplitCtaArrowIcon />
         </span>
       </span>
-      <span className="built-split-cta__label-row col-1 row-1">
+      <span className="built-split-cta__label-row">
         <span className="built-split-cta__label-shape" aria-hidden />
-        <span className={cn("built-split-cta__label-text", labelClassName)}>
+        <span
+          className={cn("built-split-cta__label-text", labelClassName)}
+          aria-hidden
+        >
           <RollLabel>{label}</RollLabel>
         </span>
       </span>
-    </>
+    </span>
   );
 }
 
@@ -100,6 +100,7 @@ export function SplitCtaButton({
       href={href}
       tabIndex={tabIndex}
       aria-hidden={ariaHidden}
+      aria-label={label}
       className={splitCtaShellClassName(variant, size, className)}
     >
       <SplitCtaContent label={label} variant={variant} labelClassName={labelClassName} />
@@ -124,6 +125,7 @@ export function SplitCtaSubmitButton({
       type={type}
       tabIndex={tabIndex}
       aria-hidden={ariaHidden}
+      aria-label={label}
       className={splitCtaShellClassName(variant, size, className)}
     >
       <SplitCtaContent label={label} variant={variant} labelClassName={labelClassName} />
