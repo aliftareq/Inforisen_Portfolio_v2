@@ -11,9 +11,8 @@ import { ServiceCard } from "./service-card";
 
 import "@/styles/services-showcase.css";
 
-/** vh between card handoffs; rem term ≈ card block height in flow */
+/** Extra scroll between sticky handoffs (cards already define height in flow) */
 const SCROLL_VH_PER_CARD_STEP = 12;
-const CARD_ROW_HEIGHT_REM = 36.75;
 
 type ServicesShowcaseStickyStackProps = {
   items: ServicesCardsData["items"];
@@ -29,9 +28,13 @@ export function ServicesShowcaseStickyStack({
   useStackingCardsScroll({
     wrapperRef: stackRef,
     cardSelector: ".services-showcase-sticky-card",
+    lgOnly: false,
   });
 
-  const scrollMinHeight = `calc(${Math.max(items.length - 1, 0) * SCROLL_VH_PER_CARD_STEP}vh + ${items.length * CARD_ROW_HEIGHT_REM}rem)`;
+  const scrollMinHeight =
+    items.length <= 1
+      ? undefined
+      : `calc(${Math.max(items.length - 1, 0) * SCROLL_VH_PER_CARD_STEP}vh)`;
 
   const stickyVars = {
     "--showcase-sticky-top": SERVICES_SHOWCASE_STICKY_TOP,
@@ -43,38 +46,24 @@ export function ServicesShowcaseStickyStack({
       className="services-showcase-stack pb-8 lg:pb-0"
       style={stickyVars}
     >
-      <ul className="flex list-none flex-col gap-8 p-0 lg:hidden">
-        {items.map((item) => (
-          <li key={item.id}>
+      <ContainerScroll
+        className="flex flex-col gap-8"
+        style={{ minHeight: scrollMinHeight }}
+        aria-label="Services showcase"
+      >
+        {items.map((item, index) => (
+          <CardSticky
+            key={item.id}
+            index={index + 1}
+            incrementY={0}
+            incrementZ={1}
+            style={{ top: "var(--showcase-sticky-top)" }}
+            className="services-showcase-sticky-card"
+          >
             <ServiceCard item={item} assets={assets} />
-          </li>
+          </CardSticky>
         ))}
-      </ul>
-
-      <div className="hidden min-h-0 flex-col lg:flex">
-        <ContainerScroll
-          className="flex flex-col gap-8"
-          style={{ minHeight: scrollMinHeight }}
-          aria-label="Services showcase"
-        >
-          {items.map((item, index) => (
-            <CardSticky
-              key={item.id}
-              index={index + 1}
-              incrementY={0}
-              incrementZ={1}
-              style={{ top: "var(--showcase-sticky-top)" }}
-              className="services-showcase-sticky-card"
-            >
-              <ServiceCard item={item} assets={assets} />
-            </CardSticky>
-          ))}
-        </ContainerScroll>
-        <div
-          aria-hidden
-          className="services-showcase-stack__scroll-tail hidden lg:block"
-        />
-      </div>
+      </ContainerScroll>
     </div>
   );
 }

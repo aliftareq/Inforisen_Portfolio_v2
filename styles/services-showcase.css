@@ -1,3 +1,44 @@
+@keyframes service-showcase-badge-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.service-showcase-card__badge {
+  transform-origin: center center;
+  animation: service-showcase-badge-spin 10s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-showcase-card__badge {
+    animation: none;
+  }
+}
+
+.service-showcase-card__media-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-showcase-card:hover .service-showcase-card__media-img,
+.service-showcase-card:focus-within .service-showcase-card__media-img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-showcase-card__media-img {
+    transition: none;
+  }
+
+  .service-showcase-card:hover .service-showcase-card__media-img,
+  .service-showcase-card:focus-within .service-showcase-card__media-img {
+    transform: none;
+  }
+}
+
 /* Service card CTA — gradient fades in; icon scales on card hover */
 .service-showcase-card__cta-bg {
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,24 +96,9 @@
   max-width: 100%;
 }
 
-@media (width >= 64rem) {
-  .services-showcase-stack {
-    --showcase-scroll-tail-runway: clamp(6rem, 18vh, 11rem);
-  }
-
-  .services-showcase-stack__scroll-tail {
-    flex-shrink: 0;
-    width: 100%;
-    pointer-events: none;
-    height: calc(
-      (100vh - 5.5rem) * 0.28 + var(--showcase-scroll-tail-runway)
-    );
-  }
-
-  .services-showcase-sticky-card {
-    transform-origin: center top;
-    will-change: transform;
-  }
+.services-showcase-sticky-card {
+  transform-origin: center top;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

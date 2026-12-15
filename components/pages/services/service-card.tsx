@@ -48,7 +48,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
               alt=""
               width={18}
               height={18}
-              className="size-[18px] shrink-0"
+              className="service-showcase-card__badge size-[18px] shrink-0"
             />
             <span className="text-base font-medium text-[#13203b]">
               {serviceLabel}
@@ -130,7 +130,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
         src={assets.previewImage}
         alt=""
         fill
-        className="object-cover"
+        className="service-showcase-card__media-img object-cover"
         sizes="(max-width: 1024px) 100vw, 567px"
       />
     </div>

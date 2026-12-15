@@ -15,6 +15,8 @@ gsap.registerPlugin(ScrollTrigger);
 type UseStackingCardsScrollOptions = {
   wrapperRef: RefObject<HTMLElement | null>;
   cardSelector?: string;
+  /** When true (default), scroll-driven scale runs only at lg+. */
+  lgOnly?: boolean;
 };
 
 function scaleForCardIndex(
@@ -43,6 +45,7 @@ function scaleForCardIndex(
 export function useStackingCardsScroll({
   wrapperRef,
   cardSelector = ".stacking-cards__card",
+  lgOnly = true,
 }: UseStackingCardsScrollOptions) {
   const reduceMotion = useReducedMotion();
 
@@ -70,9 +73,7 @@ export function useStackingCardsScroll({
       ctx?.revert();
 
       ctx = gsap.context(() => {
-        const mm = gsap.matchMedia();
-
-        mm.add("(min-width: 64rem)", () => {
+        const runScaleAnimation = () => {
           cards.forEach((card) => {
             gsap.set(card, {
               transformOrigin: "center top",
@@ -99,11 +100,17 @@ export function useStackingCardsScroll({
             trigger.kill();
             resetScale();
           };
-        });
+        };
 
-        mm.add("(max-width: 63.99rem)", () => {
-          resetScale();
-        });
+        if (lgOnly) {
+          const mm = gsap.matchMedia();
+          mm.add("(min-width: 64rem)", runScaleAnimation);
+          mm.add("(max-width: 63.99rem)", () => {
+            resetScale();
+          });
+        } else {
+          return runScaleAnimation();
+        }
       }, wrapper);
 
       ScrollTrigger.refresh();
@@ -133,5 +140,5 @@ export function useStackingCardsScroll({
       ctx?.revert();
       resetScale();
     };
-  }, [cardSelector, reduceMotion, wrapperRef]);
+  }, [cardSelector, lgOnly, reduceMotion, wrapperRef]);
 }

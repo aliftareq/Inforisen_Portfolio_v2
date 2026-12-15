@@ -1,19 +1,7 @@
-"use client";
-
 import Image from "next/image";
 
-import { CardSticky, ContainerScroll } from "@/components/ui/cards-stack";
 import { cn } from "@/lib/utils";
 import type { ServicesWhyChooseItem } from "@/types/services/page";
-
-const stickyTop = "var(--why-choose-sticky-top, 5.5rem)";
-
-/**
- * vh between card steps (feel of stack speed). rem term tuned so total runway
- * stays ~same — next section still arrives at the current pace.
- */
-const SCROLL_VH_PER_CARD_STEP = 20;
-const CARD_ROW_HEIGHT_REM = 11.1;
 
 type ServicesWhyChooseStickyStackProps = {
   items: ServicesWhyChooseItem[];
@@ -21,7 +9,7 @@ type ServicesWhyChooseStickyStackProps = {
   className?: string;
 };
 
-function WhyChooseStickyCard({
+function WhyChooseCard({
   item,
   featureIconSrc,
 }: {
@@ -71,37 +59,25 @@ function WhyChooseStickyCard({
   );
 }
 
+/** Desktop why-choose cards — static list (no scroll/stack animation). */
 export function ServicesWhyChooseStickyStack({
   items,
   featureIconSrc,
   className,
 }: ServicesWhyChooseStickyStackProps) {
-  const scrollMinHeight = `calc(${Math.max(items.length - 1, 0) * SCROLL_VH_PER_CARD_STEP}vh + ${items.length * CARD_ROW_HEIGHT_REM}rem)`;
-
   return (
-    <div className="flex min-h-0 flex-col">
-      <ContainerScroll
-        className={cn("space-y-3", className)}
-        style={{ minHeight: scrollMinHeight }}
-        aria-label="Why choose us highlights"
-      >
-        {items.map((item, index) => (
-          <CardSticky
-            key={item.index}
-            index={index + 1}
-            incrementY={0}
-            incrementZ={1}
-            style={{ top: stickyTop }}
-            className="rounded-[24px] bg-[#ededed] p-3"
-          >
-            <WhyChooseStickyCard item={item} featureIconSrc={featureIconSrc} />
-          </CardSticky>
-        ))}
-      </ContainerScroll>
-      <div
-        aria-hidden
-        className="hidden shrink-0 lg:block lg:h-[clamp(3.5rem,8vh,6rem)]"
-      />
-    </div>
+    <ul
+      className={cn(
+        "flex list-none flex-col gap-3 rounded-[24px] bg-[#ededed] p-3",
+        className,
+      )}
+      aria-label="Why choose us highlights"
+    >
+      {items.map((item) => (
+        <li key={item.index}>
+          <WhyChooseCard item={item} featureIconSrc={featureIconSrc} />
+        </li>
+      ))}
+    </ul>
   );
 }
