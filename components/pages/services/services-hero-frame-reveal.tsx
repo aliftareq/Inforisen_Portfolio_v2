@@ -39,9 +39,7 @@ export function ServicesHeroFrameReveal({
         willChange: reduceMotion ? undefined : "clip-path",
       }}
     >
-      <div className="services-hero-frame-drift absolute inset-0">
-        <div className="services-hero-frame-bleed absolute inset-0">{children}</div>
-      </div>
+      <div className="services-hero-frame-bleed absolute inset-0">{children}</div>
     </motion.div>
   );
 }

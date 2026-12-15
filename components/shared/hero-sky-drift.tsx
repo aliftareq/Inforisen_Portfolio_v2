@@ -12,19 +12,19 @@ const driftTransition = {
 const DRIFT_X_DURATION = 7;
 const DRIFT_Y_DURATION = 5.5;
 
-type ServicesHeroSkyDriftProps = {
+type HeroSkyDriftProps = {
   children: ReactNode;
   /** When false, hold drift at rest until hero is in view */
   active?: boolean;
   className?: string;
 };
 
-/** Shared slow pan — cloud frame + ASCII layer stay in sync */
-export function ServicesHeroSkyDrift({
+/** Slow pan for sky frame + ASCII layers (about, blog, careers — not `/services`). */
+export function HeroSkyDrift({
   children,
   active = true,
   className,
-}: ServicesHeroSkyDriftProps) {
+}: HeroSkyDriftProps) {
   const reduceMotion = useReducedMotion();
   const driftOff = reduceMotion || !active;
 

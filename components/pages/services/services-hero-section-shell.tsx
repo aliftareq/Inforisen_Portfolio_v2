@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 
-import { ServicesHeroAscii } from "@/components/pages/services/services-hero-ascii";
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
+import { HeroAsciiFrameShell } from "@/components/shared/hero-ascii-frame-shell";
+import { SkyHeroAscii } from "@/components/shared/sky-hero-ascii";
 import { HeroPillStage } from "@/components/hero-pill-stage";
 import "@/styles/services-hero-frame.css";
 import "@/styles/services-page-hero.css";
@@ -35,15 +36,17 @@ export function ServicesHeroSectionShell({
   return (
     <section
       ref={sectionRef}
-      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5]"
+      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] max-lg:overflow-hidden"
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 
-      <div className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]">
-        <div className="services-hero-frame-bleed absolute inset-0">
-          <ServicesHeroAscii />
-        </div>
-      </div>
+      <HeroAsciiFrameShell
+        active={inView}
+        drift={false}
+        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
+      >
+        <SkyHeroAscii />
+      </HeroAsciiFrameShell>
 
       <HeroPillsLayer pills={pills} active={inView} />
 

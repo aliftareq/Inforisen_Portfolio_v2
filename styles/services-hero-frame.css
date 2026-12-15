@@ -32,10 +32,6 @@
   );
 }
 
-.services-hero-frame-drift {
-  transform: translateZ(0);
-}
-
 .services-hero-frame-bleed {
   --services-hero-frame-bleed-scale: 1.12;
   position: absolute;

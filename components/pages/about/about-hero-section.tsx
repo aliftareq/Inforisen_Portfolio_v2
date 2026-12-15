@@ -6,8 +6,8 @@ import { useRef } from "react";
 
 import { AboutHeroBackground } from "@/components/pages/about/about-hero-background";
 import { AboutHeroTeamCarousel } from "@/components/pages/about/about-hero-team-carousel";
-import { AboutHeroAscii } from "@/components/pages/about/about-hero-ascii";
-import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
+import { HeroAsciiFrameShell } from "@/components/shared/hero-ascii-frame-shell";
+import { SkyHeroAscii } from "@/components/shared/sky-hero-ascii";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import "@/styles/services-hero-frame.css";
 import { LinkTo } from "@/components/shared/link-to";
@@ -43,12 +43,12 @@ export function AboutHeroSection() {
         <AboutHeroBackground assets={assets} sceneOnly />
       </div>
 
-      <HeroAsciiSkyDriftShell
+      <HeroAsciiFrameShell
         active={inView}
         className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
       >
-        <AboutHeroAscii />
-      </HeroAsciiSkyDriftShell>
+        <SkyHeroAscii />
+      </HeroAsciiFrameShell>
 
       <ServicesHeroContentReveal
         active={inView}

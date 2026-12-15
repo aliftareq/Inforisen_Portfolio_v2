@@ -2,8 +2,6 @@
 
 import { ServicesHeroFrameReveal } from "@/components/pages/services/services-hero-frame-reveal";
 
-import "@/styles/services-hero-frame.css";
-
 type ServicesHeroFrameBackgroundProps = {
   frameMarkup: string;
   inView?: boolean;

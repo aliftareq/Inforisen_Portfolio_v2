@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 
-import { AboutHeroAscii } from "@/components/pages/about/about-hero-ascii";
-import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
+import { HeroAsciiFrameShell } from "@/components/shared/hero-ascii-frame-shell";
+import { SkyHeroAscii } from "@/components/shared/sky-hero-ascii";
 import { AboutHeroBackground } from "@/components/pages/about/about-hero-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { LinkTo } from "@/components/shared/link-to";
@@ -47,12 +47,12 @@ export function BlogDetailHeroSection({ article }: BlogDetailHeroSectionProps) {
       <div className="absolute inset-0 z-[2] min-h-[920px]" aria-hidden>
         <AboutHeroBackground assets={backgroundAssets} sceneOnly />
       </div>
-      <HeroAsciiSkyDriftShell
+      <HeroAsciiFrameShell
         active={inView}
         className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3] min-h-[920px]"
       >
-        <AboutHeroAscii />
-      </HeroAsciiSkyDriftShell>
+        <SkyHeroAscii />
+      </HeroAsciiFrameShell>
 
       <ServicesHeroContentReveal
         active={inView}

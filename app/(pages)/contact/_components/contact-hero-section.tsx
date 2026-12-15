@@ -7,8 +7,6 @@ import { useRef } from "react";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { LinkTo } from "@/components/shared/link-to";
 import { contactPageData } from "@/data/contact/page";
-import "@/styles/services-hero-frame.css";
-
 import { ContactHeroBackground } from "./contact-hero-background";
 import { ContactInquiryForm } from "./contact-inquiry-form";
 

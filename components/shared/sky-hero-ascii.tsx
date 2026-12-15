@@ -1,11 +1,8 @@
 import { HeroAsciiLayer } from "@/components/shared/hero-ascii-layer";
 import { SERVICES_ASCII_PROPS } from "@/components/ui/gradient-ascii";
 
-/**
- * Same stack as home `HeroBackground` ASCII: fixed inset layer on the hero,
- * not inside the drifting cloud frame. Only white glyphs + curved mask differ.
- */
-export function ServicesHeroAscii() {
+/** Curved light-sky ASCII — shared by services, about, blog, careers, legal heroes. */
+export function SkyHeroAscii() {
   return (
     <HeroAsciiLayer
       useHomeMask={false}

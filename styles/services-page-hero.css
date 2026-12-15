@@ -19,10 +19,6 @@
 }
 
 @media (max-width: 1023px) {
-  .services-page-hero {
-    overflow: hidden;
-  }
-
   .services-page-hero .services-hero-frame-bleed {
     --services-hero-frame-bleed-scale: 1;
     transform: none;
