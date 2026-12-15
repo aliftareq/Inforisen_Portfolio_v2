@@ -4,6 +4,7 @@ import Image from "next/image";
 import { type FormEvent, useState } from "react";
 
 import { LogoMark } from "@/components/shared/logo-mark";
+import { SplitCtaSubmitButton } from "@/components/shared/split-cta-button";
 import type { ContactData } from "@/types/home/contact";
 import { cn } from "@/lib/utils";
 
@@ -123,38 +124,10 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
               Thanks — we&apos;ll be in touch soon.
             </p>
           ) : null}
-          <button
-            type="submit"
-            className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
-          >
-            <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-              <span className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%]">
-                <Image
-                  src={assets.ctaArrow}
-                  alt=""
-                  width={89}
-                  height={76}
-                  className="block size-full max-w-none"
-                />
-              </span>
-            </span>
-            <span className="relative col-1 row-1 ml-[51.32px] h-[52px] w-[178.678px]">
-              <span className="absolute top-0 left-[2.68px] h-[52px] w-[176px]">
-                <span className="pointer-events-none absolute inset-[-11.54%_-6.82%_-34.62%_-5.36%]">
-                  <Image
-                    src={assets.ctaButtonBg}
-                    alt=""
-                    width={176}
-                    height={52}
-                    className="block size-full max-w-none"
-                  />
-                </span>
-                <span className="absolute top-1/2 left-[calc(50%-51.66px)] -translate-y-1/2 whitespace-nowrap text-base leading-[1.5] font-medium text-black">
-                  {form.submitLabel}
-                </span>
-              </span>
-            </span>
-          </button>
+          <SplitCtaSubmitButton
+            label={form.submitLabel}
+            variant="white"
+          />
         </div>
       </form>
     </div>

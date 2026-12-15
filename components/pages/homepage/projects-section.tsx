@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { LinkTo } from "@/components/shared/link-to";
+import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import {
   SectionMetaRow,
   SectionScrollProvider,
@@ -50,38 +50,7 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
               <ProjectsHeroCube faceSrcs={heroCubeFaces} />
 
               <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 sm:bottom-10">
-                <LinkTo
-                  href={cta.href}
-                  className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
-                >
-                  <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-                    <span className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%]">
-                      <Image
-                        src={assets.ctaArrow}
-                        alt=""
-                        width={65}
-                        height={52}
-                        className="block size-full max-w-none"
-                      />
-                    </span>
-                  </span>
-                  <span className="relative col-1 row-1 ml-[51.32px] h-[52px] w-[178.678px]">
-                    <span className="absolute top-0 left-[2.68px] flex h-[52px] w-[164px] items-center justify-center">
-                      <span className="pointer-events-none absolute inset-[-11.54%_-7.32%_-34.62%_-5.75%]">
-                        <Image
-                          src={assets.ctaButtonBg}
-                          alt=""
-                          width={164}
-                          height={52}
-                          className="block size-full max-w-none"
-                        />
-                      </span>
-                      <span className="relative z-10 whitespace-nowrap text-base leading-[1.35] font-[510] text-black">
-                        {cta.label}
-                      </span>
-                    </span>
-                  </span>
-                </LinkTo>
+                <SplitCtaButton href={cta.href} label={cta.label} variant="white" />
               </div>
             </div>
           </div>

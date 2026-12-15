@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { LinkTo } from "@/components/shared/link-to";
+import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import type { BlogArticleDetail } from "@/types/blog/article";
 import { cn } from "@/lib/utils";
 
@@ -146,32 +147,11 @@ export function BlogDetailSidebar({ article }: BlogDetailSidebarProps) {
               {article.sidebarCta.description}
             </p>
           </div>
-          <LinkTo
+          <SplitCtaButton
             href={article.sidebarCta.href}
-            className="relative inline-grid h-[52px] w-fit grid-cols-[max-content_max-content] place-items-start leading-none"
-          >
-            <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-              <Image
-                src={`${detailAssetBase}/cta-arrow.svg`}
-                alt=""
-                width={90}
-                height={76}
-                className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%] h-auto w-auto max-w-none"
-              />
-            </span>
-            <span className="relative col-1 row-1 ml-[51.63px] flex h-[52px] w-[178px] items-center justify-center">
-              <Image
-                src={`${detailAssetBase}/cta-bg.svg`}
-                alt=""
-                width={176}
-                height={52}
-                className="absolute inset-[-11.54%_-6.82%_-34.62%_-5.36%] h-auto w-auto max-w-none"
-              />
-              <span className="relative text-base font-[510] leading-[1.35] text-black">
-                {article.sidebarCta.label}
-              </span>
-            </span>
-          </LinkTo>
+            label={article.sidebarCta.label}
+            variant="white"
+          />
         </div>
       </div>
     </aside>

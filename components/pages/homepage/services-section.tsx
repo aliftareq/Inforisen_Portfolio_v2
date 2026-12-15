@@ -1,6 +1,4 @@
-import Image from "next/image";
-
-import { LinkTo } from "@/components/shared/link-to";
+import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import {
   SectionMetaRow,
   SectionScrollProvider,
@@ -69,38 +67,7 @@ export function ServicesSection({ className }: ServicesSectionProps) {
 
       <div className="info_container flex w-full min-w-0 flex-col items-center overflow-x-clip pb-[100px] pt-12">
         <div className="flex w-full justify-center">
-          <LinkTo
-            href={exploreCta.href}
-            className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none"
-          >
-            <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-              <span className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%]">
-                <Image
-                  src={assets.exploreCtaArrow}
-                  alt=""
-                  width={65}
-                  height={52}
-                  className="block size-full max-w-none"
-                />
-              </span>
-            </span>
-            <span className="relative col-1 row-1 ml-[51.32px] h-[52px] w-[178.678px]">
-              <span className="absolute top-0 left-[3.18px] flex h-[52px] w-[181px] items-center justify-center">
-                <span className="pointer-events-none absolute inset-[-11.54%_-6.63%_-34.62%_-5.16%]">
-                  <Image
-                    src={assets.exploreCtaButtonBg}
-                    alt=""
-                    width={181}
-                    height={52}
-                    className="block size-full max-w-none"
-                  />
-                </span>
-                <span className="relative z-10 translate-x-1 whitespace-nowrap text-base leading-[1.5] font-medium text-white">
-                  {exploreCta.label}
-                </span>
-              </span>
-            </span>
-          </LinkTo>
+          <SplitCtaButton href={exploreCta.href} label={exploreCta.label} />
         </div>
       </div>
     </SectionScrollProvider>

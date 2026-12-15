@@ -112,6 +112,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   font-family: var(--font-outfit), sans-serif;
   font-size: var(--built-split-cta-label-text);
   font-weight: 500;
@@ -120,5 +121,20 @@
 }
 
 .built-split-cta__label-text .roll-label {
-  height: calc(1em * var(--built-split-cta-label-leading, 1.5));
+  line-height: var(--built-split-cta-label-leading);
+  max-height: calc(1em * var(--built-split-cta-label-leading));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .built-split-cta:hover .roll-label-track,
+  .built-split-cta:focus-visible .roll-label-track {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .built-split-cta:hover .roll-label-line:first-child,
+  .built-split-cta:focus-visible .roll-label-line:first-child {
+    color: var(--color-brand);
+  }
 }

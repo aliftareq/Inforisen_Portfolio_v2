@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { FaqAccordion } from "@/components/pages/homepage/faq-accordion";
-import { LinkTo } from "@/components/shared/link-to";
+import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import {
   SectionMetaRow,
   SectionScrollProvider,
@@ -94,40 +94,11 @@ export function FaqSection({ className }: FaqSectionProps) {
                   </p>
                 </div>
 
-                <LinkTo
+                <SplitCtaButton
                   href={cta.href}
-                  className="relative inline-flex h-[52px] items-stretch leading-none"
-                >
-                  {/* 26238:6343 — arrow cap */}
-                  <span className="relative z-10 h-[52px] w-[102.843px] shrink-0">
-                    <span className="absolute inset-[-11.54%_0_-34.62%_-11.67%]">
-                      <Image
-                        src={assets.ctaArrow}
-                        alt=""
-                        width={115}
-                        height={76}
-                        className="block size-full max-w-none"
-                      />
-                    </span>
-                  </span>
-                  {/* 26238:6347 — label pill overlaps arrow */}
-                  <span className="relative -ml-[21.17px] h-[52px] w-[284.331px] shrink-0">
-                    <span className="pointer-events-none absolute top-0 left-[-27.67px] h-[52px] w-[312px]">
-                      <span className="absolute inset-[-11.54%_-3.85%_-34.62%_-3.02%]">
-                        <Image
-                          src={assets.ctaButtonBg}
-                          alt=""
-                          width={333}
-                          height={76}
-                          className="block size-full max-w-none"
-                        />
-                      </span>
-                    </span>
-                    <span className="absolute top-1/2 left-[calc(50%-81.84px)] -translate-y-1/2 whitespace-nowrap text-base leading-[1.5] font-[510] text-black">
-                      {cta.buttonLabel}
-                    </span>
-                  </span>
-                </LinkTo>
+                  label={cta.buttonLabel}
+                  variant="white"
+                />
               </div>
             </div>
           </div>

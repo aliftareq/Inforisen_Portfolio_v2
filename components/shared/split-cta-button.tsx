@@ -8,6 +8,7 @@ import {
 import { cn } from "@/lib/utils";
 
 import "@/styles/built-split-cta.css";
+import "@/styles/roll-label.css";
 
 type SplitCtaSize = "md" | "sm";
 
