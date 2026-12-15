@@ -7,13 +7,17 @@ import { useRef } from "react";
 import { ServicesHeroAscii } from "@/components/pages/services/services-hero-ascii";
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
+import { DropPills } from "@/components/drop-pills";
 import { ServicesHeroPillBubble } from "@/components/pages/services/services-hero-pill-bubble";
-import { ServicesHeroPillsLayer } from "@/components/pages/services/services-hero-pills-layer";
 import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
 import "@/styles/services-hero-frame.css";
 import "@/styles/services-page-hero.css";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
+import {
+  scalePillTopPx,
+  servicesHeroPillTopOffset,
+} from "@/lib/services/hero-pill-layout";
 import type { ServicesHeroData, ServicesHeroPill } from "@/types/services/page";
 
 type ServicesHeroSectionShellProps = {
@@ -26,7 +30,6 @@ export function ServicesHeroSectionShell({
   frameMarkup,
 }: ServicesHeroSectionShellProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const pillsStageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.22 });
 
   const { breadcrumb, headline, description, cta, pills, assets } = hero;
@@ -34,7 +37,7 @@ export function ServicesHeroSectionShell({
   return (
     <section
       ref={sectionRef}
-      className="services-page-hero relative isolate grid h-[882px] w-full overflow-hidden bg-[#f5f5f5]"
+      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5]"
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 
@@ -45,18 +48,7 @@ export function ServicesHeroSectionShell({
         <ServicesHeroAscii />
       </HeroAsciiSkyDriftShell>
 
-      <div className="services-hero-pills-viewport pointer-events-none absolute inset-0 z-[11] overflow-hidden">
-        <div
-          ref={pillsStageRef}
-          className="services-hero-pills-stage pointer-events-auto"
-        >
-          <ServicesHeroPillsLayer
-            pills={pills}
-            active={inView}
-            stageRef={pillsStageRef}
-          />
-        </div>
-      </div>
+      <HeroPillsLayer pills={pills} active={inView} />
 
       <ServicesHeroContentReveal
         active={inView}
@@ -111,6 +103,30 @@ export function ServicesHeroSectionShell({
 
       <MobileHeroPills pills={pills} active={inView} />
     </section>
+  );
+}
+
+function HeroPillsLayer({
+  pills,
+  active,
+}: {
+  pills: ServicesHeroPill[];
+  active: boolean;
+}) {
+  const topOffset = servicesHeroPillTopOffset(pills);
+  return (
+    <DropPills
+      active={active}
+      pills={pills.map((p) => ({
+        label: p.label,
+        x: p.offsetX,
+        y:
+          scalePillTopPx(p.topPx) +
+          topOffset +
+          (p.rotationDeg && p.boxHeightPx ? p.boxHeightPx : 54) / 2,
+        rotate: p.rotationDeg,
+      }))}
+    />
   );
 }
 
