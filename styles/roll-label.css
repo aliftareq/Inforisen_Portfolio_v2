@@ -19,7 +19,7 @@
 }
 
 .roll-label-line--accent {
-  color: var(--color-brand);
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: no-preference) {

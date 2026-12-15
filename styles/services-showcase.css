@@ -1,16 +1,63 @@
+/* Service card CTA — gradient fades in; icon scales on card hover */
+.service-showcase-card__cta-bg {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-showcase-card__cta-icon {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-showcase-card__cta-arrow {
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-showcase-card:hover .service-showcase-card__cta-bg--base,
+.service-showcase-card:focus-within .service-showcase-card__cta-bg--base {
+  opacity: 0;
+}
+
+.service-showcase-card:hover .service-showcase-card__cta-bg--brand,
+.service-showcase-card:focus-within .service-showcase-card__cta-bg--brand {
+  opacity: 1;
+}
+
+.service-showcase-card:hover .service-showcase-card__cta-icon,
+.service-showcase-card:focus-within .service-showcase-card__cta-icon {
+  transform: scale(1.14);
+}
+
+.service-showcase-card:hover .service-showcase-card__cta-arrow--blue,
+.service-showcase-card:focus-within .service-showcase-card__cta-arrow--blue {
+  opacity: 0;
+}
+
+.service-showcase-card:hover .service-showcase-card__cta-arrow--white,
+.service-showcase-card:focus-within .service-showcase-card__cta-arrow--white {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-showcase-card__cta-bg,
+  .service-showcase-card__cta-icon,
+  .service-showcase-card__cta-arrow {
+    transition: none;
+  }
+
+  .service-showcase-card:hover .service-showcase-card__cta-icon,
+  .service-showcase-card:focus-within .service-showcase-card__cta-icon {
+    transform: none;
+  }
+}
+
 .services-showcase-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
 }
 
 @media (width >= 64rem) {
   .services-showcase-stack {
-    --showcase-stack-step: clamp(1.5rem, 4.5vh, 3.5rem);
-    /* Shorter than full stack runway — only enough for last-card sticky + brief hold */
     --showcase-scroll-tail-runway: clamp(6rem, 18vh, 11rem);
-
-    gap: 6.25rem;
   }
 
   .services-showcase-stack__scroll-tail {
@@ -22,41 +69,14 @@
     );
   }
 
-  .services-showcase-stack > .services-showcase-card:not(:last-of-type) {
-    margin-bottom: var(--showcase-stack-step);
+  .services-showcase-sticky-card {
+    transform-origin: center top;
+    will-change: transform;
   }
 }
 
-.services-showcase-card {
-  position: sticky;
-  top: 5.5rem;
-  z-index: 1;
-}
-
-.services-showcase-card:nth-child(2) {
-  z-index: 2;
-}
-
-.services-showcase-card:nth-child(3) {
-  z-index: 3;
-}
-
-.services-showcase-card:nth-child(4) {
-  z-index: 4;
-}
-
-.services-showcase-card:nth-child(5) {
-  z-index: 5;
-}
-
-.services-showcase-card:nth-child(6) {
-  z-index: 6;
-}
-
-.services-showcase-card:nth-child(7) {
-  z-index: 7;
-}
-
-.services-showcase-card__panel-shell {
-  position: relative;
+@media (prefers-reduced-motion: reduce) {
+  .services-showcase-sticky-card {
+    transform: none !important;
+  }
 }

@@ -41,7 +41,7 @@ function splitCtaShellClassName(
     variant === "white" && "built-split-cta--white",
     variant === "blur" && "built-split-cta--blur",
     size === "sm" && "built-split-cta--sm",
-    "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[#1486ff] focus-visible:ring-offset-2",
+    "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-offset-2",
     className,
   );
 }
