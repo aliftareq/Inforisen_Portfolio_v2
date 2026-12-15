@@ -1,31 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useLayoutEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 
 import { ServicesWhyChooseStickyStack } from "@/components/pages/services/services-why-choose-sticky-stack";
 import { WHY_CHOOSE_STICKY_TOP } from "@/lib/stacking-cards/constants";
 import type { ServicesWhyChooseItem } from "@/types/services/page";
 
 const MEETING_IMAGE_HEIGHT_PX = 420;
-/** Parallax starts when the grid row top reaches this distance from the viewport top. */
-const PARALLAX_ARM_VIEWPORT_PX = 200;
-
-function stickyTopPx(): number {
-  const raw = WHY_CHOOSE_STICKY_TOP.trim();
-  if (raw.endsWith("rem")) {
-    const rem = Number.parseFloat(raw);
-    if (Number.isFinite(rem)) {
-      const root =
-        typeof document !== "undefined"
-          ? Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
-          : 16;
-      return rem * (Number.isFinite(root) ? root : 16);
-    }
-  }
-  return 88;
-}
 
 type ServicesWhyChooseDesktopRowProps = {
   meetingImageSrc: string;
@@ -41,30 +30,21 @@ export function ServicesWhyChooseDesktopRow({
   const trackRef = useRef<HTMLDivElement>(null);
   const leftColRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
-  const travelRef = useRef(0);
   const reduceMotion = useReducedMotion();
 
-  const imageY = useMotionValue(0);
+  const maxYOffset = useMotionValue(0);
 
-  const syncImageY = useCallback(() => {
-    if (reduceMotion) {
-      imageY.set(0);
-      return;
-    }
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start 200px", "end end"],
+  });
 
-    const grid = trackRef.current;
-    if (!grid) return;
-
-    const travel = travelRef.current;
-    if (travel <= 0) {
-      imageY.set(0);
-      return;
-    }
-
-    const gridTop = grid.getBoundingClientRect().top;
-    const y = Math.min(travel, Math.max(0, PARALLAX_ARM_VIEWPORT_PX - gridTop));
-    imageY.set(y);
-  }, [imageY, reduceMotion]);
+  const imageY = useTransform([scrollYProgress, maxYOffset], ([progress, max]) => {
+    const travel = typeof max === "number" ? max : 0;
+    if (travel <= 0) return 0;
+    const clamped = Math.min(1, Math.max(0, progress as number));
+    return clamped * travel;
+  });
 
   useLayoutEffect(() => {
     const cards = cardsRef.current;
@@ -73,38 +53,33 @@ export function ServicesWhyChooseDesktopRow({
     const applyRunway = () => {
       const grid = trackRef.current;
       const leftCol = leftColRef.current;
-      if (!grid || !leftCol) return;
+      if (!grid) return;
 
-      const cardsHeight = cards.offsetHeight;
-      const travel = Math.max(0, cardsHeight - MEETING_IMAGE_HEIGHT_PX);
-      const stickyTop = stickyTopPx();
-
+      const cardsGap = Math.max(0, cards.offsetHeight - MEETING_IMAGE_HEIGHT_PX);
       const gridRunwayPx =
-        travel > 0
-          ? cardsHeight + stickyTop + travel
+        cardsGap > 0
+          ? cardsGap * 2 + MEETING_IMAGE_HEIGHT_PX
           : MEETING_IMAGE_HEIGHT_PX;
 
-      travelRef.current = travel;
+      const travel = Math.max(0, gridRunwayPx - MEETING_IMAGE_HEIGHT_PX);
+      maxYOffset.set(travel);
       grid.style.minHeight = `${gridRunwayPx}px`;
-      leftCol.style.height = `${gridRunwayPx}px`;
-      syncImageY();
+      if (leftCol) {
+        leftCol.style.height = `${gridRunwayPx}px`;
+      }
     };
 
     applyRunway();
-    syncImageY();
-
-    window.addEventListener("scroll", syncImageY, { passive: true });
-    window.addEventListener("resize", applyRunway);
 
     const observer = new ResizeObserver(applyRunway);
     observer.observe(cards);
+    window.addEventListener("resize", applyRunway);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", syncImageY);
       window.removeEventListener("resize", applyRunway);
     };
-  }, [items, syncImageY]);
+  }, [items, maxYOffset]);
 
   return (
     <div className="hidden lg:block">
