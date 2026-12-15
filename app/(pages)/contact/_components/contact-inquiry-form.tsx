@@ -4,7 +4,7 @@ import Image from "next/image";
 import { type FormEvent, useState } from "react";
 
 import { LinkTo } from "@/components/shared/link-to";
-import { splitCtaPresets } from "@/lib/split-cta-presets";
+import { SplitCtaSubmitButton } from "@/components/shared/split-cta-button";
 import type { ContactPageData } from "@/types/contact/page";
 import { cn } from "@/lib/utils";
 
@@ -157,7 +157,7 @@ export function ContactInquiryForm({
               Thanks — we&apos;ll be in touch soon.
             </p>
           ) : null}
-          <SubmitSplitCta label={form.submitLabel} />
+          <SplitCtaSubmitButton label={form.submitLabel} />
         </div>
         <div className="flex flex-col gap-1">
           <LinkTo
@@ -175,50 +175,6 @@ export function ContactInquiryForm({
         </div>
       </div>
     </form>
-  );
-}
-
-function SubmitSplitCta({ label }: { label: string }) {
-  const { arrowSrc, buttonBgSrc, labelClassName } = splitCtaPresets.black;
-
-  return (
-    <button
-      type="submit"
-      className="relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none drop-shadow-[0px_2px_3px_rgba(0,0,0,0.16)]"
-    >
-      <span className="relative col-1 row-1 h-[52px] w-[64.628px]">
-        <span className="absolute inset-[-11.54%_-19.68%_-34.62%_-18.57%]">
-          <Image
-            src={arrowSrc}
-            alt=""
-            width={65}
-            height={52}
-            className="block size-full max-w-none"
-          />
-        </span>
-      </span>
-      <span className="relative col-1 row-1 ml-[51.32px] h-[52px] w-[178.678px]">
-        <span className="absolute top-0 left-[2.68px] flex h-[52px] w-[176px] items-center justify-center">
-          <span className="pointer-events-none absolute inset-[-11.54%_-6.82%_-34.62%_-5.36%]">
-            <Image
-              src={buttonBgSrc}
-              alt=""
-              width={176}
-              height={52}
-              className="block size-full max-w-none"
-            />
-          </span>
-          <span
-            className={cn(
-              "font-outfit relative z-10 text-base leading-[1.35] font-medium whitespace-nowrap",
-              labelClassName,
-            )}
-          >
-            {label}
-          </span>
-        </span>
-      </span>
-    </button>
   );
 }
 

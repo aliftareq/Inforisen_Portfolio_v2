@@ -70,9 +70,7 @@ export function ServicesProjectsSection() {
                   <SplitCtaButton
                     href={project.href}
                     label={project.ctaLabel}
-                    arrowSrc={assets.ctaArrow}
-                    buttonBgSrc={assets.ctaButtonBg}
-                    labelClassName="text-black"
+                    variant="white"
                   />
                 </div>
               </li>

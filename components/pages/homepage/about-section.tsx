@@ -52,13 +52,7 @@ export function AboutSection({ className }: AboutSectionProps) {
               />
 
               <AboutScrollReveal revealStart={0.52} revealEnd={0.64} className="flex justify-center">
-                <SplitCtaButton
-                  href={cta.href}
-                  label={cta.label}
-                  arrowSrc={assets.ctaArrow}
-                  buttonBgSrc={assets.ctaButtonBg}
-                  labelClassName="text-white"
-                />
+                <SplitCtaButton href={cta.href} label={cta.label} />
               </AboutScrollReveal>
             </div>
 

@@ -51,9 +51,6 @@ export function AboutStorySection() {
             <SplitCtaButton
               href={cta.href}
               label={cta.label}
-              arrowSrc={assets.ctaArrow}
-              buttonBgSrc={assets.ctaButtonBg}
-              labelClassName="text-white"
               className="shrink-0"
             />
           </div>

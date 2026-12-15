@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
-import { LinkTo } from "@/components/shared/link-to";
+import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { useSectionScrollRef } from "@/components/shared/section-scroll-meta";
 import { useServicesScroll } from "@/hooks/use-services-scroll";
 import type { ServiceItem } from "@/types/home/services";
@@ -13,89 +13,18 @@ import "@/styles/services-featured.css";
 
 type ServicesFeaturedPanelProps = {
   services: ServiceItem[];
-  ctaArrowSrc: string;
-  ctaButtonBgSrc: string;
 };
-
-function ServicePillCta({
-  href,
-  label,
-  arrowSrc,
-  buttonBgSrc,
-  labelClassName,
-  className,
-  tabIndex,
-  "aria-hidden": ariaHidden,
-}: {
-  href: string;
-  label: string;
-  arrowSrc: string;
-  buttonBgSrc: string;
-  labelClassName: string;
-  className?: string;
-  tabIndex?: number;
-  "aria-hidden"?: boolean;
-}) {
-  return (
-    <LinkTo
-      href={href}
-      tabIndex={tabIndex}
-      aria-hidden={ariaHidden}
-      className={cn(
-        "service-pill-cta relative inline-grid h-[52px] grid-cols-[max-content_max-content] place-items-start leading-none",
-        className,
-      )}
-    >
-      <span className="relative col-1 row-1 h-[52px] w-[59.289px]">
-        <span className="absolute inset-[-11.54%_-30.46%_-34.62%_-20.24%]">
-          <Image
-            src={arrowSrc}
-            alt=""
-            width={59}
-            height={52}
-            className="block size-full max-w-none"
-          />
-        </span>
-      </span>
-      <span className="relative col-1 row-1 ml-[47.08px] h-[52px] w-[163.917px]">
-        <span className="absolute top-0 left-[6.91px] flex h-[52px] w-[157px] items-center justify-center">
-          <span className="pointer-events-none absolute inset-[-11.54%_-7.64%_-34.62%_-6%]">
-            <Image
-              src={buttonBgSrc}
-              alt=""
-              width={157}
-              height={52}
-              className="block size-full max-w-none"
-            />
-          </span>
-          <span
-            className={cn(
-              "service-pill-cta__label relative z-10 whitespace-nowrap text-base leading-[1.35] font-[510]",
-              labelClassName,
-            )}
-          >
-            {label}
-          </span>
-        </span>
-      </span>
-    </LinkTo>
-  );
-}
 
 function ServiceCopyBlockInner({
   service,
   copyClass,
   isActive,
   titleId,
-  ctaArrowSrc,
-  ctaButtonBgSrc,
 }: {
   service: ServiceItem;
   copyClass: string;
   isActive: boolean;
   titleId?: string;
-  ctaArrowSrc: string;
-  ctaButtonBgSrc: string;
 }) {
   const positionLabel = String(service.position).padStart(2, "0");
   const totalLabel = String(service.total);
@@ -138,12 +67,10 @@ function ServiceCopyBlockInner({
         </ul>
       </div>
 
-      <ServicePillCta
+      <SplitCtaButton
         href={service.cta.href}
         label={service.cta.label}
-        arrowSrc={ctaArrowSrc}
-        buttonBgSrc={ctaButtonBgSrc}
-        labelClassName="text-black"
+        variant="white"
         tabIndex={isActive ? undefined : -1}
         aria-hidden={!isActive}
       />
@@ -255,11 +182,7 @@ function MobilePreviewCard({
   );
 }
 
-export function ServicesFeaturedPanel({
-  services,
-  ctaArrowSrc,
-  ctaButtonBgSrc,
-}: ServicesFeaturedPanelProps) {
+export function ServicesFeaturedPanel({ services }: ServicesFeaturedPanelProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useSectionScrollRef();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -293,8 +216,6 @@ export function ServicesFeaturedPanel({
             copyClass=""
             isActive
             titleId={index === 0 ? "featured-service-title-mobile" : undefined}
-            ctaArrowSrc={ctaArrowSrc}
-            ctaButtonBgSrc={ctaButtonBgSrc}
           />
           <MobilePreviewCard service={service} />
         </div>
@@ -321,8 +242,6 @@ export function ServicesFeaturedPanel({
               copyClass={copyClasses[index]}
               isActive={activeIndex === index}
               titleId={index === 0 ? "featured-service-title" : undefined}
-              ctaArrowSrc={ctaArrowSrc}
-              ctaButtonBgSrc={ctaButtonBgSrc}
             />
           ))}
         </div>

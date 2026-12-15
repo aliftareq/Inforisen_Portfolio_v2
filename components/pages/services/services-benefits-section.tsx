@@ -39,13 +39,7 @@ export function ServicesBenefitsSection() {
                 <p className="text-base leading-[1.35] text-[#222e48]">
                   {description}
                 </p>
-                <SplitCtaButton
-                  href={cta.href}
-                  label={cta.label}
-                  arrowSrc={assets.ctaArrow}
-                  buttonBgSrc={assets.ctaButtonBg}
-                  labelClassName="text-white"
-                />
+                <SplitCtaButton href={cta.href} label={cta.label} />
               </div>
             </div>
           </div>

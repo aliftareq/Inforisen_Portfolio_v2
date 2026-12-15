@@ -57,11 +57,7 @@ export function ServicesSection({ className }: ServicesSectionProps) {
             </div>
           </div>
 
-          <ServicesFeaturedPanel
-            services={featuredServices}
-            ctaArrowSrc={assets.featuredCtaArrow}
-            ctaButtonBgSrc={assets.featuredCtaButtonBg}
-          />
+          <ServicesFeaturedPanel services={featuredServices} />
         </div>
       </div>
 

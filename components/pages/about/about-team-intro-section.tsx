@@ -41,13 +41,7 @@ export function AboutTeamIntroSection() {
             secondary={statementSecondary}
           />
           <ScrollReveal delay={0.12} duration={0.75} offsetY={20}>
-            <SplitCtaButton
-              href={cta.href}
-              label={cta.label}
-              arrowSrc={assets.ctaArrow}
-              buttonBgSrc={assets.ctaButtonBg}
-              labelClassName="text-white"
-            />
+            <SplitCtaButton href={cta.href} label={cta.label} />
           </ScrollReveal>
         </div>
 
