@@ -114,6 +114,9 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
     let acc = 0;
     let ready = false;
     let alive = true;
+    let walls: Matter.Body[] = [];
+    let boxW = 0;
+    let boxH = 0;
 
     const readyTimer = window.setTimeout(() => {
       if (alive) ready = true;
@@ -154,17 +157,29 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       return true;
     };
 
-    const init = () => {
+    const syncWalls = () => {
       const W = el.offsetWidth;
       const H = el.offsetHeight;
-      const vis = Math.min(W, document.documentElement.clientWidth);
+      if (!W || !H || (W === boxW && H === boxH)) return;
+      const vis = W;
       const wall = (x: number, y: number, w: number, h: number) =>
         Matter.Bodies.rectangle(x, y, w, h, { isStatic: true });
-      Matter.Composite.add(engine.world, [
+      const next = [
         wall(W / 2, H + 50, W, 100),
         wall(W / 2 - vis / 2 - 50, 0, 100, H * 3),
         wall(W / 2 + vis / 2 + 50, 0, 100, H * 3),
-      ]);
+      ];
+      if (walls.length) Matter.Composite.remove(engine.world, walls);
+      Matter.Composite.add(engine.world, next);
+      walls = next;
+      boxW = W;
+      boxH = H;
+    };
+
+    const init = () => {
+      const W = el.offsetWidth;
+      const H = el.offsetHeight;
+      syncWalls();
 
       const ranked = data.current
         .map((p, i) => ({ i, homeY: homeTarget(p, W, H).y }))
@@ -217,6 +232,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       const dt = DT;
       const g = grab.current;
       const now = performance.now();
+      syncWalls();
       const W = el.offsetWidth;
 
       if (g.i >= 0 && g.dragging) {
@@ -293,6 +309,14 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
         const p = data.current[i]!;
 
         if (it.mode === "rest") {
+          const t = homeTarget(p, el.offsetWidth, el.offsetHeight);
+          if (Math.abs(t.x - b.position.x) > 0.5 || Math.abs(t.y - b.position.y) > 0.5) {
+            Matter.Body.setPosition(b, { x: t.x, y: t.y });
+            Matter.Body.setAngle(b, t.a);
+            it.px = t.x;
+            it.py = t.y;
+            it.pa = t.a;
+          }
           const woken = items.current.some((o) => {
             if (o === it) return false;
             if (!Matter.Collision.collides(o.body, b)) return false;
@@ -447,7 +471,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
   };
 
   return (
-    <div ref={box} className="pointer-events-none absolute inset-0 z-[11] hidden lg:block">
+    <div ref={box} className="pointer-events-none absolute inset-0 z-[11] block">
       {pills.map((p, i) => (
         <button
           key={p.label}

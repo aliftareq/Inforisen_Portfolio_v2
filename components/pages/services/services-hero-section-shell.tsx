@@ -7,8 +7,7 @@ import { useRef } from "react";
 import { ServicesHeroAscii } from "@/components/pages/services/services-hero-ascii";
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
-import { DropPills } from "@/components/drop-pills";
-import { ServicesHeroPillBubble } from "@/components/pages/services/services-hero-pill-bubble";
+import { HeroPillStage } from "@/components/hero-pill-stage";
 import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
 import "@/styles/services-hero-frame.css";
 import "@/styles/services-page-hero.css";
@@ -100,8 +99,6 @@ export function ServicesHeroSectionShell({
           className="pointer-events-auto"
         />
       </ServicesHeroContentReveal>
-
-      <MobileHeroPills pills={pills} active={inView} />
     </section>
   );
 }
@@ -115,7 +112,7 @@ function HeroPillsLayer({
 }) {
   const topOffset = servicesHeroPillTopOffset(pills);
   return (
-    <DropPills
+    <HeroPillStage
       active={active}
       pills={pills.map((p) => ({
         label: p.label,
@@ -127,30 +124,5 @@ function HeroPillsLayer({
         rotate: p.rotationDeg,
       }))}
     />
-  );
-}
-
-function MobileHeroPills({
-  pills,
-  active,
-}: {
-  pills: ServicesHeroPill[];
-  active: boolean;
-}) {
-  return (
-    <div className="relative z-10 mx-auto mt-4 flex flex-wrap justify-center gap-2 px-4 pb-8 lg:hidden">
-      {pills.map((pill, index) => (
-        <ServicesHeroPillBubble
-          key={pill.label}
-          active={active}
-          index={index}
-          fallDistancePx={72 + (index % 3) * 20}
-        >
-          <span className="inline-flex h-11 items-center rounded-full bg-white/65 px-4 text-sm font-medium text-[#13203b] shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] backdrop-blur-[30px]">
-            {pill.label}
-          </span>
-        </ServicesHeroPillBubble>
-      ))}
-    </div>
   );
 }
