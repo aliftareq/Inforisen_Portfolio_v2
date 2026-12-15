@@ -53,8 +53,6 @@ function SplitCtaContent({
   variant: SplitCtaVariant;
   labelClassName: string;
 }) {
-  const arrowFill = variant === "white" ? "#222E48" : "white";
-
   return (
     <>
       <span
@@ -62,8 +60,14 @@ function SplitCtaContent({
         style={{ width: "var(--built-split-cta-arrow-w)", height: "var(--built-split-cta-h)" }}
       >
         <span className="built-split-cta__arrow-shape absolute inset-0" aria-hidden />
-        <span className="built-split-cta__arrow-icon" aria-hidden>
-          <SplitCtaArrowIcon fill={arrowFill} />
+        <span
+          className={cn(
+            "built-split-cta__arrow-icon",
+            variant === "white" ? "text-[#222E48]" : "text-white",
+          )}
+          aria-hidden
+        >
+          <SplitCtaArrowIcon />
         </span>
       </span>
       <span className="built-split-cta__label-row col-1 row-1">
