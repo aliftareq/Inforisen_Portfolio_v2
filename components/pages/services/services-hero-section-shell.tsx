@@ -8,7 +8,6 @@ import { ServicesHeroAscii } from "@/components/pages/services/services-hero-asc
 import { ServicesHeroFrameBackground } from "@/components/pages/services/services-hero-frame-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { HeroPillStage } from "@/components/hero-pill-stage";
-import { HeroAsciiSkyDriftShell } from "@/components/shared/hero-ascii-sky-drift-shell";
 import "@/styles/services-hero-frame.css";
 import "@/styles/services-page-hero.css";
 import { LinkTo } from "@/components/shared/link-to";
@@ -40,18 +39,17 @@ export function ServicesHeroSectionShell({
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 
-      <HeroAsciiSkyDriftShell
-        active={inView}
-        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
-      >
-        <ServicesHeroAscii />
-      </HeroAsciiSkyDriftShell>
+      <div className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]">
+        <div className="services-hero-frame-bleed absolute inset-0">
+          <ServicesHeroAscii />
+        </div>
+      </div>
 
       <HeroPillsLayer pills={pills} active={inView} />
 
       <ServicesHeroContentReveal
         active={inView}
-        className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 pt-[153px]"
+        className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 px-4 pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] sm:pt-[153px]"
       >
         <div className="flex w-full flex-col items-center gap-[18px]">
           <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">

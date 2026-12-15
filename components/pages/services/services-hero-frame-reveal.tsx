@@ -3,8 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { ServicesHeroSkyDrift } from "@/components/pages/services/services-hero-sky-drift";
-
 const easeReveal = [0.22, 1, 0.36, 1] as const;
 const REVEAL_DURATION = 1.3;
 
@@ -18,8 +16,8 @@ type ServicesHeroFrameRevealProps = {
 };
 
 /**
- * Sky-only viewport: radial mount reveal + scaled bleed canvas so drift never
- * slices on the left/right. Foreground copy and pills are outside this tree.
+ * Sky-only viewport: radial mount reveal + scaled bleed canvas.
+ * Foreground copy and pills are outside this tree.
  */
 export function ServicesHeroFrameReveal({
   children,
@@ -41,12 +39,9 @@ export function ServicesHeroFrameReveal({
         willChange: reduceMotion ? undefined : "clip-path",
       }}
     >
-      <ServicesHeroSkyDrift
-        active={active}
-        className="services-hero-frame-drift absolute inset-0"
-      >
+      <div className="services-hero-frame-drift absolute inset-0">
         <div className="services-hero-frame-bleed absolute inset-0">{children}</div>
-      </ServicesHeroSkyDrift>
+      </div>
     </motion.div>
   );
 }
