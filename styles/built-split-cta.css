@@ -118,3 +118,7 @@
   line-height: var(--built-split-cta-label-leading);
   white-space: nowrap;
 }
+
+.built-split-cta__label-text .roll-label {
+  height: calc(1em * var(--built-split-cta-label-leading, 1.5));
+}

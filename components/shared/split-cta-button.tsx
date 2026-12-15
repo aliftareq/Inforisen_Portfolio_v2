@@ -1,4 +1,5 @@
 import { LinkTo } from "@/components/shared/link-to";
+import { RollLabel } from "@/components/shared/roll-label";
 import { SplitCtaArrowIcon } from "@/components/shared/split-cta-arrow-icon";
 import {
   splitCtaPresets,
@@ -35,7 +36,7 @@ function splitCtaShellClassName(
   className?: string,
 ) {
   return cn(
-    "built-split-cta group relative inline-grid grid-cols-[max-content_max-content] place-items-start leading-none",
+    "built-split-cta roll-label-trigger group relative inline-grid grid-cols-[max-content_max-content] place-items-start leading-none",
     variant === "white" && "built-split-cta--white",
     variant === "blur" && "built-split-cta--blur",
     size === "sm" && "built-split-cta--sm",
@@ -72,7 +73,9 @@ function SplitCtaContent({
       </span>
       <span className="built-split-cta__label-row col-1 row-1">
         <span className="built-split-cta__label-shape" aria-hidden />
-        <span className={cn("built-split-cta__label-text", labelClassName)}>{label}</span>
+        <span className={cn("built-split-cta__label-text", labelClassName)}>
+          <RollLabel>{label}</RollLabel>
+        </span>
       </span>
     </>
   );
