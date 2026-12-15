@@ -6,6 +6,7 @@ import {
   HERO_ASCII_PROPS,
   type GradientASCIIProps,
 } from "@/components/ui/gradient-ascii";
+import { subscribeHeroPillsActivity } from "@/lib/hero-pills-activity";
 import { cn } from "@/lib/utils";
 
 type HeroAsciiLayerProps = {
@@ -27,6 +28,20 @@ export function HeroAsciiLayer({
   const [inView, setInView] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [pillsMoving, setPillsMoving] = useState(false);
+  const [narrowViewport, setNarrowViewport] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const onNarrow = () => setNarrowViewport(mq.matches);
+    onNarrow();
+    mq.addEventListener("change", onNarrow);
+    const unsubPills = subscribeHeroPillsActivity(setPillsMoving);
+    return () => {
+      mq.removeEventListener("change", onNarrow);
+      unsubPills();
+    };
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -51,7 +66,7 @@ export function HeroAsciiLayer({
   }, []);
 
   const showAscii = ready && !reducedMotion;
-  const paused = !inView || tabHidden;
+  const paused = !inView || tabHidden || (narrowViewport && pillsMoving);
 
   return (
     <div

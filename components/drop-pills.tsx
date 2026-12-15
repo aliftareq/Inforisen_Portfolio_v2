@@ -3,6 +3,8 @@
 import Matter from "matter-js";
 import { useEffect, useRef, type PointerEvent as RPointerEvent } from "react";
 
+import { setHeroPillsMoving } from "@/lib/hero-pills-activity";
+
 export type DropPill = { label: string; x: number; y: number; rotate?: number };
 
 type Item = {
@@ -103,6 +105,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
     sy: 0,
     dragging: false,
   });
+  const wakeLoopRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const el = box.current;
@@ -115,8 +118,16 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
     let ready = false;
     let alive = true;
     let walls: Matter.Body[] = [];
+    let wallW = 0;
+    let wallH = 0;
     let boxW = 0;
     let boxH = 0;
+    let looping = false;
+    let pillsMovingReported = false;
+    const pillHalfW: number[] = [];
+    const pillHalfH: number[] = [];
+    const domOpacity: string[] = [];
+    const domTransform: string[] = [];
 
     const readyTimer = window.setTimeout(() => {
       if (alive) ready = true;
@@ -157,10 +168,16 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       return true;
     };
 
+    const reportPillsMoving = (moving: boolean) => {
+      if (pillsMovingReported === moving) return;
+      pillsMovingReported = moving;
+      setHeroPillsMoving(moving);
+    };
+
     const syncWalls = () => {
-      const W = el.offsetWidth;
-      const H = el.offsetHeight;
-      if (!W || !H || (W === boxW && H === boxH)) return;
+      const W = boxW;
+      const H = boxH;
+      if (!W || !H || (W === wallW && H === wallH)) return;
       const vis = W;
       const wall = (x: number, y: number, w: number, h: number) =>
         Matter.Bodies.rectangle(x, y, w, h, { isStatic: true });
@@ -172,14 +189,58 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       if (walls.length) Matter.Composite.remove(engine.world, walls);
       Matter.Composite.add(engine.world, next);
       walls = next;
-      boxW = W;
-      boxH = H;
+      wallW = W;
+      wallH = H;
     };
 
-    const init = () => {
+    const cachePillSizes = () => {
+      items.current.forEach((it, i) => {
+        const node = els.current[i];
+        if (!node) return;
+        const hw = node.offsetWidth / 2;
+        const hh = node.offsetHeight / 2;
+        pillHalfW[i] = hw;
+        pillHalfH[i] = hh;
+        it.spawnHalfW = hw;
+        it.spawnHalfH = hh;
+      });
+    };
+
+    const syncLayout = () => {
       const W = el.offsetWidth;
       const H = el.offsetHeight;
+      if (!W || !H) return;
+      const sizeChanged = W !== boxW || H !== boxH;
+      boxW = W;
+      boxH = H;
       syncWalls();
+      if (items.current.length) cachePillSizes();
+      if (sizeChanged) {
+        last = 0;
+        acc = 0;
+        ensureLoop();
+      }
+    };
+
+    const stopLoop = () => {
+      if (!looping) return;
+      looping = false;
+      cancelAnimationFrame(frame);
+    };
+
+    const ensureLoop = () => {
+      if (!alive || looping) return;
+      looping = true;
+      last = 0;
+      acc = 0;
+      frame = requestAnimationFrame(loop);
+    };
+    wakeLoopRef.current = ensureLoop;
+
+    const init = () => {
+      syncLayout();
+      const W = boxW;
+      const H = boxH;
 
       const ranked = data.current
         .map((p, i) => ({ i, homeY: homeTarget(p, W, H).y }))
@@ -226,14 +287,14 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
           spawnHalfH: h / 2,
         } as Item;
       });
+      cachePillSizes();
     };
 
     const step = () => {
       const dt = DT;
       const g = grab.current;
       const now = performance.now();
-      syncWalls();
-      const W = el.offsetWidth;
+      const W = boxW;
 
       if (g.i >= 0 && g.dragging) {
         const held = items.current[g.i];
@@ -309,7 +370,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
         const p = data.current[i]!;
 
         if (it.mode === "rest") {
-          const t = homeTarget(p, el.offsetWidth, el.offsetHeight);
+          const t = homeTarget(p, boxW, boxH);
           if (Math.abs(t.x - b.position.x) > 0.5 || Math.abs(t.y - b.position.y) > 0.5) {
             Matter.Body.setPosition(b, { x: t.x, y: t.y });
             Matter.Body.setAngle(b, t.a);
@@ -350,7 +411,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
           solid(b, false);
         }
         if (it.mode !== "home") return;
-        const { x: tx, y: ty, a: ta } = homeTarget(p, el.offsetWidth, el.offsetHeight);
+        const { x: tx, y: ty, a: ta } = homeTarget(p, boxW, boxH);
         const da = Math.atan2(Math.sin(ta - b.angle), Math.cos(ta - b.angle));
         it.vx += ((tx - b.position.x) * HOME_STIFFNESS - it.vx * HOME_DAMPING) * dt;
         it.vy += ((ty - b.position.y) * HOME_STIFFNESS - it.vy * HOME_DAMPING) * dt;
@@ -377,8 +438,10 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
 
     const loop = (now: number) => {
       if (!alive) return;
-      frame = requestAnimationFrame(loop);
-      if (!ready || !el.offsetWidth) return;
+      if (!ready || !boxW) {
+        frame = requestAnimationFrame(loop);
+        return;
+      }
       if (!items.current.length) init();
       acc += Math.min(now - (last || now), 50);
       last = now;
@@ -393,16 +456,44 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
         const x = it.px + (b.position.x - it.px) * t;
         const y = it.py + (b.position.y - it.py) * t;
         const a = it.pa + (b.angle - it.pa) * t;
-        node.style.opacity = it.mode === "wait" ? "0" : "1";
-        node.style.transform = `translate3d(${x - node.offsetWidth / 2}px, ${y - node.offsetHeight / 2}px, 0) rotate(${a}rad)`;
+        const op = it.mode === "wait" ? "0" : "1";
+        const hw = pillHalfW[i] ?? 0;
+        const hh = pillHalfH[i] ?? 0;
+        const tf = `translate3d(${x - hw}px,${y - hh}px,0) rotate(${a}rad)`;
+        if (domOpacity[i] !== op) {
+          node.style.opacity = op;
+          domOpacity[i] = op;
+        }
+        if (domTransform[i] !== tf) {
+          node.style.transform = tf;
+          domTransform[i] = tf;
+        }
       });
+
+      const g = grab.current;
+      const allRest =
+        items.current.length > 0 && items.current.every((it) => it.mode === "rest");
+      if (allRest && g.i < 0) {
+        reportPillsMoving(false);
+        stopLoop();
+        return;
+      }
+      reportPillsMoving(true);
+      frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(loop);
+
+    const layoutObserver = new ResizeObserver(() => syncLayout());
+    layoutObserver.observe(el);
+    syncLayout();
+    ensureLoop();
 
     return () => {
       alive = false;
+      wakeLoopRef.current = () => {};
+      layoutObserver.disconnect();
+      reportPillsMoving(false);
       window.clearTimeout(readyTimer);
-      cancelAnimationFrame(frame);
+      stopLoop();
       Matter.Engine.clear(engine);
       items.current = [];
     };
@@ -435,6 +526,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
   const down = (i: number) => (e: RPointerEvent<HTMLButtonElement>) => {
     const it = items.current[i];
     if (!it || it.mode === "wait") return;
+    wakeLoopRef.current();
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = local(e);
     grab.current = {
