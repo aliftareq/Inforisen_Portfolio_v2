@@ -1,0 +1,14 @@
+/* `/about` hero only — keep carousel/photos above bg overlays */
+
+.about-hero-section .about-hero-scene--clipped {
+  clip-path: inset(0 0 46% 0);
+}
+
+.about-hero-section .services-hero-frame-viewport {
+  clip-path: inset(0 0 46% 0);
+}
+
+/* Section blend sits under carousel photos (z-20) */
+.about-hero-section .sky-hero-bottom-blend {
+  z-index: 4;
+}

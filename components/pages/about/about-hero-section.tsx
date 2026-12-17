@@ -10,7 +10,9 @@ import { AboutHeroTeamCarousel } from "@/components/pages/about/about-hero-team-
 import { HeroAsciiFrameShell } from "@/components/shared/hero-ascii-frame-shell";
 import { SkyHeroAscii } from "@/components/shared/sky-hero-ascii";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
+import { SkyHeroBottomBlend } from "@/components/shared/sky-hero-bottom-blend";
 import "@/styles/services-hero-frame.css";
+import "@/styles/about-hero-section.css";
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { aboutPageData } from "@/data/about/page";
@@ -29,7 +31,7 @@ export function AboutHeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate grid h-[920px] w-full overflow-hidden bg-[#f5f5f5]"
+      className="sky-hero about-hero-section relative isolate grid h-[920px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5]"
       style={{
         gridTemplateRows: `${HERO_COPY_ROW_PX}px ${HERO_GAP_ROW_PX}px ${HERO_CAROUSEL_ROW_PX}px`,
         backgroundImage:
@@ -41,7 +43,12 @@ export function AboutHeroSection() {
       </div>
 
       <div className="absolute inset-0 z-[2]" aria-hidden>
-        <AboutHeroBackground assets={assets} sceneOnly />
+        <AboutHeroBackground
+          assets={assets}
+          sceneOnly
+          sceneImageFade={false}
+          sceneClipBottom
+        />
       </div>
 
       <HeroAsciiFrameShell
@@ -99,8 +106,10 @@ export function AboutHeroSection() {
       <AboutHeroTeamCarousel
         wideSrc={carousel.wideSrc}
         narrowSrc={carousel.narrowSrc}
-        className="relative z-10 row-start-3"
+        className="relative z-20 row-start-3"
       />
+
+      <SkyHeroBottomBlend />
     </section>
   );
 }

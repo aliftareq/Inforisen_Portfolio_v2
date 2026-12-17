@@ -6,45 +6,36 @@ const FRAME_PATH = path.join(
   "public/images/pages/services/hero/hero-frame.svg",
 );
 
-const MARKUP_CACHE_VERSION = 5;
+const MARKUP_CACHE_VERSION = 6;
 
 let cachedMarkup: string | null = null;
 let cachedMarkupVersion: number | null = null;
 
-/** Remove Figma-exported ASCII PNG patterns — hero uses live `SkyHeroAscii` canvas. */
-function stripBakedAsciiPatterns(svg: string): string {
+/** Remove full-frame baked ASCII PNG only — cloud patterns + live `SkyHeroAscii` stay. */
+function stripBakedAsciiOverlay(svg: string): string {
   let out = svg;
 
-  out = out.replace(
-    /<g opacity="0\.5" style="mix-blend-mode:screen">\s*<rect[^/]*pattern0[^/]*\/>\s*<\/g>\s*/g,
-    "",
-  );
-  out = out.replace(
-    /<g opacity="0\.6" style="mix-blend-mode:screen">\s*<rect[^/]*pattern1[^/]*\/>\s*<\/g>\s*/g,
-    "",
-  );
   out = out.replace(
     /<rect width="1920" height="882" fill="url\(#pattern2_26522_3138\)"\/>\s*/g,
     "",
   );
-
   out = out.replace(
-    /<pattern id="pattern[012]_26522_3138"[\s\S]*?<\/pattern>\s*/g,
+    /<pattern id="pattern2_26522_3138"[\s\S]*?<\/pattern>\s*/g,
     "",
   );
-  out = out.replace(/<image id="image[01]_26522_3138"[\s\S]*?\/>/g, "");
+  out = out.replace(/<image id="image1_26522_3138"[\s\S]*?\/>/g, "");
 
   return out;
 }
 
-/** Sky gradient + glow ellipses only (ASCII is `SkyHeroAscii` on top). */
+/** Inline Figma Services hero frame: sky, drift clouds, glow (ASCII is `SkyHeroAscii`). */
 export function getServicesHeroFrameSvgMarkup(): string {
   if (cachedMarkup && cachedMarkupVersion === MARKUP_CACHE_VERSION) {
     return cachedMarkup;
   }
 
   let svg = fs.readFileSync(FRAME_PATH, "utf-8");
-  svg = stripBakedAsciiPatterns(svg);
+  svg = stripBakedAsciiOverlay(svg);
 
   svg = svg.replace(/<svg width="1920" height="882"\s*/, "<svg ");
 
@@ -59,6 +50,15 @@ export function getServicesHeroFrameSvgMarkup(): string {
   );
 
   svg = svg.replace('fill-opacity="0.35"', 'fill-opacity="0.52"');
+
+  svg = svg.replace(
+    '<g opacity="0.6" style="mix-blend-mode:screen">',
+    '<g class="services-hero-cloud services-hero-cloud--right" opacity="1" style="mix-blend-mode:screen">',
+  );
+  svg = svg.replace(
+    '<g opacity="0.5" style="mix-blend-mode:screen">',
+    '<g class="services-hero-cloud services-hero-cloud--left" opacity="0.95" style="mix-blend-mode:screen">',
+  );
 
   cachedMarkup = svg;
   cachedMarkupVersion = MARKUP_CACHE_VERSION;

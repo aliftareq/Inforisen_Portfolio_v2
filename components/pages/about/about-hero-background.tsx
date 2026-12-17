@@ -8,6 +8,10 @@ type AboutHeroBackgroundProps = {
   skyOnly?: boolean;
   /** Hero scene + bottom white glow — above ASCII, faded out in the sky band. */
   sceneOnly?: boolean;
+  /** Top mask + bottom blurs on scene photo (off on `/about` hero). */
+  sceneImageFade?: boolean;
+  /** Hide scene band over carousel row (`/about` only). */
+  sceneClipBottom?: boolean;
 };
 
 /** Figma node 27628:8031 — sky + scene (clouds omitted; not in About hero spec). */
@@ -15,6 +19,8 @@ export function AboutHeroBackground({
   assets,
   skyOnly = false,
   sceneOnly = false,
+  sceneImageFade = true,
+  sceneClipBottom = false,
 }: AboutHeroBackgroundProps) {
   const showSky = !sceneOnly;
   const showScene = !skyOnly;
@@ -41,15 +47,25 @@ export function AboutHeroBackground({
       ) : null}
 
       {showScene ? (
-        <div className="absolute top-0 left-1/2 h-[920px] w-full max-w-[1920px] -translate-x-1/2">
+        <div
+          className={
+            sceneClipBottom
+              ? "absolute top-0 left-1/2 h-[920px] w-full max-w-[1920px] -translate-x-1/2 about-hero-scene--clipped"
+              : "absolute top-0 left-1/2 h-[920px] w-full max-w-[1920px] -translate-x-1/2"
+          }
+        >
           <div
             className="absolute inset-0 overflow-hidden"
-            style={{
-              maskImage:
-                "linear-gradient(to bottom, transparent 0%, transparent 34%, rgba(0,0,0,0.35) 42%, #000 58%, #000 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, transparent 34%, rgba(0,0,0,0.35) 42%, #000 58%, #000 100%)",
-            }}
+            style={
+              sceneImageFade
+                ? {
+                    maskImage:
+                      "linear-gradient(to bottom, transparent 0%, transparent 34%, rgba(0,0,0,0.35) 42%, #000 58%, #000 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, transparent 0%, transparent 34%, rgba(0,0,0,0.35) 42%, #000 58%, #000 100%)",
+                  }
+                : undefined
+            }
           >
             <Image
               src={assets.heroBackground}
@@ -62,9 +78,13 @@ export function AboutHeroBackground({
             />
           </div>
 
-          <div className="absolute top-[578px] left-1/2 h-[611px] w-[1920px] max-w-none -translate-x-1/2 bg-white blur-[100px]" />
-          <div className="absolute top-[561px] left-[calc(50%+806px)] h-[611px] w-[746px] -translate-x-1/2 bg-white blur-[100px]" />
-          <div className="absolute top-[561px] left-[calc(50%-846px)] h-[611px] w-[746px] -translate-x-1/2 bg-white blur-[100px]" />
+          {sceneImageFade ? (
+            <>
+              <div className="absolute top-[578px] left-1/2 h-[611px] w-[1920px] max-w-none -translate-x-1/2 bg-white blur-[100px]" />
+              <div className="absolute top-[561px] left-[calc(50%+806px)] h-[611px] w-[746px] -translate-x-1/2 bg-white blur-[100px]" />
+              <div className="absolute top-[561px] left-[calc(50%-846px)] h-[611px] w-[746px] -translate-x-1/2 bg-white blur-[100px]" />
+            </>
+          ) : null}
         </div>
       ) : null}
     </div>

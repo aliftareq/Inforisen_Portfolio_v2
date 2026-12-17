@@ -10,6 +10,7 @@ import { SkyHeroAscii } from "@/components/shared/sky-hero-ascii";
 import { AboutHeroBackground } from "@/components/pages/about/about-hero-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { LinkTo } from "@/components/shared/link-to";
+import { SkyHeroBottomBlend } from "@/components/shared/sky-hero-bottom-blend";
 import { blogPageData } from "@/data/blog/page";
 import type { AboutPageData } from "@/types/about/page";
 import "@/styles/services-hero-frame.css";
@@ -31,7 +32,7 @@ export function BlogHeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate grid h-[min(920px,100svh)] min-h-[640px] w-full overflow-hidden bg-[#f5f5f5] sm:h-[920px] sm:min-h-0"
+      className="sky-hero relative isolate grid h-[min(920px,100svh)] min-h-[640px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] sm:h-[920px] sm:min-h-0"
       style={{
         backgroundImage:
           "linear-gradient(180deg, rgba(244, 244, 245, 0.35) 42.693%, rgba(155, 203, 255, 0.35) 100%), linear-gradient(90deg, rgb(245, 245, 245) 0%, rgb(245, 245, 245) 100%)",
@@ -120,6 +121,8 @@ export function BlogHeroSection() {
           </button>
         </form>
       </ServicesHeroContentReveal>
+
+      <SkyHeroBottomBlend />
     </section>
   );
 }
