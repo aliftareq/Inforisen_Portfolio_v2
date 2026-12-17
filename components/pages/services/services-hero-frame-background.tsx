@@ -7,7 +7,7 @@ type ServicesHeroFrameBackgroundProps = {
   inView?: boolean;
 };
 
-/** Inlined About hero frame SVG with drifting cloud groups. */
+/** Inlined sky frame SVG (gradient + glow); ASCII is the live canvas layer above. */
 export function ServicesHeroFrameBackground({
   frameMarkup,
   inView = true,

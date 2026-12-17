@@ -24,11 +24,14 @@ export type GradientASCIIProps = {
   fillRgb?: string;
   /** Glow color as `r,g,b`. */
   glowRgb?: string;
+  /** Pointer-near glyphs lerp toward this `r,g,b` (e.g. brand on light-sky heroes). */
+  hoverFillRgb?: string;
+  hoverGlowRgb?: string;
   /** Drop glyphs below this normalized height (0–1). Ignored when `glyphEllipse` is set. */
   glyphMaxY?: number;
   /** Elliptical glyph field in normalized coords — curved top sky (services hero). */
   glyphEllipse?: { cx: number; cy: number; rx: number; ry: number };
-  /** When false, glyphs stay fixed until hover/click (services hero). */
+  /** When false, glyphs stay fixed until hover/click. */
   animateIdle?: boolean;
 };
 
@@ -49,6 +52,15 @@ function steppedHash(col: number, row: number, t: number, rate: number, seed: nu
 const CHAR_SWAP_RATE = 0.45;
 const DENSITY_RATE = 0.15;
 
+function lerpRgb(a: string, b: string, t: number): string {
+  const clamp = Math.min(1, Math.max(0, t));
+  const pa = a.split(",").map((n) => Number(n.trim()));
+  const pb = b.split(",").map((n) => Number(n.trim()));
+  return pa
+    .map((v, i) => Math.round(v + (pb[i]! - v) * clamp))
+    .join(",");
+}
+
 export const HERO_ASCII_PROPS = {
   characters: " =+xX0S8#@",
   cellSize: 18,
@@ -67,15 +79,28 @@ export const HERO_ASCII_PROPS = {
   glowRgb: "165,216,255",
 } as const;
 
-/** Same behavior as home; white glyphs + upper curved field on light sky. */
-export const SERVICES_ASCII_PROPS = {
+/**
+ * Light-sky heroes (services, about, blog, careers, legal) — one preset.
+ * Motion matches `HERO_ASCII_PROPS`; colors + ellipse fit the curved sky mask.
+ */
+/** Figma brand #1687ff */
+const BRAND_RGB = "22,135,255";
+
+export const SKY_HERO_ASCII_PROPS = {
   ...HERO_ASCII_PROPS,
+  animateIdle: true,
   fillRgb: "255,255,255",
-  glowRgb: "200,230,255",
-  glyphOpacity: 0.32,
-  glow: 0.14,
-  glyphEllipse: { cx: 0.5, cy: 0.16, rx: 0.64, ry: 0.4 },
+  glowRgb: "255,255,255",
+  hoverFillRgb: BRAND_RGB,
+  hoverGlowRgb: "118,184,255",
+  glyphOpacity: 0.5,
+  glow: 0.22,
+  scrambleRadius: 0.14,
+  glyphEllipse: { cx: 0.5, cy: 0.16, rx: 0.64, ry: 0.42 },
 } as const;
+
+/** @deprecated Use `SKY_HERO_ASCII_PROPS` */
+export const SERVICES_ASCII_PROPS = SKY_HERO_ASCII_PROPS;
 
 export function GradientASCII({
   className,
@@ -95,6 +120,8 @@ export function GradientASCII({
   paused = false,
   fillRgb = HERO_ASCII_PROPS.fillRgb,
   glowRgb = HERO_ASCII_PROPS.glowRgb,
+  hoverFillRgb,
+  hoverGlowRgb,
   glyphMaxY = 0.72,
   glyphEllipse,
   animateIdle = true,
@@ -169,6 +196,8 @@ export function GradientASCII({
               Math.sin(idleT * 1.5 + hash2(col, row, 5.5) * Math.PI * 2) *
                 0.5 *
                 flicker);
+          let drawFill = fillRgb;
+          let drawGlow = glowRgb;
           if (mouseInteraction && mouseRef.current.active) {
             const dist = Math.hypot(x - mx, wrapY - my);
             if (dist < scramblePx) {
@@ -176,7 +205,15 @@ export function GradientASCII({
               charIdx = Math.floor(
                 steppedHash(col, row, t, 6, 3) * characters.length,
               );
-              alpha = Math.min(1, alpha + influence * 0.55);
+              alpha = Math.min(1, alpha + influence * 0.5);
+              if (hoverFillRgb) {
+                drawFill = lerpRgb(fillRgb, hoverFillRgb, influence);
+                drawGlow = lerpRgb(
+                  glowRgb,
+                  hoverGlowRgb ?? hoverFillRgb,
+                  influence,
+                );
+              }
             }
           }
           for (const wave of wavesRef.current) {
@@ -190,9 +227,9 @@ export function GradientASCII({
             }
           }
           if (alpha < 0.02) continue;
-          ctx.shadowColor = `rgba(${glowRgb},${glow * alpha})`;
+          ctx.shadowColor = `rgba(${drawGlow},${glow * alpha})`;
           ctx.shadowBlur = glow * 40;
-          ctx.fillStyle = `rgba(${fillRgb},${Math.min(1, alpha)})`;
+          ctx.fillStyle = `rgba(${drawFill},${Math.min(1, alpha)})`;
           ctx.globalAlpha = alpha;
           ctx.fillText(characters[charIdx] ?? " ", x, wrapY);
           ctx.shadowBlur = 0;
@@ -211,6 +248,8 @@ export function GradientASCII({
       glyphOpacity,
       glow,
       glowRgb,
+      hoverFillRgb,
+      hoverGlowRgb,
       animateIdle,
       glyphEllipse,
       glyphMaxY,

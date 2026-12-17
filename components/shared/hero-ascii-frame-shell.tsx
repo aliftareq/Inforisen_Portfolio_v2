@@ -8,7 +8,7 @@ type HeroAsciiFrameShellProps = {
   active?: boolean;
   children: ReactNode;
   className?: string;
-  /** `/services` keeps sky static; other routes pan frame + ASCII together */
+  /** Slow X/Y pan on the ASCII layer (off by default — matches home). Clouds drift via SVG CSS. */
   drift?: boolean;
 };
 
@@ -17,7 +17,7 @@ export function HeroAsciiFrameShell({
   active = true,
   children,
   className = "services-hero-frame-viewport pointer-events-none absolute inset-0",
-  drift = true,
+  drift = false,
 }: HeroAsciiFrameShellProps) {
   const bleed = (
     <div className="services-hero-frame-bleed absolute inset-0">{children}</div>

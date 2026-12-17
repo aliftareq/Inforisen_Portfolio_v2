@@ -42,7 +42,6 @@ export function ServicesHeroSectionShell({
 
       <HeroAsciiFrameShell
         active={inView}
-        drift={false}
         className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
       >
         <SkyHeroAscii />

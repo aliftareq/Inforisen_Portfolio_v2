@@ -76,10 +76,10 @@ export function AboutHeroSection() {
 
           <div className="flex w-full flex-col items-center gap-4">
             <h1 className="max-w-[730px] text-center text-[clamp(2rem,5vw,54px)] font-semibold leading-[1.3] text-black">
-              {headline.prefix}{" "}
-              <HeadingScriptAccent>
-              {headline.accentParts.join(" ")}
-            </HeadingScriptAccent>
+              {headline.prefix}
+              <HeadingScriptAccent className="block">
+                {headline.accentParts.join(" ")}
+              </HeadingScriptAccent>
             </h1>
             <p className="max-w-[763px] text-center text-base font-medium leading-[1.35] text-[#343e56]">
               {description}
