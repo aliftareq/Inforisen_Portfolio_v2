@@ -46,9 +46,9 @@ export function ServicesProjectsSection() {
             {items.map((project, index) => (
               <li
                 key={`${project.title}-${index}`}
-                className="stacking-cards__card flex flex-col gap-6 rounded-3xl bg-[#171717] p-6 lg:flex-row lg:items-center lg:justify-between"
+                className="stacking-cards__card flex flex-col gap-6 rounded-3xl bg-[#171717] p-6 lg:flex-row lg:items-stretch lg:justify-between"
               >
-                <div className="relative h-[220px] w-full overflow-hidden rounded-2xl bg-[#323232] lg:h-[390px] lg:max-w-[640px]">
+                <div className="relative h-[220px] w-full shrink-0 overflow-hidden rounded-2xl bg-[#323232] lg:h-[390px] lg:max-w-[640px]">
                   <Image
                     src={project.imageSrc}
                     alt=""
@@ -58,8 +58,8 @@ export function ServicesProjectsSection() {
                   />
                 </div>
 
-                <div className="flex min-h-[200px] flex-1 flex-col justify-between gap-8 py-3 lg:max-w-[540px]">
-                  <div className="flex flex-col gap-[18px]">
+                <div className="flex min-h-[200px] flex-1 flex-col justify-between lg:h-[390px] lg:min-h-[390px] lg:max-w-[540px] lg:py-0">
+                  <div className="flex flex-col gap-[18px] lg:pt-3">
                     <h3 className="text-[clamp(1.75rem,3vw,40px)] leading-[1.2] font-[590]">
                       {project.title}
                     </h3>

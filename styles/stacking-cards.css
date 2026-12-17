@@ -10,41 +10,67 @@
 
 @media (width >= 64rem) {
   .stacking-cards {
-    gap: 2rem;
-    margin-bottom: clamp(8rem, 18vh, 14rem);
+    gap: 5rem;
   }
 
   .stacking-cards__card {
     position: sticky;
-    top: var(--stacking-card-sticky-top, 10%);
+    top: var(--stacking-card-sticky-top, 3.75rem);
     z-index: 1;
     transform-origin: center top;
     will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stacking-cards__card:nth-child(2) {
+    top: calc(
+      var(--stacking-card-sticky-top, 3.75rem) +
+        var(--stacking-card-sticky-step, 3.5rem)
+    );
     z-index: 2;
   }
 
   .stacking-cards__card:nth-child(3) {
+    top: calc(
+      var(--stacking-card-sticky-top, 3.75rem) +
+        var(--stacking-card-sticky-step, 3.5rem) * 2
+    );
     z-index: 3;
   }
 
   .stacking-cards__card:nth-child(4) {
+    top: calc(
+      var(--stacking-card-sticky-top, 3.75rem) +
+        var(--stacking-card-sticky-step, 3.5rem) * 3
+    );
     z-index: 4;
   }
 
   .stacking-cards__card:nth-child(5) {
+    top: calc(
+      var(--stacking-card-sticky-top, 3.75rem) +
+        var(--stacking-card-sticky-step, 3.5rem) * 4
+    );
     z-index: 5;
   }
 
   .stacking-cards__card:nth-child(6) {
+    top: calc(
+      var(--stacking-card-sticky-top, 3.75rem) +
+        var(--stacking-card-sticky-step, 3.5rem) * 5
+    );
     z-index: 6;
+  }
+
+  .stacking-cards__card:last-child {
+    top: 0;
+    z-index: 7;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stacking-cards__card {
     transform: none !important;
+    transition: none;
   }
 }
