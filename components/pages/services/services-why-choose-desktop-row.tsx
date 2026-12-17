@@ -18,9 +18,13 @@ import {
 } from "motion/react";
 
 import { ServicesWhyChooseStickyStack } from "@/components/pages/services/services-why-choose-sticky-stack";
+import {
+  SERVICES_SHOWCASE_STICKY_TOP,
+  SERVICES_SHOWCASE_STICKY_TOP_PX,
+} from "@/lib/stacking-cards/constants";
 import type { ServicesWhyChooseItem } from "@/types/services/page";
 
-const PIN_TOP_PX = 88;
+const PIN_TOP_PX = SERVICES_SHOWCASE_STICKY_TOP_PX;
 const STAGE_VIEWPORT_BOTTOM_PX = 24;
 const MEETING_IMAGE_HEIGHT_PX = 420;
 const IMAGE_PROGRESS_DENOM = 0.9;
@@ -46,6 +50,10 @@ function roundToDevicePixel(y: number) {
   const dpr =
     typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   return Math.round(y * dpr) / dpr;
+}
+
+function translateYFromProgress(progressValue: number, distance: number) {
+  return roundToDevicePixel(progressValue * distance);
 }
 
 function measureScrollStageConfig(
@@ -119,7 +127,7 @@ function WhyChooseDesktopRowStatic({
       <div className="relative w-full self-stretch">
         <div
           className="relative sticky z-[1] h-[420px] w-full overflow-hidden rounded-2xl"
-          style={{ top: PIN_TOP_PX }}
+          style={{ top: SERVICES_SHOWCASE_STICKY_TOP }}
         >
           <Image
             src={meetingImageSrc}
@@ -182,23 +190,17 @@ function WhyChooseDesktopRowScroll({
     restDelta: 0.0001,
   });
 
-  const imageY = useTransform(
-    [smooth, imageTravelMv],
-    ([p, travel]) => {
-      const t = typeof travel === "number" ? travel : 0;
-      const progressValue = typeof p === "number" ? p : 0;
-      return roundToDevicePixel(progressValue * t);
-    },
-  );
+  const imageY = useTransform([smooth, imageTravelMv], ([p, travel]) => {
+    const t = typeof travel === "number" ? travel : 0;
+    const progressValue = typeof p === "number" ? p : 0;
+    return translateYFromProgress(progressValue, t);
+  });
 
-  const cardsY = useTransform(
-    [smooth, cardsShiftMv],
-    ([p, shift]) => {
-      const s = typeof shift === "number" ? shift : 0;
-      const progressValue = typeof p === "number" ? p : 0;
-      return roundToDevicePixel(-progressValue * s);
-    },
-  );
+  const cardsY = useTransform([smooth, cardsShiftMv], ([p, shift]) => {
+    const s = typeof shift === "number" ? shift : 0;
+    const progressValue = typeof p === "number" ? p : 0;
+    return translateYFromProgress(progressValue, -s);
+  });
 
   useLayoutEffect(() => {
     const track = trackRef.current;
