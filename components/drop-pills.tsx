@@ -4,6 +4,7 @@ import Matter from "matter-js";
 import { useEffect, useRef, type PointerEvent as RPointerEvent } from "react";
 
 import { setHeroPillsMoving } from "@/lib/hero-pills-activity";
+import { layoutPhonePillHomes } from "@/lib/services/hero-phone-pill-layout";
 
 export type DropPill = { label: string; x: number; y: number; rotate?: number };
 
@@ -89,12 +90,26 @@ function spawnOverlaps(
   return false;
 }
 
-export function DropPills({ pills, active }: { pills: DropPill[]; active: boolean }) {
+export type DropPillsPhonePack = { scale: number; viewportWidth: number };
+
+export function DropPills({
+  pills,
+  active,
+  phonePack,
+}: {
+  pills: DropPill[];
+  active: boolean;
+  phonePack?: DropPillsPhonePack;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const els = useRef<(HTMLButtonElement | null)[]>([]);
   const items = useRef<Item[]>([]);
+  const basePills = useRef(pills);
+  basePills.current = pills;
   const data = useRef(pills);
   data.current = pills;
+  const phonePackRef = useRef(phonePack);
+  phonePackRef.current = phonePack;
   const grab = useRef({
     i: -1,
     x: 0,
@@ -128,7 +143,6 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
     const pillHalfH: number[] = [];
     const domOpacity: string[] = [];
     const domTransform: string[] = [];
-
     const readyTimer = window.setTimeout(() => {
       if (alive) ready = true;
     }, ENTRANCE_READY_DELAY_MS);
@@ -144,6 +158,27 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       y: p.y,
       a: ((p.rotate ?? 0) * Math.PI) / 180,
     });
+
+    const applyPhoneHomes = () => {
+      const pack = phonePackRef.current;
+      if (!pack || !boxW || !boxH) return;
+      const homes = layoutPhonePillHomes(
+        basePills.current,
+        boxW,
+        boxH,
+        pack.scale,
+        pack.viewportWidth,
+      );
+      data.current = homes;
+      items.current.forEach((it, idx) => {
+        const p = homes[idx];
+        if (!p) return;
+        const t = homeTarget(p, boxW, boxH);
+        it.homeX = t.x;
+        it.homeY = t.y;
+        it.homeAngle = t.a;
+      });
+    };
 
     const tryReleaseWait = (it: Item, pillIndex: number, W: number) => {
       const p = data.current[pillIndex]!;
@@ -214,10 +249,19 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       boxW = W;
       boxH = H;
       syncWalls();
-      if (items.current.length) cachePillSizes();
+      if (items.current.length) {
+        cachePillSizes();
+        if (phonePackRef.current) applyPhoneHomes();
+      }
       if (sizeChanged) {
         last = 0;
         acc = 0;
+        if (phonePackRef.current && items.current.length) {
+          for (const it of items.current) {
+            Matter.Composite.remove(engine.world, it.body);
+          }
+          items.current = [];
+        }
         ensureLoop();
       }
     };
@@ -241,6 +285,8 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
       syncLayout();
       const W = boxW;
       const H = boxH;
+
+      if (phonePackRef.current) applyPhoneHomes();
 
       const ranked = data.current
         .map((p, i) => ({ i, homeY: homeTarget(p, W, H).y }))
