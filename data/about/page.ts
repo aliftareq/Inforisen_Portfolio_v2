@@ -46,6 +46,7 @@ export const aboutPageData: AboutPageData = {
         background: "#E0DAFF",
         heightClass: "h-[280px]",
         thumbnailSrc: `${introBase}/stat-thumb.jpg`,
+        indexPlacement: "bottom",
       },
       {
         id: "satisfaction",
@@ -55,6 +56,7 @@ export const aboutPageData: AboutPageData = {
         background: "#FFE1AA",
         heightClass: "h-[220px]",
         offsetClass: "mt-[60px]",
+        valuePlacement: "bottom",
       },
       {
         id: "team",
@@ -63,6 +65,8 @@ export const aboutPageData: AboutPageData = {
         index: "(03)",
         background: "#DBEBFF",
         heightClass: "h-[280px]",
+        thumbnailSrc: `${introBase}/stat-thumb.jpg`,
+        indexPlacement: "bottom",
       },
     ],
     assets: { ctaArrow, ctaButtonBg },

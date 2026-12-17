@@ -11,6 +11,10 @@ export type AboutStatCard = {
   heightClass: string;
   offsetClass?: string;
   thumbnailSrc?: string;
+  /** Figma: (02) card pins value + label to the bottom; (01)/(03) keep value at top. */
+  valuePlacement?: "top" | "bottom";
+  /** Figma: (01)/(03) show index at card bottom; (02) keeps index at top. */
+  indexPlacement?: "top" | "bottom";
 };
 
 export type AboutStoryTab = {

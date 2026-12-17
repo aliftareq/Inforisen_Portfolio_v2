@@ -5,6 +5,7 @@ import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { MagicText } from "@/components/ui/magic-text";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { aboutPageData } from "@/data/about/page";
+import { cn } from "@/lib/utils";
 
 function parseStatValue(display: string): {
   value: number;
@@ -48,34 +49,55 @@ export function AboutTeamIntroSection() {
         <div className="grid w-full max-w-[1320px] grid-cols-1 items-end gap-4 lg:grid-cols-3">
           {stats.map((stat, index) => {
             const { value, suffix, decimalPlaces } = parseStatValue(stat.value);
+            const valueAtBottom = stat.valuePlacement === "bottom";
+            const indexAtBottom = stat.indexPlacement === "bottom";
+
+            const indexLabel = (
+              <p className="shrink-0 text-right text-base font-headline text-[#222e48]">
+                {stat.index}
+              </p>
+            );
 
             return (
               <ScrollReveal
                 key={stat.id}
-                className={`relative flex flex-col justify-between rounded-3xl p-6 ${stat.heightClass} ${stat.offsetClass ?? ""} max-lg:mt-0`}
+                className={cn(
+                  "relative flex flex-col rounded-3xl p-6 max-lg:mt-0",
+                  stat.heightClass,
+                  stat.offsetClass,
+                  (valueAtBottom || indexAtBottom) && "justify-between",
+                )}
                 style={{ backgroundColor: stat.background }}
                 delay={index * 0.11}
                 duration={0.7}
                 offsetY={36}
               >
-                <div className="flex flex-col gap-3">
-                  <p className="text-[48px] leading-[1.1] font-headline text-black">
+                {!indexAtBottom ? indexLabel : null}
+
+                <div
+                  className={cn(
+                    "flex flex-col gap-3",
+                    valueAtBottom && "mt-auto",
+                  )}
+                >
+                  <p className="font-sans text-[48px] leading-[1.1] font-headline text-black [font-feature-settings:'liga'_off,'clig'_off]">
                     <NumberTicker
                       value={value}
                       suffix={suffix}
                       decimalPlaces={decimalPlaces}
                       delay={index * 0.11 + 0.35}
+                      className="font-sans font-headline tracking-normal"
                     />
                   </p>
                   <p className="text-base leading-[1.35] text-[#13203b]">
                     {stat.label}
                   </p>
                 </div>
-                <p className="text-right text-base font-headline text-[#222e48]">
-                  {stat.index}
-                </p>
+
+                {indexAtBottom ? indexLabel : null}
+
                 {stat.thumbnailSrc ? (
-                  <div className="absolute bottom-6 left-6 h-[76px] w-[182px] overflow-hidden rounded-xl bg-white">
+                  <div className="absolute bottom-6 left-6 h-[83px] w-[182px] overflow-hidden rounded-[12px] bg-white lg:h-[83px] lg:w-[182px]">
                     <Image
                       src={stat.thumbnailSrc}
                       alt=""

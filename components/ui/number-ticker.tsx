@@ -74,7 +74,12 @@ export function NumberTicker({
 
   if (reduceMotion) {
     return (
-      <span className={cn("inline-block tabular-nums tracking-wider text-black", className)}>
+      <span
+        className={cn(
+          "inline-block font-sans font-headline tabular-nums tracking-wider text-black",
+          className,
+        )}
+      >
         {staticText}
         {suffix}
       </span>
@@ -85,7 +90,7 @@ export function NumberTicker({
     <span
       ref={rootRef}
       className={cn(
-        "inline-block tabular-nums tracking-wider text-black",
+        "inline-block font-sans font-headline tabular-nums tracking-wider text-black",
         className,
       )}
     >
