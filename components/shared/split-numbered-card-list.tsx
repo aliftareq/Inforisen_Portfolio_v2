@@ -4,6 +4,12 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
+import {
+  SPLIT_NUMBERED_CARD_HOVER_EASE,
+  splitNumberedCardHoverFill,
+  splitNumberedCardIconHover,
+  splitNumberedCardTextHover,
+} from "@/lib/split-numbered-card-hover";
 import { cn } from "@/lib/utils";
 import type {
   SplitNumberedCardListItem,
@@ -14,7 +20,24 @@ const easeOut = [0.22, 1, 0.36, 1] as const;
 const STAGGER_S = 0.11;
 const REVEAL_DURATION_S = 0.65;
 
-function ListRowIcon({ icon }: { icon: ReactNode | string }) {
+const railLineMotion = cn(
+  "motion-safe:transition-[width,background-color] motion-safe:duration-[420ms]",
+  SPLIT_NUMBERED_CARD_HOVER_EASE,
+  "motion-reduce:transition-none",
+);
+
+function ListRowIcon({
+  icon,
+  motionEnabled,
+}: {
+  icon: ReactNode | string;
+  motionEnabled: boolean;
+}) {
+  const iconClass = cn(
+    motionEnabled ? splitNumberedCardIconHover() : "size-5 max-w-none",
+    motionEnabled && "motion-safe:delay-[120ms]",
+  );
+
   if (typeof icon === "string") {
     return (
       <Image
@@ -22,13 +45,13 @@ function ListRowIcon({ icon }: { icon: ReactNode | string }) {
         alt=""
         width={20}
         height={20}
-        className="size-5 max-w-none"
+        className={iconClass}
         aria-hidden
       />
     );
   }
 
-  return <>{icon}</>;
+  return <span className={iconClass}>{icon}</span>;
 }
 
 type SplitNumberedCardListRowProps = {
@@ -45,8 +68,6 @@ function SplitNumberedCardListRow({
   reduceMotion,
 }: SplitNumberedCardListRowProps) {
   const motionEnabled = !reduceMotion;
-  const hoverMotion =
-    "transition-[transform,box-shadow,background-color,gap,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
   return (
     <motion.li
@@ -62,89 +83,114 @@ function SplitNumberedCardListRow({
     >
       <div
         className={cn(
-          "group/row flex items-center outline-none",
+          "group/row flex items-stretch outline-none",
           splitGapClassName,
         )}
         tabIndex={0}
       >
-        <div
-          className={cn(
-            "relative h-[210px] w-9 shrink-0",
-            hoverMotion,
-            motionEnabled && "group-hover/row:-translate-y-1 group-focus-within/row:-translate-y-1",
-          )}
-        >
-          <span
-            className="absolute inset-0 rounded-[100px] bg-white"
-            aria-hidden
-          />
-          <div className="absolute top-1/2 left-1/2 flex h-[180px] w-[19px] -translate-x-1/2 -translate-y-1/2 flex-col items-start justify-between">
-            <span className="text-sm font-medium leading-[1.25] text-[#202020]">
-              {item.number}
-            </span>
-            <div
-              className={cn(
-                "flex w-full flex-col gap-[3px]",
-                hoverMotion,
-                motionEnabled &&
-                  "group-hover/row:gap-1 group-focus-within/row:gap-1",
-              )}
-            >
+        <div className="relative w-9 shrink-0 self-stretch min-h-[210px] overflow-hidden rounded-[100px] lg:h-[210px]">
+          <span className="absolute inset-0 bg-white" aria-hidden />
+          {motionEnabled ? (
+            <span
+              className={cn(splitNumberedCardHoverFill(), "rounded-[100px]")}
+              aria-hidden
+            />
+          ) : null}
+          <div className="relative z-10 flex h-full min-h-[210px] items-center justify-center lg:min-h-0 lg:h-[210px]">
+            <div className="flex h-[180px] w-[19px] flex-col items-start justify-between">
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full bg-[#202020]",
-                  hoverMotion,
+                  "text-sm font-medium leading-[1.25] text-[#202020]",
                   motionEnabled &&
-                    "group-hover/row:w-[21px] group-focus-within/row:w-[21px]",
+                    cn(
+                      splitNumberedCardTextHover("motion-safe:delay-[60ms]"),
+                      "group-hover/row:text-white group-focus-within/row:text-white",
+                    ),
                 )}
-              />
-              <span
-                className={cn(
-                  "h-0.5 w-full rounded-full bg-[#202020]",
-                  hoverMotion,
-                  motionEnabled &&
-                    "group-hover/row:w-[21px] group-focus-within/row:w-[21px]",
-                )}
-              />
-              <span
-                className={cn(
-                  "h-0.5 w-full rounded-full bg-[#dedede]",
-                  hoverMotion,
-                  motionEnabled &&
-                    "group-hover/row:w-[21px] group-focus-within/row:w-[21px]",
-                )}
-              />
+              >
+                {item.number}
+              </span>
+              <div className="flex w-full flex-col gap-[3px]" aria-hidden>
+                <span
+                  className={cn(
+                    "h-0.5 w-full rounded-full bg-[#202020]",
+                    motionEnabled && railLineMotion,
+                    motionEnabled &&
+                      "group-hover/row:w-[21px] group-hover/row:bg-white group-focus-within/row:w-[21px] group-focus-within/row:bg-white",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "h-0.5 w-full rounded-full bg-[#202020]",
+                    motionEnabled && railLineMotion,
+                    motionEnabled &&
+                      "group-hover/row:w-[21px] group-hover/row:bg-white group-focus-within/row:w-[21px] group-focus-within/row:bg-white",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "h-0.5 w-full rounded-full bg-[#dedede]",
+                    motionEnabled && railLineMotion,
+                    motionEnabled &&
+                      "group-hover/row:w-[21px] group-hover/row:bg-white/50 group-focus-within/row:w-[21px] group-focus-within/row:bg-white/50",
+                  )}
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        <div
-          className={cn(
-            "flex h-[210px] min-w-0 flex-1 flex-col items-start justify-between rounded-2xl bg-white p-5",
-            hoverMotion,
-            motionEnabled &&
-              "group-hover/row:-translate-y-1.5 group-hover/row:shadow-[0_8px_24px_rgba(0,0,0,0.06)] group-focus-within/row:-translate-y-1.5 group-focus-within/row:shadow-[0_8px_24px_rgba(0,0,0,0.06)]",
-          )}
-        >
-          <div
-            className={cn(
-              "flex size-9 shrink-0 items-start rounded-[9px] bg-[#f2f2f2] p-[8.182px]",
-              hoverMotion,
-              motionEnabled &&
-                "group-hover/row:scale-105 group-focus-within/row:scale-105",
-            )}
-          >
-            <ListRowIcon icon={item.icon} />
+        <article className="relative min-h-[210px] min-w-0 flex-1 overflow-hidden rounded-2xl bg-white lg:h-[210px]">
+          {motionEnabled ? (
+            <span
+              className={cn(
+                splitNumberedCardHoverFill("motion-safe:delay-[90ms]"),
+                "rounded-2xl",
+              )}
+              aria-hidden
+            />
+          ) : null}
+          <div className="relative z-10 flex min-h-[210px] flex-col items-start justify-between gap-4 p-5 lg:h-[210px] lg:gap-0">
+            <div
+              className={cn(
+                "flex size-9 shrink-0 items-start rounded-[9px] bg-[#f2f2f2] p-[8.182px]",
+                motionEnabled &&
+                  cn(
+                    splitNumberedCardTextHover("motion-safe:delay-[100ms]"),
+                    "group-hover/row:bg-white/15 group-focus-within/row:bg-white/15",
+                  ),
+              )}
+            >
+              <ListRowIcon icon={item.icon} motionEnabled={motionEnabled} />
+            </div>
+            <div className="flex w-full flex-col gap-2">
+              <h3
+                className={cn(
+                  "text-lg font-medium leading-[1.35] text-[#222e48] lg:text-xl",
+                  motionEnabled &&
+                    cn(
+                      splitNumberedCardTextHover("motion-safe:delay-[130ms]"),
+                      "group-hover/row:text-white group-focus-within/row:text-white",
+                    ),
+                )}
+              >
+                {item.title}
+              </h3>
+              <p
+                className={cn(
+                  "text-sm font-normal leading-[1.35] text-[#404a60] lg:text-base lg:leading-[1.3]",
+                  motionEnabled &&
+                    cn(
+                      splitNumberedCardTextHover("motion-safe:delay-[150ms]"),
+                      "group-hover/row:text-white/85 group-focus-within/row:text-white/85",
+                    ),
+                )}
+              >
+                {item.description}
+              </p>
+            </div>
           </div>
-          <div className="flex w-full flex-col gap-2.5">
-            <h3 className="text-xl font-medium leading-[1.35] text-[#222e48]">
-              {item.title}
-            </h3>
-            <p className="text-base font-normal leading-[1.3] text-[#404a60]">
-              {item.description}
-            </p>
-          </div>
-        </div>
+        </article>
       </div>
     </motion.li>
   );

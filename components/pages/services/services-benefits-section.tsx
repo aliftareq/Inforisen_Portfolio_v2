@@ -49,26 +49,28 @@ export function ServicesBenefitsSection() {
               <article
                 key={card.title}
                 className={cn(
-                  "flex min-h-[340px] flex-col items-center justify-center rounded-3xl p-8 text-center",
-                  card.variant === "gradient"
-                    ? "text-white [background:linear-gradient(180deg,#033064_8.35%,#7cbbff_81.14%)]"
-                    : "border border-[#e6f1ff] bg-[#f4f8ff] text-black",
+                  "group relative min-h-[340px] overflow-hidden rounded-3xl border border-[#e6f1ff] bg-[#f4f8ff]",
+                  "transition-[border-color] duration-500 ease-out group-hover:border-transparent",
                 )}
               >
-                <BenefitCardIcon src={card.iconSrc} className="mb-6" />
-                <h3 className="mb-3 text-2xl font-[510] leading-[1.25]">
-                  {card.title}
-                </h3>
-                <p
+                <span
+                  aria-hidden
                   className={cn(
-                    "max-w-[492px] text-base leading-[1.35]",
-                    card.variant === "gradient"
-                      ? "text-white"
-                      : "text-[#343e56]",
+                    "pointer-events-none absolute inset-0 origin-top scale-y-0",
+                    "[background:linear-gradient(180deg,#033064_8.35%,#7cbbff_81.14%)]",
+                    "transition-transform duration-500 ease-out will-change-transform",
+                    "group-hover:scale-y-100 motion-reduce:transition-none motion-reduce:group-hover:scale-y-100",
                   )}
-                >
-                  {card.description}
-                </p>
+                />
+                <div className="relative z-10 flex min-h-[340px] flex-col items-center justify-center p-8 text-center">
+                  <BenefitCardIcon src={card.iconSrc} className="mb-6" />
+                  <h3 className="mb-3 text-2xl font-[510] leading-[1.25] text-black transition-colors duration-500 ease-out group-hover:text-white">
+                    {card.title}
+                  </h3>
+                  <p className="max-w-[492px] text-base leading-[1.35] text-[#343e56] transition-colors duration-500 ease-out group-hover:text-white">
+                    {card.description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
