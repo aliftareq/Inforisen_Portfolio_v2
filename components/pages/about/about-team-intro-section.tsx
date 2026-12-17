@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
-import { MagicText } from "@/components/ui/magic-text";
+import { TextAnimate } from "@/components/ui/text-animate";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { aboutPageData } from "@/data/about/page";
 import { cn } from "@/lib/utils";
@@ -37,10 +37,11 @@ export function AboutTeamIntroSection() {
     <section className="w-full bg-white py-16 lg:py-[100px]">
       <div className="info_container flex flex-col items-center gap-12 lg:gap-[48px]">
         <div className="flex max-w-[1011px] flex-col items-center gap-[34px] text-center">
-          <MagicText
-            primary={statementPrimary}
-            secondary={statementSecondary}
-          />
+          <p className="text-center font-sans text-[clamp(1.5rem,3vw,34px)] leading-[1.3] font-headline text-black">
+            <TextAnimate effect="highlight" by="word" duration={3.2} delay={0.15}>
+              {`${statementPrimary}${statementSecondary}`}
+            </TextAnimate>
+          </p>
           <ScrollReveal delay={0.12} duration={0.75} offsetY={20}>
             <SplitCtaButton href={cta.href} label={cta.label} />
           </ScrollReveal>

@@ -30,9 +30,7 @@ export function ServicesWhyChooseSection() {
                 <span className="text-sm font-headline text-[#4f586d]">
                   {header.index}
                 </span>
-                <span className="text-base font-headline text-brand">
-                  {header.title}
-                </span>
+                <span className="section-meta-title">{header.title}</span>
               </div>
             </div>
           </div>

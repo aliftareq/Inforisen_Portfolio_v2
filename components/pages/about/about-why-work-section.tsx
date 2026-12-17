@@ -27,9 +27,7 @@ export function AboutWhyWorkSection() {
               <span className="text-sm font-headline text-[#4f586d]">
                 {header.index}
               </span>
-              <span className="text-base font-headline text-brand">
-                {header.title}
-              </span>
+              <span className="section-meta-title">{header.title}</span>
             </div>
           </div>
         </div>
@@ -37,7 +35,7 @@ export function AboutWhyWorkSection() {
         <div className="flex flex-col gap-12 lg:gap-[34px]">
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="flex max-w-[556px] flex-col gap-6">
-              <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-black">
+              <h2 className="font-sans text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-black">
                 {headline}
               </h2>
               <p className="text-base leading-[1.35] text-[#222e48]">

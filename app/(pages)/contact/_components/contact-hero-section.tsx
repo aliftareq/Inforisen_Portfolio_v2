@@ -79,11 +79,9 @@ export function ContactHeroSection() {
           <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:justify-between lg:gap-12">
             <div className="flex min-w-0 flex-1 flex-col justify-between gap-10 lg:max-w-[554px]">
               <div className="flex flex-col gap-8 lg:gap-12">
-                <h2 className="max-w-[391px] text-[clamp(1.75rem,4vw,38px)] font-[590] leading-[1.3] text-[#222e48]">
+                <h2 className="max-w-[391px] font-sans text-[clamp(1.75rem,4vw,38px)] font-headline leading-[1.3] text-[#222e48]">
                   {card.title.plain}{" "}
-                  <span className="font-headline text-brand">
-                    {card.title.accent}
-                  </span>
+                  <span className="heading-script-accent">{card.title.accent}</span>
                 </h2>
                 <ul className="flex flex-col gap-4">
                   {card.highlights.map((item) => (

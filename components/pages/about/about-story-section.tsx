@@ -34,15 +34,13 @@ export function AboutStorySection() {
                 <span className="text-sm font-headline text-[#4f586d]">
                   {header.index}
                 </span>
-                <span className="text-base font-headline text-brand">
-                  {header.title}
-                </span>
+                <span className="section-meta-title">{header.title}</span>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-start">
-            <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-black">
+            <h2 className="font-sans text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-black">
               {headline.lineOne}
               <br />
               <HeadingScriptAccent>

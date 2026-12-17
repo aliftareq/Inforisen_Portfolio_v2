@@ -57,9 +57,9 @@ export const brandData: BrandData = {
     groupTopPx: 0,
     cardWidthPx: 144,
     cardGapPx: 8,
-    leftMaskPx: 189,
-    /** −40 vs top: matches row-bottom stagger so fade does not swallow an extra cell */
-    leftMaskPxBottom: 149,
+    leftMaskPx: 0,
+    leftMaskPxBottom: 0,
+    /** Match `rightFadeWidthPx` — brand-section uses one symmetric edge fade on both sides */
     leftFadeWidthPx: 464,
     rightFadeWidthPx: 464,
   },
@@ -73,8 +73,8 @@ export const brandData: BrandData = {
       topInGroupPx: 0,
       /** 26086:32045 — net clip x = group(-191) + 0 */
       leftInGroupPx: 0,
-      /** 2 hidden: 3rd cell peeks in fade, 4th+ full (Figma 32045) */
-      skipLeadingLogos: 2,
+      /** 1 partial off-canvas; rest read at full opacity with narrow left fade */
+      skipLeadingLogos: 1,
       visibleLogoCount: 8,
       logoIds: [...rowPattern],
     },
@@ -83,7 +83,7 @@ export const brandData: BrandData = {
       topInGroupPx: 92,
       /** 26086:31910 — net clip x = group(-191) + 40 = -151 */
       leftInGroupPx: 40,
-      skipLeadingLogos: 2,
+      skipLeadingLogos: 1,
       visibleLogoCount: 7,
       logoIds: [...rowPattern],
     },

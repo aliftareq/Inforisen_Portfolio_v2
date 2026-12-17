@@ -39,14 +39,12 @@ export function AboutMissionSection() {
                     <span className="text-sm font-headline text-white">
                       {header.index}
                     </span>
-                    <span className="text-base font-headline text-[#1687ff]">
-                      {header.title}
-                    </span>
+                    <span className="section-meta-title">{header.title}</span>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-[18px]">
-                  <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-white">
+                  <h2 className="font-sans text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-white">
                     {headline.prefix}
                     <HeadingScriptAccent>
                 {headline.accent}

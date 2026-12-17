@@ -131,35 +131,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   font-family: var(--font-outfit), sans-serif;
   font-size: var(--built-split-cta-label-text);
   font-weight: 500;
   line-height: var(--built-split-cta-label-leading);
   white-space: nowrap;
-}
-
-.built-split-cta__label-text .roll-label {
-  display: block;
-  height: 1.5em;
-  overflow: hidden;
-  line-height: 1.5;
-}
-
-.built-split-cta__label-text .roll-label-line {
-  height: 1.5em;
-  line-height: 1.5em;
-}
-
-.built-split-cta__label-text .roll-label-line--accent {
-  color: inherit;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .built-split-cta:hover .roll-label-track,
-  .built-split-cta:focus-visible .roll-label-track {
-    transform: translateY(-50%);
-  }
 }
 
 @media (max-width: 639px) {

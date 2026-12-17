@@ -164,13 +164,7 @@ function SectionMetaRowStatic({
           >
             {header.index}
           </span>
-          <span
-            id={titleId}
-            className={cn(
-              "text-base leading-[1.35] font-headline",
-              titleClassName,
-            )}
-          >
+          <span id={titleId} className={cn("section-meta-title", titleClassName)}>
             {header.title}
           </span>
         </div>
@@ -339,13 +333,7 @@ export function SectionMetaRow({
           >
             {header.index}
           </span>
-          <span
-            id={titleId}
-            className={cn(
-              "text-base leading-[1.35] font-headline",
-              titleClassName,
-            )}
-          >
+          <span id={titleId} className={cn("section-meta-title", titleClassName)}>
             {header.title}
           </span>
         </div>

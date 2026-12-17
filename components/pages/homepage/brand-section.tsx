@@ -15,11 +15,12 @@ export function BrandSection({
   const { heading, logos, layout, rows, marquee } = brandData;
 
   const stripWidthPx = 1320;
-  const leftMaskPercent = (layout.leftMaskPx / stripWidthPx) * 100;
-  const leftMaskBottomPercent =
-    (layout.leftMaskPxBottom / stripWidthPx) * 100;
-  const fadeWidthPercent = (layout.leftFadeWidthPx / stripWidthPx) * 100;
-  const rowSplitTopPx = rows.find((r) => r.id === "row-bottom")?.topInGroupPx ?? 92;
+  /** Single width for both edges — keep left/right overlay math identical */
+  const edgeFadeWidthPx = layout.rightFadeWidthPx;
+  const edgeFadeWidthPercent = (edgeFadeWidthPx / stripWidthPx) * 100;
+  const edgeFadeStyle = { width: `${edgeFadeWidthPercent}%` };
+  const edgeFadeBase =
+    "pointer-events-none absolute top-0 z-20 h-full from-white from-[8%] to-transparent";
 
   return (
     <section
@@ -57,42 +58,14 @@ export function BrandSection({
             />
           ))}
 
-          {/* Left masks — top row (Figma); bottom band shifted left for staggered row */}
           <div
-            className="pointer-events-none absolute top-0 left-0 z-20 h-[92px] bg-white"
-            style={{ width: `${leftMaskPercent}%` }}
+            className={cn(edgeFadeBase, "left-0 bg-gradient-to-r")}
+            style={edgeFadeStyle}
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute left-0 z-20 bg-white"
-            style={{
-              top: rowSplitTopPx,
-              height: 176 - rowSplitTopPx,
-              width: `${leftMaskBottomPercent}%`,
-            }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute top-0 z-20 h-[92px] bg-gradient-to-r from-white from-[8%] to-transparent"
-            style={{
-              left: `${leftMaskPercent}%`,
-              width: `${fadeWidthPercent}%`,
-            }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute z-20 bg-gradient-to-r from-white from-[8%] to-transparent"
-            style={{
-              top: rowSplitTopPx,
-              height: 176 - rowSplitTopPx,
-              left: `${leftMaskBottomPercent}%`,
-              width: `${fadeWidthPercent}%`,
-            }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute top-0 right-0 z-20 h-[176px] bg-gradient-to-l from-white from-[8%] to-transparent"
-            style={{ width: `${fadeWidthPercent}%` }}
+            className={cn(edgeFadeBase, "right-0 bg-gradient-to-l")}
+            style={edgeFadeStyle}
             aria-hidden
           />
         </div>

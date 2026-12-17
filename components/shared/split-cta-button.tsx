@@ -1,14 +1,16 @@
+"use client";
+
 import { LinkTo } from "@/components/shared/link-to";
-import { RollLabel } from "@/components/shared/roll-label";
+import { SplitCtaLabelText } from "@/components/shared/split-cta-label-text";
 import { SplitCtaArrowIcon } from "@/components/shared/split-cta-arrow-icon";
 import {
   splitCtaPresets,
   type SplitCtaVariant,
 } from "@/lib/split-cta-presets";
 import { cn } from "@/lib/utils";
+import { useCallback, useReducer, useState } from "react";
 
 import "@/styles/built-split-cta.css";
-import "@/styles/roll-label.css";
 
 type SplitCtaSize = "md" | "sm";
 
@@ -37,7 +39,7 @@ function splitCtaShellClassName(
   className?: string,
 ) {
   return cn(
-    "built-split-cta roll-label-trigger group relative inline-block shrink-0 leading-none",
+    "built-split-cta group relative inline-block shrink-0 leading-none",
     variant === "white" && "built-split-cta--white",
     variant === "blur" && "built-split-cta--blur",
     size === "sm" && "built-split-cta--sm",
@@ -46,14 +48,34 @@ function splitCtaShellClassName(
   );
 }
 
+function useSplitCtaLabelRoll() {
+  const [rolling, setRolling] = useState(false);
+  const [rollKey, bumpRollKey] = useReducer((n: number) => n + 1, 0);
+
+  const activateRoll = useCallback(() => {
+    setRolling(true);
+    bumpRollKey();
+  }, []);
+
+  const deactivateRoll = useCallback(() => {
+    setRolling(false);
+  }, []);
+
+  return { rolling, rollKey, activateRoll, deactivateRoll };
+}
+
 function SplitCtaContent({
   label,
   variant,
   labelClassName,
+  rolling,
+  rollKey,
 }: {
   label: string;
   variant: SplitCtaVariant;
   labelClassName: string;
+  rolling: boolean;
+  rollKey: number;
 }) {
   return (
     <span className="built-split-cta__canvas">
@@ -75,7 +97,11 @@ function SplitCtaContent({
           className={cn("built-split-cta__label-text", labelClassName)}
           aria-hidden
         >
-          <RollLabel>{label}</RollLabel>
+          <SplitCtaLabelText
+            label={label}
+            rolling={rolling}
+            rollKey={rollKey}
+          />
         </span>
       </span>
     </span>
@@ -94,6 +120,7 @@ export function SplitCtaButton({
   "aria-hidden": ariaHidden,
 }: SplitCtaButtonProps) {
   const labelClassName = labelClassNameProp ?? splitCtaPresets[variant].labelClassName;
+  const { rolling, rollKey, activateRoll, deactivateRoll } = useSplitCtaLabelRoll();
 
   return (
     <LinkTo
@@ -102,8 +129,18 @@ export function SplitCtaButton({
       aria-hidden={ariaHidden}
       aria-label={label}
       className={splitCtaShellClassName(variant, size, className)}
+      onMouseEnter={activateRoll}
+      onMouseLeave={deactivateRoll}
+      onFocus={activateRoll}
+      onBlur={deactivateRoll}
     >
-      <SplitCtaContent label={label} variant={variant} labelClassName={labelClassName} />
+      <SplitCtaContent
+        label={label}
+        variant={variant}
+        labelClassName={labelClassName}
+        rolling={rolling}
+        rollKey={rollKey}
+      />
     </LinkTo>
   );
 }
@@ -119,6 +156,7 @@ export function SplitCtaSubmitButton({
   "aria-hidden": ariaHidden,
 }: SplitCtaSubmitButtonProps) {
   const labelClassName = labelClassNameProp ?? splitCtaPresets[variant].labelClassName;
+  const { rolling, rollKey, activateRoll, deactivateRoll } = useSplitCtaLabelRoll();
 
   return (
     <button
@@ -127,8 +165,18 @@ export function SplitCtaSubmitButton({
       aria-hidden={ariaHidden}
       aria-label={label}
       className={splitCtaShellClassName(variant, size, className)}
+      onMouseEnter={activateRoll}
+      onMouseLeave={deactivateRoll}
+      onFocus={activateRoll}
+      onBlur={deactivateRoll}
     >
-      <SplitCtaContent label={label} variant={variant} labelClassName={labelClassName} />
+      <SplitCtaContent
+        label={label}
+        variant={variant}
+        labelClassName={labelClassName}
+        rolling={rolling}
+        rollKey={rollKey}
+      />
     </button>
   );
 }

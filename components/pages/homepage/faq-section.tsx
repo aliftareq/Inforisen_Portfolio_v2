@@ -31,7 +31,7 @@ export function FaqSection({ className }: FaqSectionProps) {
           />
 
           <div className="flex w-full min-w-0 flex-col items-start justify-between gap-8 lg:flex-row lg:gap-10">
-            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black lg:whitespace-nowrap">
+            <h2 className="font-sans text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black lg:whitespace-nowrap">
               {headline.lineOne}
               <br />
               <HeadingScriptAccent>

@@ -69,6 +69,12 @@
   --radius-4xl: calc(var(--radius) * 2.6);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-text-caret: text-caret 1s step-end infinite;
+  @keyframes text-caret {
+    50% {
+      opacity: 0;
+    }
+  }
   @keyframes marquee {
   from {
     transform: translateX(0);
@@ -173,6 +179,15 @@
     @apply font-sans;
     overflow-x: clip;
   }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: inherit;
+    font-synthesis: none;
+  }
 }
 
 @layer components {
@@ -218,11 +233,37 @@
     color: #000;
   }
 
+  /* Figma SF Pro medium (510) — pairs with Tailwind `font-headline` weight token */
+  .font-headline {
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-headline);
+    font-style: normal;
+    font-synthesis: none;
+    font-feature-settings:
+      "liga" off,
+      "clig" off;
+  }
+
   /* Section heading Playball line — single token (family, regular weight, brand) */
   .heading-script-accent {
     font-family: var(--font-script);
     font-weight: 400;
     font-style: normal;
+    color: var(--color-brand);
+    font-synthesis: none;
+    font-feature-settings:
+      "liga" off,
+      "clig" off;
+  }
+
+  /* Meta hashtag title (#Support & Clarity) — Playball regular at 16px, not SF 510 */
+  .section-meta-title {
+    font-family: var(--font-script);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.35;
+    font-style: normal;
+    font-synthesis: none;
     color: var(--color-brand);
     font-feature-settings:
       "liga" off,
