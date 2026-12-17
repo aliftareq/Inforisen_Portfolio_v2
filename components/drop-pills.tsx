@@ -576,7 +576,7 @@ export function DropPills({ pills, active }: { pills: DropPill[]; active: boolea
           onPointerUp={up}
           onPointerCancel={up}
           onLostPointerCapture={up}
-          className="pointer-events-auto absolute left-0 top-0 inline-flex h-[54px] cursor-grab touch-none select-none items-center whitespace-nowrap rounded-full bg-white/80 px-[26px] text-lg font-medium leading-[1.3] text-[#13203b] opacity-0 shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] will-change-transform active:cursor-grabbing"
+          className="hero-drop-pill pointer-events-auto absolute left-0 top-0 inline-flex h-[54px] cursor-grab touch-none select-none items-center whitespace-nowrap rounded-full bg-white/80 px-[26px] text-lg font-medium leading-[1.3] text-[#13203b] opacity-0 shadow-[0px_0.9px_1px_rgba(101,76,255,0.04)] will-change-transform active:cursor-grabbing"
         >
           {p.label}
         </button>

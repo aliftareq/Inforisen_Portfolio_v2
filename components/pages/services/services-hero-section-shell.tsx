@@ -36,7 +36,7 @@ export function ServicesHeroSectionShell({
   return (
     <section
       ref={sectionRef}
-      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] max-lg:overflow-hidden"
+      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] max-lg:h-[100dvh] max-lg:max-h-[100dvh] max-lg:overflow-hidden"
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 
@@ -52,7 +52,7 @@ export function ServicesHeroSectionShell({
 
       <ServicesHeroContentReveal
         active={inView}
-        className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 px-4 pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] sm:pt-[153px]"
+        className="services-hero-content pointer-events-none relative z-10 mx-auto flex w-full max-w-[812px] flex-col items-center gap-12 px-4 pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] lg:pt-[153px]"
       >
         <div className="flex w-full flex-col items-center gap-[18px]">
           <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">
