@@ -51,7 +51,7 @@ export function CareersBenefitsSection({ data }: CareersBenefitsSectionProps) {
               className="max-sm:flex-wrap max-sm:gap-y-2"
             />
             <div className="flex w-full min-w-0 flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-start lg:gap-10">
-              <h2 className="min-w-0 max-w-[700px] text-[clamp(1.75rem,4.5vw,48px)] leading-[1.1] font-[510]">
+              <h2 className="min-w-0 max-w-[700px] text-[clamp(1.75rem,4.5vw,48px)] leading-[1.1] font-headline">
                 <span className="block text-white">{headline.lineOne}</span>
                 <HeadingScriptAccent className="mt-0 block">
                   {headline.accent}

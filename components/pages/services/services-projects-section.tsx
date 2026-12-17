@@ -34,10 +34,11 @@ export function ServicesProjectsSection() {
             />
 
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:gap-10">
-              <h2 className="max-w-[508px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold">
-                {headline.lineOne}
-                <br />
-                <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
+              <h2 className="max-w-[508px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline">
+                <span className="block whitespace-nowrap">{headline.lineOne}</span>
+                <HeadingScriptAccent className="block">
+                  {headline.accent}
+                </HeadingScriptAccent>
               </h2>
               <p className="max-w-[556px] text-base leading-[1.35] text-white">
                 {description}
@@ -63,7 +64,7 @@ export function ServicesProjectsSection() {
 
                 <div className="flex min-h-[200px] flex-1 flex-col justify-between lg:h-[390px] lg:min-h-[390px] lg:max-w-[540px] lg:py-0">
                   <div className="flex flex-col gap-[18px] lg:pt-3">
-                    <h3 className="text-[clamp(1.75rem,3vw,40px)] leading-[1.2] font-semibold">
+                    <h3 className="text-[clamp(1.75rem,3vw,40px)] leading-[1.2] font-headline">
                       {project.title}
                     </h3>
                     <p className="max-w-[433px] text-base leading-[1.5] text-white">

@@ -46,7 +46,7 @@ export function AboutMissionSection() {
                 </div>
 
                 <div className="flex flex-col gap-[18px]">
-                  <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-[510] text-white">
+                  <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-white">
                     {headline.prefix}
                     <HeadingScriptAccent>
                 {headline.accent}

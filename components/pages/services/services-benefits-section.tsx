@@ -29,10 +29,11 @@ export function ServicesBenefitsSection() {
             />
 
             <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <h2 className="max-w-[627px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold text-black">
-                {headline.lineOne}
-                <br />
-                <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
+              <h2 className="max-w-[627px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black">
+                <span className="block whitespace-nowrap">{headline.lineOne}</span>
+                <HeadingScriptAccent className="block">
+                  {headline.accent}
+                </HeadingScriptAccent>
               </h2>
               <div className="flex max-w-[556px] flex-col gap-6">
                 <p className="text-base leading-[1.35] text-[#222e48]">

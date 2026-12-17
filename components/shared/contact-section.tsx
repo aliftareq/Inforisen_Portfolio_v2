@@ -35,7 +35,7 @@ export function ContactSection({ className }: ContactSectionProps) {
           <div className="flex flex-col gap-7">
             <h2
               id="contact-section-title"
-              className="text-[clamp(2.25rem,5vw,58px)] leading-[1.25] font-semibold text-white"
+              className="text-[clamp(2.25rem,5vw,58px)] leading-[1.25] font-headline text-white"
             >
               {headline.prefix}
               <span className="font-normal">{headline.mid}</span>

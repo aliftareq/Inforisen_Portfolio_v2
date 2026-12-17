@@ -38,10 +38,11 @@ export function ServicesWhyChooseSection() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:gap-10">
-            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold text-black">
-              {headline.lineOne}
-              <br />
-              <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
+            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black">
+              <span className="block whitespace-nowrap">{headline.lineOne}</span>
+              <HeadingScriptAccent className="block">
+                {headline.accent}
+              </HeadingScriptAccent>
             </h2>
             <p className="max-w-[556px] text-base leading-[1.5] text-[#222e48]">
               {description}

@@ -215,6 +215,11 @@
     color: #000;
   }
 
+  /* Section h2/h3 sans headline — Figma SF Pro weight 510 (not CSS 600 semibold) */
+  .font-headline {
+    font-weight: 510;
+  }
+
   /* Section heading Playball line — single token (family, regular weight, brand) */
   .heading-script-accent {
     font-family: var(--font-script);

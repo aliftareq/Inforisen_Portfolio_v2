@@ -29,7 +29,7 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
             titleId="testimonials-title"
           />
 
-          <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold text-black">
+          <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black">
             {headline.lineOne}
             <br />
             <span>

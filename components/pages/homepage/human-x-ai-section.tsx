@@ -32,7 +32,7 @@ export function HumanXAiSection({ className }: HumanXAiSectionProps) {
           />
 
           <div className="flex w-full min-w-0 flex-col items-start justify-between gap-8 lg:flex-row lg:gap-10">
-            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.15] font-[510] text-black">
+            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.15] font-headline text-black">
               {headline.lineOne}
               <br />
               <HeadingScriptAccent>

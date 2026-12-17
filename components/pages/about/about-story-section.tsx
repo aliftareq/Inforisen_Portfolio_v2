@@ -42,7 +42,7 @@ export function AboutStorySection() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-start">
-            <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-[510] text-black">
+            <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-black">
               {headline.lineOne}
               <br />
               <HeadingScriptAccent>

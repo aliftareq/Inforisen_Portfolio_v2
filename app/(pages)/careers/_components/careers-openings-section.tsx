@@ -55,7 +55,7 @@ export function CareersOpeningsSection({ data }: CareersOpeningsSectionProps) {
             className="max-sm:flex-wrap max-sm:gap-y-2"
           />
           <div className="flex flex-col items-start justify-between gap-5 sm:gap-6 lg:flex-row lg:items-start">
-            <h2 className="min-w-0 shrink-0 text-[clamp(1.75rem,5.5vw,48px)] leading-[1.1] font-[510] text-black lg:whitespace-nowrap">
+            <h2 className="min-w-0 shrink-0 text-[clamp(1.75rem,5.5vw,48px)] leading-[1.1] font-headline text-black lg:whitespace-nowrap">
               <span className="block">{headline.lineOne}</span>
               <HeadingScriptAccent className="block">
                 {headline.accent}
