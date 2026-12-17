@@ -136,7 +136,7 @@ export function HeroSection({ className }: HeroSectionProps) {
                         </div>
                       </div>
                     </div>
-                    <p className="w-full text-center text-base leading-[1.35] font-[510] text-white">
+                    <p className="w-full text-center text-base leading-[1.35] font-headline text-white">
                       {description}
                     </p>
                   </div>

@@ -64,7 +64,7 @@ export function ContactSection({ className }: ContactSectionProps) {
                     className="size-6"
                   />
                 </span>
-                <span className="text-base leading-[1.35] font-[510] capitalize text-white">
+                <span className="text-base leading-[1.35] font-headline capitalize text-white">
                   {item.label}
                 </span>
               </li>
@@ -88,7 +88,7 @@ export function ContactSection({ className }: ContactSectionProps) {
                 <p className="text-xl leading-[1.5] font-medium text-black">
                   {person.name}
                 </p>
-                <p className="text-base leading-[1.35] font-[510] text-[#4f586d]">
+                <p className="text-base leading-[1.35] font-headline text-[#4f586d]">
                   {person.role}
                 </p>
               </div>
@@ -115,7 +115,7 @@ export function ContactSection({ className }: ContactSectionProps) {
                     height={28}
                     className="size-7 shrink-0"
                   />
-                  <span className="text-lg leading-[1.3] font-[510] text-black">
+                  <span className="text-lg leading-[1.3] font-headline text-black">
                     {person.phone}
                   </span>
                 </LinkTo>

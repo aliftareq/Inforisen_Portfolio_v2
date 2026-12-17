@@ -158,7 +158,7 @@ function SectionMetaRowStatic({
         <div className="flex flex-col items-start gap-1">
           <span
             className={cn(
-              "text-sm leading-[1.35] font-[510]",
+              "text-sm leading-[1.35] font-headline",
               indexClassName,
             )}
           >
@@ -167,7 +167,7 @@ function SectionMetaRowStatic({
           <span
             id={titleId}
             className={cn(
-              "text-base leading-[1.35] font-[510]",
+              "text-base leading-[1.35] font-headline",
               titleClassName,
             )}
           >
@@ -178,7 +178,7 @@ function SectionMetaRowStatic({
       {header.tag ? (
         <p
           className={cn(
-            "shrink-0 text-base leading-[1.35] font-[510] whitespace-nowrap",
+            "shrink-0 text-base leading-[1.35] font-headline whitespace-nowrap",
             tagClassName,
           )}
         >
@@ -333,7 +333,7 @@ export function SectionMetaRow({
         <div className="flex flex-col items-start gap-1">
           <span
             className={cn(
-              "text-sm leading-[1.35] font-[510]",
+              "text-sm leading-[1.35] font-headline",
               indexClassName,
             )}
           >
@@ -342,7 +342,7 @@ export function SectionMetaRow({
           <span
             id={titleId}
             className={cn(
-              "text-base leading-[1.35] font-[510]",
+              "text-base leading-[1.35] font-headline",
               titleClassName,
             )}
           >
@@ -354,7 +354,7 @@ export function SectionMetaRow({
       <motion.p
         ref={rightRef}
         className={cn(
-          "shrink-0 text-base leading-[1.35] font-[510] whitespace-nowrap will-change-transform",
+          "shrink-0 text-base leading-[1.35] font-headline whitespace-nowrap will-change-transform",
           tagClassName,
         )}
         style={{ x: rightX }}

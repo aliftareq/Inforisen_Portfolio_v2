@@ -117,7 +117,7 @@ export function Navbar({
               <LinkTo
                 key={link.href}
                 href={link.href}
-                className="text-[18px] font-[510] leading-[1.3] text-[#202020] transition-opacity hover:opacity-70"
+                className="text-[18px] font-headline leading-[1.3] text-[#202020] transition-opacity hover:opacity-70"
               >
                 {link.label}
               </LinkTo>

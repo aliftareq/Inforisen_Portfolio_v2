@@ -96,7 +96,7 @@ export function ProjectsBackgroundHeading({
       <p
         ref={headingRef}
         className={cn(
-          "absolute top-[clamp(3rem,18vw,141px)] left-1/2 z-0 w-full bg-gradient-to-b from-white/[0.26] to-white/[0.03] bg-clip-text text-center text-[clamp(3.5rem,14vw,178px)] leading-[1.1] font-[510] text-transparent whitespace-nowrap opacity-0 select-none will-change-[transform,opacity,filter] [transform-style:preserve-3d]",
+          "absolute top-[clamp(3rem,18vw,141px)] left-1/2 z-0 w-full bg-gradient-to-b from-white/[0.26] to-white/[0.03] bg-clip-text text-center text-[clamp(3.5rem,14vw,178px)] leading-[1.1] font-headline text-transparent whitespace-nowrap opacity-0 select-none will-change-[transform,opacity,filter] [transform-style:preserve-3d]",
           className,
         )}
       >

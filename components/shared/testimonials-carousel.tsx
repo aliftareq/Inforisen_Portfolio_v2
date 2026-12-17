@@ -62,10 +62,10 @@ export function TestimonialCard({
               className="size-[54px] shrink-0 rounded-full object-cover"
             />
             <div className="flex min-w-0 flex-col gap-1">
-              <p className="text-lg leading-[1.3] font-[510] text-black">
+              <p className="text-lg leading-[1.3] font-headline text-black">
                 {item.name}
               </p>
-              <p className="text-sm leading-[1.35] font-[510] text-[#343e56]">
+              <p className="text-sm leading-[1.35] font-headline text-[#343e56]">
                 {item.role}
               </p>
             </div>
@@ -90,7 +90,7 @@ export function TestimonialCard({
               ))}
             </div>
           </div>
-          <p className="shrink-0 text-base leading-[1.35] font-[510] whitespace-nowrap text-[#343e56]">
+          <p className="shrink-0 text-base leading-[1.35] font-headline whitespace-nowrap text-[#343e56]">
             {item.date}
           </p>
         </div>

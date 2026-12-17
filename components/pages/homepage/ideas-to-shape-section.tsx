@@ -37,7 +37,7 @@ export function IdeasToShapeSection({ className }: IdeasToShapeSectionProps) {
           <div className="relative z-10 flex w-full max-w-[589px] flex-col items-center gap-8 text-center">
             <h2
               id="ideas-to-shape-title"
-              className="flex flex-wrap items-center justify-center gap-2 text-[clamp(2rem,5vw,54px)] leading-[1.1] font-[510] whitespace-nowrap text-black"
+              className="flex flex-wrap items-center justify-center gap-2 text-[clamp(2rem,5vw,54px)] leading-[1.1] font-headline whitespace-nowrap text-black"
             >
               <span>{title.lead}</span>
               <span className="text-brand">{title.accent}</span>

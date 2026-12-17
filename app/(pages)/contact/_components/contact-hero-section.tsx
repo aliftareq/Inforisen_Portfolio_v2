@@ -51,7 +51,7 @@ export function ContactHeroSection() {
       >
         <div className="flex w-full max-w-[850px] flex-col items-center gap-4 sm:gap-5">
           <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">
-            <div className="flex flex-wrap items-center gap-1 text-base font-[510] leading-[1.35]">
+            <div className="flex flex-wrap items-center gap-1 text-base font-headline leading-[1.35]">
               <LinkTo href={breadcrumb.homeHref} className="text-[#888e9c]">
                 Home
               </LinkTo>
@@ -81,7 +81,7 @@ export function ContactHeroSection() {
               <div className="flex flex-col gap-8 lg:gap-12">
                 <h2 className="max-w-[391px] text-[clamp(1.75rem,4vw,38px)] font-[590] leading-[1.3] text-[#222e48]">
                   {card.title.plain}{" "}
-                  <span className="font-[510] text-brand">
+                  <span className="font-headline text-brand">
                     {card.title.accent}
                   </span>
                 </h2>
@@ -96,7 +96,7 @@ export function ContactHeroSection() {
                           height={13}
                         />
                       </span>
-                      <span className="text-base font-[510] capitalize leading-[1.35] text-[#343e56]">
+                      <span className="text-base font-headline capitalize leading-[1.35] text-[#343e56]">
                         {item.label}
                       </span>
                     </li>
@@ -121,7 +121,7 @@ export function ContactHeroSection() {
                     <p className="text-xl font-medium leading-[1.5] text-black">
                       {card.person.name}
                     </p>
-                    <p className="text-base font-[510] leading-[1.35] text-[#4f586d]">
+                    <p className="text-base font-headline leading-[1.35] text-[#4f586d]">
                       {card.person.role}
                     </p>
                   </div>
@@ -148,7 +148,7 @@ export function ContactHeroSection() {
                         height={28}
                         className="size-7 shrink-0"
                       />
-                      <span className="text-lg font-[510] leading-[1.3] text-black">
+                      <span className="text-lg font-headline leading-[1.3] text-black">
                         {card.person.phone}
                       </span>
                     </LinkTo>

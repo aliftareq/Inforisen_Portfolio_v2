@@ -64,7 +64,7 @@ export function ServicesBenefitsSection() {
                 />
                 <div className="relative z-10 flex min-h-[340px] flex-col items-center justify-center p-8 text-center">
                   <BenefitCardIcon src={card.iconSrc} className="mb-6" />
-                  <h3 className="mb-3 text-2xl font-[510] leading-[1.25] text-black transition-colors duration-500 ease-out group-hover:text-white">
+                  <h3 className="mb-3 text-2xl font-headline leading-[1.25] text-black transition-colors duration-500 ease-out group-hover:text-white">
                     {card.title}
                   </h3>
                   <p className="max-w-[492px] text-base leading-[1.35] text-[#343e56] transition-colors duration-500 ease-out group-hover:text-white">

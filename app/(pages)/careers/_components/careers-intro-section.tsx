@@ -54,7 +54,7 @@ function HighlightPill({ item }: { item: CareersHighlight }) {
             className="size-7 sm:size-8"
           />
         </span>
-        <p className="text-base font-[510] leading-[1.3] text-black sm:text-lg">
+        <p className="text-base font-headline leading-[1.3] text-black sm:text-lg">
           {item.label}
         </p>
       </div>

@@ -117,8 +117,8 @@ export function BlogDetailHeroSection({ article }: BlogDetailHeroSectionProps) {
 function MetaItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col items-center gap-1 text-center">
-      <dt className="text-sm font-[510] leading-[1.35]">{label}</dt>
-      <dd className="text-lg font-[510] leading-[1.3]">{value}</dd>
+      <dt className="text-sm font-headline leading-[1.35]">{label}</dt>
+      <dd className="text-lg font-headline leading-[1.3]">{value}</dd>
     </div>
   );
 }

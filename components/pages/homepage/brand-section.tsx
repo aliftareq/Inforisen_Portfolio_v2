@@ -36,7 +36,7 @@ export function BrandSection({
         {showHeading ? (
           <p
             id="brand-section-heading"
-            className="text-center text-base leading-[1.35] font-[510] text-[#0d1201]"
+            className="text-center text-base leading-[1.35] font-headline text-[#0d1201]"
           >
             {heading.prefix}
             <span className="font-semibold text-brand">{heading.highlight}</span>

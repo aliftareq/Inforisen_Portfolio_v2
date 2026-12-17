@@ -46,7 +46,7 @@ export function LegalToolbar({
                   variant: active ? "default" : "outline",
                   size: "lg",
                 }),
-                "h-auto rounded-xl px-6 py-4 text-base font-[510] leading-[1.35]",
+                "h-auto rounded-xl px-6 py-4 text-base font-headline leading-[1.35]",
                 active
                   ? "border-white bg-gradient-to-b from-[#1486ff] to-[#76b8ff] text-white hover:from-[#1486ff] hover:to-[#76b8ff]"
                   : "border-n40 bg-white text-[#5b6477] hover:bg-n20 hover:text-[#5b6477]",
@@ -73,7 +73,7 @@ export function LegalToolbar({
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={searchPlaceholder}
-          className="min-w-0 flex-1 bg-transparent text-base font-[510] leading-[1.35] text-n700 outline-none placeholder:text-[#798090]"
+          className="min-w-0 flex-1 bg-transparent text-base font-headline leading-[1.35] text-n700 outline-none placeholder:text-[#798090]"
         />
         <Button
           type="submit"

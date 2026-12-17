@@ -37,7 +37,7 @@ export function ProjectsScrollHintLabel({
     return (
       <p
         className={cn(
-          "text-center text-sm leading-[1.35] font-[510] text-[#ebecef] uppercase",
+          "text-center text-sm leading-[1.35] font-headline text-[#ebecef] uppercase",
           className,
         )}
       >
@@ -49,7 +49,7 @@ export function ProjectsScrollHintLabel({
   return (
     <p
       className={cn(
-        "flex justify-center text-center text-sm leading-[1.35] font-[510] text-[#ebecef] uppercase",
+        "flex justify-center text-center text-sm leading-[1.35] font-headline text-[#ebecef] uppercase",
         className,
       )}
       style={{ perspective: "480px", transformStyle: "preserve-3d" }}

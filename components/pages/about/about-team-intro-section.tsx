@@ -59,7 +59,7 @@ export function AboutTeamIntroSection() {
                 offsetY={36}
               >
                 <div className="flex flex-col gap-3">
-                  <p className="text-[48px] leading-[1.1] font-[510] text-black">
+                  <p className="text-[48px] leading-[1.1] font-headline text-black">
                     <NumberTicker
                       value={value}
                       suffix={suffix}
@@ -71,7 +71,7 @@ export function AboutTeamIntroSection() {
                     {stat.label}
                   </p>
                 </div>
-                <p className="text-right text-base font-[510] text-[#222e48]">
+                <p className="text-right text-base font-headline text-[#222e48]">
                   {stat.index}
                 </p>
                 {stat.thumbnailSrc ? (

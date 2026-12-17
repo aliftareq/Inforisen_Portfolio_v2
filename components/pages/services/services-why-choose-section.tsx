@@ -27,10 +27,10 @@ export function ServicesWhyChooseSection() {
                 </span>
               </span>
               <div className="flex flex-col items-start gap-1">
-                <span className="text-sm font-[510] text-[#4f586d]">
+                <span className="text-sm font-headline text-[#4f586d]">
                   {header.index}
                 </span>
-                <span className="text-base font-[510] text-brand">
+                <span className="text-base font-headline text-brand">
                   {header.title}
                 </span>
               </div>

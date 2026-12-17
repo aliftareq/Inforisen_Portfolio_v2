@@ -32,7 +32,7 @@
   margin: 0;
   font-family: var(--font-inter), Inter, sans-serif;
   font-size: calc(84 / var(--ls-base) * 100cqw);
-  font-weight: 510;
+  font-weight: var(--font-weight-headline);
   line-height: 1;
   color: #f5f6f7;
   white-space: nowrap;

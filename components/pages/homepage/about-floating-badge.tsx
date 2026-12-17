@@ -18,7 +18,7 @@ export function FloatingBadge({
     <LinkTo
       href={badge.href}
       className={cn(
-        "z-10 rounded-full px-5 py-2 text-sm leading-[1.35] font-[510] text-white whitespace-nowrap shadow-sm transition-opacity hover:opacity-90",
+        "z-10 rounded-full px-5 py-2 text-sm leading-[1.35] font-headline text-white whitespace-nowrap shadow-sm transition-opacity hover:opacity-90",
         className,
       )}
       style={{

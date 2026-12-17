@@ -26,9 +26,9 @@ const STAT_LABEL_SETTLED = "#222e48";
 
 /** Figma 26086:32183 / I26086:32183;25633:3151 */
 const statValueClassName =
-  "font-sans text-[64px] leading-[0.9] font-[510] tracking-[-0.64px]";
+  "font-sans text-[64px] leading-[0.9] font-headline tracking-[-0.64px]";
 const statLabelClassName =
-  "font-sans max-w-[12rem] text-base leading-[1.35] font-[510] text-n700";
+  "font-sans max-w-[12rem] text-base leading-[1.35] font-headline text-n700";
 
 type AboutStatSurfaceRevealProps = {
   stat: AboutStat;

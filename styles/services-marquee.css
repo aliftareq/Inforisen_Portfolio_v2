@@ -17,7 +17,7 @@
 .services-marquee-phrase {
   font-size: clamp(3rem, 8vw, 100px);
   line-height: 1.1;
-  font-weight: 510;
+  font-weight: var(--font-weight-headline);
   white-space: nowrap;
   color: rgba(192, 192, 192, 0.42);
   pointer-events: auto;

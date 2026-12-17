@@ -40,7 +40,7 @@ export function ContactInquiryForm({
     >
       <div className="flex flex-col gap-4">
         <label className="flex flex-col gap-3">
-          <span className="text-lg font-[510] leading-[1.3] text-[#202020]">
+          <span className="text-lg font-headline leading-[1.3] text-[#202020]">
             {form.fullNameLabel}
           </span>
           <span className={fieldShellClassName}>
@@ -57,7 +57,7 @@ export function ContactInquiryForm({
 
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-4">
           <label className="flex min-w-0 flex-1 flex-col gap-3">
-            <span className="text-lg font-[510] leading-[1.3] text-[#202020]">
+            <span className="text-lg font-headline leading-[1.3] text-[#202020]">
               {form.emailLabel}
               <span className="text-brand">*</span>
             </span>
@@ -74,7 +74,7 @@ export function ContactInquiryForm({
             </span>
           </label>
           <label className="flex min-w-0 flex-1 flex-col gap-3">
-            <span className="text-lg font-[510] leading-[1.3] text-[#202020]">
+            <span className="text-lg font-headline leading-[1.3] text-[#202020]">
               {form.whatsappLabel}
             </span>
             <span className={fieldShellClassName}>
@@ -92,7 +92,7 @@ export function ContactInquiryForm({
 
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-4">
           <label className="flex min-w-0 flex-1 flex-col gap-3">
-            <span className="text-lg font-[510] leading-[1.3] text-[#202020]">
+            <span className="text-lg font-headline leading-[1.3] text-[#202020]">
               {form.budgetLabel}
             </span>
             <span className={cn(fieldShellClassName, "relative pr-12")}>
@@ -112,7 +112,7 @@ export function ContactInquiryForm({
             </span>
           </label>
           <label className="flex min-w-0 flex-1 flex-col gap-3">
-            <span className="text-lg font-[510] leading-[1.3] text-[#202020]">
+            <span className="text-lg font-headline leading-[1.3] text-[#202020]">
               {form.serviceLabel}
             </span>
             <span className={cn(fieldShellClassName, "relative pr-12")}>
@@ -134,7 +134,7 @@ export function ContactInquiryForm({
         </div>
 
         <label className="flex flex-col gap-3">
-          <span className="text-lg font-[510] leading-[1.3] text-[#202020]">
+          <span className="text-lg font-headline leading-[1.3] text-[#202020]">
             {form.projectDetailsLabel}
             <span className="text-brand">*</span>
           </span>
@@ -162,7 +162,7 @@ export function ContactInquiryForm({
         <div className="flex flex-col gap-1">
           <LinkTo
             href={`mailto:${form.supportEmail}`}
-            className="text-base font-[510] leading-[1.35] text-[#222e48]"
+            className="text-base font-headline leading-[1.35] text-[#222e48]"
           >
             {form.supportEmail}
           </LinkTo>

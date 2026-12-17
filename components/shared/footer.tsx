@@ -123,7 +123,7 @@ export function Footer({ className }: FooterProps) {
           </div>
 
           <div className="flex flex-col gap-5">
-            <p className="text-lg font-[510] leading-[1.3] text-white">{services.title}</p>
+            <p className="text-lg font-headline leading-[1.3] text-white">{services.title}</p>
             <div className="flex flex-col gap-8 sm:flex-row sm:gap-8">
               {services.columns.map((column, columnIndex) => (
                 <ul key={columnIndex} className="flex flex-col gap-4">
@@ -131,7 +131,7 @@ export function Footer({ className }: FooterProps) {
                     <li key={link.href}>
                       <LinkTo
                         href={link.href}
-                        className="text-base font-[510] leading-[1.35] text-n40 transition-colors hover:text-white"
+                        className="text-base font-headline leading-[1.35] text-n40 transition-colors hover:text-white"
                       >
                         {link.label}
                       </LinkTo>
@@ -143,13 +143,13 @@ export function Footer({ className }: FooterProps) {
           </div>
 
           <div className="flex flex-col gap-5">
-            <p className="text-lg font-[510] leading-[1.3] text-white">{quickLinks.title}</p>
+            <p className="text-lg font-headline leading-[1.3] text-white">{quickLinks.title}</p>
             <ul className="flex flex-col gap-4">
               {quickLinks.links.map((link) => (
                 <li key={link.href}>
                   <LinkTo
                     href={link.href}
-                    className="text-base font-[510] leading-[1.35] text-n40 transition-colors hover:text-white"
+                    className="text-base font-headline leading-[1.35] text-n40 transition-colors hover:text-white"
                   >
                     {link.label}
                   </LinkTo>
@@ -160,7 +160,7 @@ export function Footer({ className }: FooterProps) {
 
           <div className="flex w-full max-w-[252px] flex-col justify-between gap-10">
             <div className="flex flex-col gap-5">
-              <p className="text-lg font-[510] leading-[1.3] text-white">{contact.title}</p>
+              <p className="text-lg font-headline leading-[1.3] text-white">{contact.title}</p>
               <ul className="flex flex-col gap-3">
                 {contact.items.map((item) => (
                   <li key={item.href}>
@@ -195,7 +195,7 @@ export function Footer({ className }: FooterProps) {
 
         <div className="w-full">
           <div className="flex w-full flex-col items-stretch justify-between gap-6 rounded-[20px] border border-[rgba(196,196,196,0.2)] bg-gradient-to-b from-[rgba(128,128,128,0.14)] to-[rgba(136,136,136,0.14)] py-5 pl-7 pr-5 lg:flex-row lg:items-center">
-            <div className="text-[28px] font-[510] leading-[1.4] tracking-[-0.64px] text-white sm:text-[32px]">
+            <div className="text-[28px] font-headline leading-[1.4] tracking-[-0.64px] text-white sm:text-[32px]">
               <p className="mb-0 whitespace-pre-wrap">{cta.headingLine1}</p>
               <p>
                 {cta.headingPrefix}
@@ -236,7 +236,7 @@ export function Footer({ className }: FooterProps) {
                 <LinkTo
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-[510] leading-[1.35] text-white transition-opacity hover:opacity-80"
+                  className="text-sm font-headline leading-[1.35] text-white transition-opacity hover:opacity-80"
                 >
                   {link.label}
                 </LinkTo>

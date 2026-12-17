@@ -60,7 +60,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
       >
         <div className="flex w-full flex-col gap-4">
           <label className="flex w-full flex-col gap-3.5">
-            <span className="text-base leading-[1.35] font-[510] text-white">
+            <span className="text-base leading-[1.35] font-headline text-white">
               {form.fullNameLabel}
             </span>
             <input
@@ -74,7 +74,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
 
           <div className="flex w-full gap-3">
             <label className="flex min-w-0 flex-1 flex-col gap-3.5">
-              <span className="text-base leading-[1.35] font-[510] text-white">
+              <span className="text-base leading-[1.35] font-headline text-white">
                 {form.emailLabel}
                 <span className="text-[#1687ff]">*</span>
               </span>
@@ -88,7 +88,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
               />
             </label>
             <label className="flex min-w-0 flex-1 flex-col gap-3.5">
-              <span className="text-base leading-[1.35] font-[510] text-white">
+              <span className="text-base leading-[1.35] font-headline text-white">
                 {form.whatsappLabel}
               </span>
               <input
@@ -102,7 +102,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
           </div>
 
           <label className="flex w-full flex-col gap-3.5">
-            <span className="text-base leading-[1.35] font-[510] text-white">
+            <span className="text-base leading-[1.35] font-headline text-white">
               {form.projectDetailsLabel}
               <span className="text-[#1687ff]">*</span>
             </span>

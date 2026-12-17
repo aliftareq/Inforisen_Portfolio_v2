@@ -406,7 +406,7 @@
 .human-x-ai-explore-card__title {
   margin: 0;
   font-size: clamp(22px, calc(28 / 542 * 100vw), 28px);
-  font-weight: 510;
+  font-weight: var(--font-weight-headline);
   line-height: 1.25;
   color: #000;
 }
@@ -453,7 +453,7 @@
 
 .human-x-ai-explore-card__pill-label {
   font-size: 16px;
-  font-weight: 510;
+  font-weight: var(--font-weight-headline);
   line-height: 1.35;
   color: #000;
   white-space: nowrap;

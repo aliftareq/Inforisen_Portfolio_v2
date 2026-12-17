@@ -65,7 +65,7 @@ export function BlogDetailSidebar({ article }: BlogDetailSidebarProps) {
                     type="button"
                     onClick={() => scrollToSection(item.id)}
                     className={cn(
-                      "w-full rounded-xl px-4 py-4 text-left text-sm font-[510] leading-[1.35] backdrop-blur-[100px] transition-colors",
+                      "w-full rounded-xl px-4 py-4 text-left text-sm font-headline leading-[1.35] backdrop-blur-[100px] transition-colors",
                       isActive
                         ? "bg-black text-white"
                         : "bg-[#f5f6f7] text-[#202020]",
@@ -81,7 +81,7 @@ export function BlogDetailSidebar({ article }: BlogDetailSidebarProps) {
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-lg font-[510] leading-[1.3] text-[#202020]">
+        <h2 className="text-lg font-headline leading-[1.3] text-[#202020]">
           AI Summery
         </h2>
         <div className="flex flex-wrap gap-3">
@@ -96,7 +96,7 @@ export function BlogDetailSidebar({ article }: BlogDetailSidebarProps) {
               >
                 <span
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full py-2 pr-3 pl-2.5 text-sm font-[510] shadow-[0px_2px_3px_rgba(183,183,183,0.25)]",
+                    "flex items-center gap-1.5 rounded-full py-2 pr-3 pl-2.5 text-sm font-headline shadow-[0px_2px_3px_rgba(183,183,183,0.25)]",
                     isActive
                       ? "bg-[#202020] text-white"
                       : "bg-white text-[#202020]",
@@ -137,7 +137,7 @@ export function BlogDetailSidebar({ article }: BlogDetailSidebarProps) {
         />
         <div className="relative z-[1] flex h-full flex-col justify-center gap-[82px] px-6 py-8">
           <div className="flex max-w-[400px] flex-col gap-3">
-            <p className="text-[28px] font-[510] leading-[1.2] text-white">
+            <p className="text-[28px] font-headline leading-[1.2] text-white">
               {article.sidebarCta.titlePrefix}
               <HeadingScriptAccent>
                 {article.sidebarCta.titleAccent}

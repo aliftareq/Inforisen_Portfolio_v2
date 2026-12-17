@@ -55,7 +55,7 @@ export function FaqAccordion({
                 className="flex w-full items-center justify-between gap-4 text-left"
                 aria-expanded={isOpen}
               >
-                <span className="text-lg leading-[1.3] font-[510] text-black">
+                <span className="text-lg leading-[1.3] font-headline text-black">
                   {item.question}
                 </span>
                 <span

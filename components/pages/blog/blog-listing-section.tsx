@@ -55,7 +55,7 @@ export function BlogListingSection() {
                 type="button"
                 onClick={() => setActiveCategoryId(category.id)}
                 className={cn(
-                  "flex h-[54px] min-w-[7.5rem] flex-1 shrink-0 items-center justify-center rounded-xl px-6 py-4 text-base font-[510] leading-[1.35] whitespace-nowrap transition-colors sm:min-w-0",
+                  "flex h-[54px] min-w-[7.5rem] flex-1 shrink-0 items-center justify-center rounded-xl px-6 py-4 text-base font-headline leading-[1.35] whitespace-nowrap transition-colors sm:min-w-0",
                   isActive
                     ? "bg-gradient-to-b from-[#1486ff] to-[#76b8ff] text-white"
                     : "border border-[#dfe0e4] bg-white text-[#5b6477]",

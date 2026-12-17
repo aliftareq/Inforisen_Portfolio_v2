@@ -24,10 +24,10 @@ export function AboutWhyWorkSection() {
               </span>
             </span>
             <div className="flex flex-col items-start gap-1">
-              <span className="text-sm font-[510] text-[#4f586d]">
+              <span className="text-sm font-headline text-[#4f586d]">
                 {header.index}
               </span>
-              <span className="text-base font-[510] text-brand">
+              <span className="text-base font-headline text-brand">
                 {header.title}
               </span>
             </div>
@@ -73,7 +73,7 @@ export function AboutWhyWorkSection() {
                     />
                   </span>
                 </div>
-                <p className="text-left text-base font-[510] leading-[1.3] text-black lg:text-lg">
+                <p className="text-left text-base font-headline leading-[1.3] text-black lg:text-lg">
                   {feature.title}
                 </p>
               </div>

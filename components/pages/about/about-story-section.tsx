@@ -31,10 +31,10 @@ export function AboutStorySection() {
                 </span>
               </span>
               <div className="flex flex-col items-start gap-1">
-                <span className="text-sm font-[510] text-[#4f586d]">
+                <span className="text-sm font-headline text-[#4f586d]">
                   {header.index}
                 </span>
-                <span className="text-base font-[510] text-brand">
+                <span className="text-base font-headline text-brand">
                   {header.title}
                 </span>
               </div>
@@ -66,7 +66,7 @@ export function AboutStorySection() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "relative z-10 rounded-xl px-5 py-3 text-base font-[510] leading-[1.35] shadow-[0px_4.447px_13.341px_rgba(0,0,0,0.16)] transition-colors",
+                  "relative z-10 rounded-xl px-5 py-3 text-base font-headline leading-[1.35] shadow-[0px_4.447px_13.341px_rgba(0,0,0,0.16)] transition-colors",
                   index > 0 && "ml-[85px]",
                   activeTab === tab.id
                     ? "bg-gradient-to-b from-[#1486ff] to-[#76b8ff] text-white"
@@ -94,7 +94,7 @@ export function AboutStorySection() {
                 className="relative flex h-[448px] flex-col justify-end rounded-3xl border border-[rgba(226,226,226,0.13)] bg-[#f6f6f6] p-5"
               >
                 <div className="absolute top-5 left-1/2 flex w-[calc(100%-40px)] max-w-[327px] -translate-x-1/2 items-center justify-center rounded-2xl bg-[rgba(33,140,255,0.12)] px-10 py-5">
-                  <h3 className="text-center text-lg font-[510] leading-[1.3] text-black">
+                  <h3 className="text-center text-lg font-headline leading-[1.3] text-black">
                     {card.title}
                   </h3>
                 </div>

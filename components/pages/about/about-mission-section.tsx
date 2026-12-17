@@ -36,10 +36,10 @@ export function AboutMissionSection() {
                     </span>
                   </span>
                   <div className="flex flex-col items-start gap-1">
-                    <span className="text-sm font-[510] text-white">
+                    <span className="text-sm font-headline text-white">
                       {header.index}
                     </span>
-                    <span className="text-base font-[510] text-[#1687ff]">
+                    <span className="text-base font-headline text-[#1687ff]">
                       {header.title}
                     </span>
                   </div>
@@ -67,7 +67,7 @@ export function AboutMissionSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[clamp(3rem,8vw,80px)] leading-[1.1] font-[510] text-white">
+              <span className="text-[clamp(3rem,8vw,80px)] leading-[1.1] font-headline text-white">
                 {wordmark.before}
               </span>
               <span className="relative h-[71px] w-[178px] overflow-hidden rounded-[35px] border-[6px] border-white">
@@ -80,7 +80,7 @@ export function AboutMissionSection() {
                 />
                 <span className="absolute inset-0 bg-black/20" aria-hidden />
               </span>
-              <span className="text-[clamp(3rem,8vw,80px)] leading-[1.1] font-[510] text-white">
+              <span className="text-[clamp(3rem,8vw,80px)] leading-[1.1] font-headline text-white">
                 {wordmark.after}
               </span>
             </div>

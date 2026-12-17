@@ -491,7 +491,7 @@ export function OrbitalStack({ className }: { className?: string }) {
         className="pointer-events-none absolute top-[4.2%] right-3 z-10 flex h-[90.4%] w-[14%] items-center justify-center"
         aria-hidden
       >
-        <p className="-rotate-90 text-[clamp(1.75rem,14.2vw,50px)] leading-none font-[510] whitespace-pre text-[rgba(246,246,246,0.8)]">
+        <p className="-rotate-90 text-[clamp(1.75rem,14.2vw,50px)] leading-none font-headline whitespace-pre text-[rgba(246,246,246,0.8)]">
           USING{"  "}STACK
         </p>
       </div>

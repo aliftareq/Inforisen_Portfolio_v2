@@ -34,21 +34,21 @@ export function BlogPostCard({ post }: { post: BlogPostPreview }) {
               </span>
             </span>
             <div className="flex min-w-0 flex-col gap-1">
-              <p className="text-lg leading-[1.3] font-[510] text-black">
+              <p className="text-lg leading-[1.3] font-headline text-black">
                 {post.authorName}
               </p>
-              <p className="text-sm leading-[1.35] font-[510] text-[#343e56]">
+              <p className="text-sm leading-[1.35] font-headline text-[#343e56]">
                 {post.authorRole}
               </p>
             </div>
           </div>
-          <span className="shrink-0 rounded-[10px] bg-white px-4 py-2 text-base leading-[1.35] font-[510] whitespace-nowrap text-[#1687ff]">
+          <span className="shrink-0 rounded-[10px] bg-white px-4 py-2 text-base leading-[1.35] font-headline whitespace-nowrap text-[#1687ff]">
             {post.publishedAt}
           </span>
         </div>
       </div>
 
-      <h3 className="text-2xl leading-[1.25] font-[510] text-black">
+      <h3 className="text-2xl leading-[1.25] font-headline text-black">
         <LinkTo
           href={`/blog/${post.slug}`}
           className="hover:text-brand transition-colors"

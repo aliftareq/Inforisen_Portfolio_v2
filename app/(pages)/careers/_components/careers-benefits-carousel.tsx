@@ -25,11 +25,11 @@ export function BenefitCard({
         className,
       )}
     >
-      <p className="text-right text-xl font-[510] leading-[1.25] text-n700 sm:text-2xl">
+      <p className="text-right text-xl font-headline leading-[1.25] text-n700 sm:text-2xl">
         {benefit.index}
       </p>
       <div className="flex flex-col gap-2 sm:gap-3">
-        <h3 className="text-xl leading-[1.2] font-[510] text-black sm:text-2xl">
+        <h3 className="text-xl leading-[1.2] font-headline text-black sm:text-2xl">
           {benefit.title}
         </h3>
         <p className="text-sm leading-[1.35] sm:text-base">
