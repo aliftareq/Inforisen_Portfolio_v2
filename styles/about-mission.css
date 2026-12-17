@@ -1,25 +1,7 @@
-/* BG shell: up to 117.5rem wide; content uses global `.info_container` (1320px) unchanged */
+/* Mission black card + info_container; marquee edge fades only (no extra overlay on gallery). */
 
-.about-mission__shell {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-}
-
-.about-mission__band {
-  z-index: 0;
-}
-
-@media (width >= 64rem) {
-  .about-mission__shell {
-    min-height: 59.375rem;
-  }
-
-  .about-mission__shell .info_container {
-    height: 59.375rem;
-    max-height: 59.375rem;
-    min-height: 0;
-  }
+.about-mission__panel .about-mission__meta-title {
+  color: #fff;
 }
 
 .about-mission__layout {
@@ -28,7 +10,7 @@
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 @media (width >= 64rem) {
@@ -40,6 +22,7 @@
     grid-template-columns: minmax(0, 1fr) 602px;
     column-gap: 1.5rem;
     align-items: stretch;
+    gap: 0;
   }
 
   .about-mission__gallery {
@@ -57,52 +40,61 @@
   }
 }
 
-.about-mission__gallery .about-mission__marquee-column {
-  height: 100%;
-  min-height: 0;
-}
-
-.about-mission__gallery .about-mission__marquee-column > div {
+.about-mission__marquee-column--vertical > div,
+.about-mission__marquee-column--horizontal > div {
   justify-content: flex-start;
 }
 
+/* Horizontal rows: stretch tiles to row height (gallery is 2×152px + gap). */
+.about-mission__marquee-column--horizontal > div {
+  align-items: stretch;
+  height: 100%;
+}
+
+/* Thin edge fade on tiles only — not a second full black sheet */
 .about-mission__marquee-fade {
   pointer-events: none;
   position: absolute;
-  inset-inline: 0;
   z-index: 20;
-  height: 183px;
   -webkit-backdrop-filter: blur(0);
   backdrop-filter: blur(0);
 }
 
-.about-mission__marquee-fade--top {
-  top: 0;
-  background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+.about-mission__marquee-fade--edge-start {
+  inset-block: 0;
+  left: 0;
+  right: auto;
+  width: 48px;
+  height: auto;
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
 }
 
-.about-mission__marquee-fade--bottom {
-  bottom: 0;
-  background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 100%);
-}
-
-.about-mission__fade-top {
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  z-index: 20;
-  height: 183px;
-  width: min(771px, 100%);
-  left: auto;
+.about-mission__marquee-fade--edge-end {
+  inset-block: 0;
   right: 0;
-  background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 100%);
-  -webkit-backdrop-filter: blur(0);
-  backdrop-filter: blur(0);
+  left: auto;
+  width: 48px;
+  height: auto;
+  background: linear-gradient(270deg, #000 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 @media (width >= 64rem) {
-  .about-mission__fade-top {
-    right: -69px;
-    width: 771px;
+  .about-mission__marquee-fade--edge-start,
+  .about-mission__marquee-fade--edge-end {
+    display: none;
+  }
+
+  .about-mission__marquee-fade--top {
+    inset-inline: 0;
+    top: 0;
+    height: 120px;
+    background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  .about-mission__marquee-fade--bottom {
+    inset-inline: 0;
+    bottom: 0;
+    height: 120px;
+    background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 100%);
   }
 }

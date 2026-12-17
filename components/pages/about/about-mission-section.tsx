@@ -14,19 +14,11 @@ export function AboutMissionSection() {
 
   return (
     <section className="about-mission__section w-full bg-white px-[20px] py-10 lg:py-12">
-      <div className="about-mission__shell relative mx-auto w-full min-w-0 max-w-[117.5rem]">
-        <div
-          className="about-mission__band pointer-events-none absolute inset-0 overflow-hidden rounded-[32px] bg-black sm:rounded-[40px] lg:rounded-[48px]"
-          aria-hidden
-        />
-        <div className="info_container relative z-[1] py-12 lg:h-[59.375rem] lg:max-h-[59.375rem] lg:min-h-0 lg:py-0">
-          <div
-            className="about-mission__fade-top hidden lg:block"
-            aria-hidden
-          />
+      <div className="about-mission__panel w-full overflow-hidden rounded-[32px] bg-black py-12 sm:rounded-[40px] lg:mx-auto lg:h-[59.375rem] lg:max-w-[117.5rem] lg:rounded-[48px] lg:py-0">
+        <div className="info_container relative lg:h-full lg:min-h-0">
           <div className="about-mission__layout relative">
-            <div className="about-mission__copy flex w-full min-w-0 max-w-[608px] flex-col justify-between gap-16 lg:h-full lg:min-h-0 lg:justify-start lg:gap-[300px] lg:pt-[100px]">
-              <div className="flex flex-col gap-16">
+            <div className="about-mission__copy flex w-full min-w-0 max-w-[608px] flex-col justify-between gap-10 lg:h-full lg:min-h-0 lg:justify-start lg:gap-[300px] lg:pt-[100px]">
+              <div className="flex flex-col gap-8 lg:gap-16">
                 <div className="flex flex-col gap-7">
                   <div className="flex items-center gap-3">
                     <span className="flex h-[41px] w-0 items-center justify-center">
@@ -44,7 +36,9 @@ export function AboutMissionSection() {
                       <span className="text-sm font-headline text-white">
                         {header.index}
                       </span>
-                      <span className="section-meta-title">{header.title}</span>
+                      <span className="section-meta-title about-mission__meta-title">
+                        {header.title}
+                      </span>
                     </div>
                   </div>
 
@@ -69,11 +63,11 @@ export function AboutMissionSection() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[clamp(3rem,8vw,80px)] leading-[1.1] font-headline text-white">
+              <div className="flex flex-nowrap items-center gap-2 sm:gap-3 lg:flex-wrap">
+                <span className="shrink-0 whitespace-nowrap text-[clamp(1.625rem,6.5vw,80px)] leading-[1.1] font-headline text-white">
                   {wordmark.before}
                 </span>
-                <span className="relative h-[71px] w-[178px] overflow-hidden rounded-[35px] border-[6px] border-white">
+                <span className="relative h-[44px] w-[110px] shrink-0 overflow-hidden rounded-[22px] border-[4px] border-white sm:h-[56px] sm:w-[140px] sm:rounded-[28px] sm:border-[5px] lg:h-[71px] lg:w-[178px] lg:rounded-[35px] lg:border-[6px]">
                   <Image
                     src={wordmark.photoSrc}
                     alt=""
@@ -83,7 +77,7 @@ export function AboutMissionSection() {
                   />
                   <span className="absolute inset-0 bg-black/20" aria-hidden />
                 </span>
-                <span className="text-[clamp(3rem,8vw,80px)] leading-[1.1] font-headline text-white">
+                <span className="shrink-0 whitespace-nowrap text-[clamp(1.625rem,6.5vw,80px)] leading-[1.1] font-headline text-white">
                   {wordmark.after}
                 </span>
               </div>
