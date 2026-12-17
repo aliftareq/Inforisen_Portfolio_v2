@@ -4,6 +4,7 @@ import {
   SectionMetaRow,
   SectionScrollProvider,
 } from "@/components/shared/section-scroll-meta";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import { TestimonialsCarousel } from "@/components/shared/testimonials-carousel";
 import { testimonialsData } from "@/data/home/testimonials";
 import { cn } from "@/lib/utils";
@@ -28,14 +29,12 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
             titleId="testimonials-title"
           />
 
-          <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-[510] text-black">
+          <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold text-black">
             {headline.lineOne}
             <br />
             <span>
               {headline.lineTwoPrefix}
-              <span className="font-script text-brand not-italic">
-                {headline.accent}
-              </span>
+              <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
             </span>
           </h2>
         </div>

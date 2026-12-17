@@ -221,7 +221,10 @@ export const servicesPageData: ServicesPageData = {
       title: "Our Recent Projects",
       tag: "#Real-World Solutions",
     },
-    headline: "Explore Our Projects in Action",
+    headline: {
+      lineOne: "Explore Our Projects",
+      accent: "in Action",
+    },
     description:
       "Discover our live software projects and experience the design, functionality, and innovative digital solutions we've built for businesses.",
     items: [

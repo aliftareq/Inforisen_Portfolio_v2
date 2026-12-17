@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import {
@@ -37,9 +38,9 @@ export function WhyChooseUsSection({ className }: WhyChooseUsSectionProps) {
               <br />
               <span>
                 {headline.lineTwoPrefix}
-                <span className="font-script text-brand not-italic">
-                  {headline.accent}
-                </span>
+                <HeadingScriptAccent>
+                {headline.accent}
+              </HeadingScriptAccent>
               </span>
             </h2>
 

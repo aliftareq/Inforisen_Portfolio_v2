@@ -1,4 +1,5 @@
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import {
   SectionMetaRow,
   SectionScrollProvider,
@@ -45,9 +46,9 @@ export function ServicesSection({ className }: ServicesSectionProps) {
               <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-[510] text-black lg:whitespace-nowrap">
                 {headline.lineOne}
                 <br />
-                <span className="font-script text-brand not-italic">
-                  {headline.accent}
-                </span>
+                <HeadingScriptAccent>
+                {headline.accent}
+              </HeadingScriptAccent>
               </h2>
               <p className="max-w-[556px] text-base leading-[1.35] font-normal text-[#222e48]">
                 {description}

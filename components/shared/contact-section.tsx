@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import { ContactForm } from "@/components/shared/contact-form";
 import { ContactSectionBackgroundVideo } from "@/components/shared/contact-section-background-video";
 import { LinkTo } from "@/components/shared/link-to";
@@ -34,13 +35,11 @@ export function ContactSection({ className }: ContactSectionProps) {
           <div className="flex flex-col gap-7">
             <h2
               id="contact-section-title"
-              className="text-[clamp(2.25rem,5vw,58px)] leading-[1.25] font-[510] text-white"
+              className="text-[clamp(2.25rem,5vw,58px)] leading-[1.25] font-semibold text-white"
             >
               {headline.prefix}
               <span className="font-normal">{headline.mid}</span>
-              <span className="font-script text-brand not-italic">
-                {headline.accent}
-              </span>
+              <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
             </h2>
             <div className="relative h-px w-full max-w-[645px]">
               <Image

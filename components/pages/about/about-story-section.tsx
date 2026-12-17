@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { aboutPageData } from "@/data/about/page";
@@ -44,9 +45,9 @@ export function AboutStorySection() {
             <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-[510] text-black">
               {headline.lineOne}
               <br />
-              <span className="font-script text-brand not-italic">
+              <HeadingScriptAccent>
                 {headline.accent}
-              </span>
+              </HeadingScriptAccent>
             </h2>
             <SplitCtaButton
               href={cta.href}

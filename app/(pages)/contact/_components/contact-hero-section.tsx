@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useInView } from "motion/react";
 import { useRef } from "react";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
 import { LinkTo } from "@/components/shared/link-to";
@@ -68,9 +69,9 @@ export function ContactHeroSection() {
           </div>
           <h1 className="text-center text-[clamp(1.75rem,5vw,48px)] font-semibold leading-[1.3] text-black">
             {headline.prefix}{" "}
-            <span className="font-script text-brand font-normal not-italic">
+            <HeadingScriptAccent>
               {headline.accent}
-            </span>
+            </HeadingScriptAccent>
           </h1>
         </div>
 

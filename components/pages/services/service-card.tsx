@@ -58,7 +58,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
           <div className="relative flex flex-col gap-12 lg:gap-[94px]">
             <div className="relative w-full max-w-[663px]">
               <div className="flex flex-col items-start gap-3 pr-14 text-left lg:pr-0">
-                <h2 className="text-[clamp(1.75rem,4vw,48px)] leading-[1.2] font-[590] text-[#13203b]">
+                <h2 className="text-[clamp(1.75rem,4vw,48px)] leading-[1.2] font-semibold text-[#13203b]">
                   {title}
                 </h2>
                 <p className="max-w-[547px] text-lg leading-[1.5] text-[#343e56]">

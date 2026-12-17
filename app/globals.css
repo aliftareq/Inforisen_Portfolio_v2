@@ -215,12 +215,11 @@
     color: #000;
   }
 
-  .services-hero-title-accent {
+  /* Section heading Playball line — single token (family, regular weight, brand) */
+  .heading-script-accent {
     font-family: var(--font-script);
-    font-size: inherit;
-    font-style: normal;
     font-weight: 400;
-    line-height: inherit;
+    font-style: normal;
     color: var(--color-brand);
     font-feature-settings:
       "liga" off,

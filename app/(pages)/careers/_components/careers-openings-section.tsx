@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { CareersJobCard } from "./careers-job-card";
 import { SectionMetaRow } from "@/components/shared/section-scroll-meta";
@@ -56,9 +57,9 @@ export function CareersOpeningsSection({ data }: CareersOpeningsSectionProps) {
           <div className="flex flex-col items-start justify-between gap-5 sm:gap-6 lg:flex-row lg:items-start">
             <h2 className="min-w-0 shrink-0 text-[clamp(1.75rem,5.5vw,48px)] leading-[1.1] font-[510] text-black lg:whitespace-nowrap">
               <span className="block">{headline.lineOne}</span>
-              <span className="font-script text-brand block not-italic">
+              <HeadingScriptAccent className="block">
                 {headline.accent}
-              </span>
+              </HeadingScriptAccent>
             </h2>
             <p className="w-full max-w-[556px] text-sm leading-[1.35] text-n700 sm:text-base">
               {description}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { FaqAccordion } from "@/components/pages/homepage/faq-accordion";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
@@ -33,9 +34,9 @@ export function FaqSection({ className }: FaqSectionProps) {
             <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-[510] text-black lg:whitespace-nowrap">
               {headline.lineOne}
               <br />
-              <span className="font-script text-brand not-italic">
+              <HeadingScriptAccent>
                 {headline.accent}
-              </span>
+              </HeadingScriptAccent>
             </h2>
             <p className="w-full max-w-[556px] text-base leading-[1.35] font-normal">
               {description}

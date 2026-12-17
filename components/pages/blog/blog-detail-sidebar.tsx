@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
@@ -138,9 +139,9 @@ export function BlogDetailSidebar({ article }: BlogDetailSidebarProps) {
           <div className="flex max-w-[400px] flex-col gap-3">
             <p className="text-[28px] font-[510] leading-[1.2] text-white">
               {article.sidebarCta.titlePrefix}
-              <span className="font-script text-brand not-italic">
+              <HeadingScriptAccent>
                 {article.sidebarCta.titleAccent}
-              </span>
+              </HeadingScriptAccent>
               {article.sidebarCta.titleSuffix}
             </p>
             <p className="text-sm leading-[1.35] text-[#dfe0e4]">

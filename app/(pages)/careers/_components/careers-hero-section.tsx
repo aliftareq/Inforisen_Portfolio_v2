@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useInView } from "motion/react";
 import { useRef } from "react";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { HeroAsciiFrameShell } from "@/components/shared/hero-ascii-frame-shell";
 import { SkyHeroAscii } from "@/components/shared/sky-hero-ascii";
@@ -76,9 +77,9 @@ export function CareersHeroSection({ hero }: CareersHeroSectionProps) {
           </div>
           <h1 className="text-center text-[clamp(1.75rem,6vw,48px)] font-semibold leading-[1.25] text-black sm:leading-[1.3]">
             {headline.prefix}{" "}
-            <span className="font-script text-brand font-normal not-italic">
+            <HeadingScriptAccent>
               {headline.accentPart}
-            </span>
+            </HeadingScriptAccent>
           </h1>
         </div>
       </ServicesHeroContentReveal>

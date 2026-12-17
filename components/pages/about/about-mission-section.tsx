@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { AboutMissionGallery } from "@/components/pages/about/about-mission-gallery";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
@@ -47,9 +48,9 @@ export function AboutMissionSection() {
                 <div className="flex flex-col gap-[18px]">
                   <h2 className="text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-[510] text-white">
                     {headline.prefix}
-                    <span className="font-script text-brand not-italic">
-                      {headline.accent}
-                    </span>
+                    <HeadingScriptAccent>
+                {headline.accent}
+              </HeadingScriptAccent>
                   </h2>
                   <p className="max-w-[608px] text-base leading-[1.35] text-[#dfe0e4]">
                     {description}

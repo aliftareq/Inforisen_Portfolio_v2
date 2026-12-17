@@ -1,3 +1,4 @@
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import {
   SectionMetaRow,
   SectionScrollProvider,
@@ -34,9 +35,9 @@ export function HumanXAiSection({ className }: HumanXAiSectionProps) {
             <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.15] font-[510] text-black">
               {headline.lineOne}
               <br />
-              <span className="font-script text-brand not-italic">
+              <HeadingScriptAccent>
                 {headline.accentLineOne} {headline.accentLineTwo}
-              </span>
+              </HeadingScriptAccent>
             </h2>
             <p className="max-w-[470px] text-base leading-[1.35] font-normal text-[#222e48]">
               {description}

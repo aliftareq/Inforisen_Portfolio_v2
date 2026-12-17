@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useInView } from "motion/react";
 import { useRef } from "react";
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { ProjectsHeroBackground } from "@/components/pages/projects/projects-hero-background";
 import { ServicesHeroContentReveal } from "@/components/pages/services/services-hero-content-reveal";
@@ -53,9 +54,9 @@ export function ProjectsHeroSectionShell() {
           <div className="flex w-full flex-col items-center gap-4">
             <h1 className="w-full text-center text-[clamp(2rem,5vw,54px)] font-semibold leading-[1.3] text-black">
               {headline.prefix}{" "}
-              <span className="font-script text-brand font-normal not-italic">
-                {headline.accentPart}
-              </span>
+              <HeadingScriptAccent>
+              {headline.accentPart}
+            </HeadingScriptAccent>
             </h1>
             <p className="max-w-[763px] text-center text-base font-medium leading-[1.35] text-[#343e56]">
               {description}

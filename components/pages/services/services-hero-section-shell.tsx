@@ -78,7 +78,7 @@ export function ServicesHeroSectionShell({
               {headline.prefix}{" "}
               {headline.accentParts.map((part, index) => (
                 <span key={part}>
-                  <span className="services-hero-title-accent not-italic">
+                  <span className="heading-script-accent not-italic">
                     {part}
                   </span>
                   {index < headline.accentParts.length - 1 ? " " : ""}

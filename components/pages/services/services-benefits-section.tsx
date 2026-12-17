@@ -7,6 +7,7 @@ import {
 import { servicesPageData } from "@/data/services/page";
 import { cn } from "@/lib/utils";
 
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 
 export function ServicesBenefitsSection() {
@@ -28,12 +29,10 @@ export function ServicesBenefitsSection() {
             />
 
             <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <h2 className="max-w-[627px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-[510] text-black">
+              <h2 className="max-w-[627px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold text-black">
                 {headline.lineOne}
                 <br />
-                <span className="font-script text-brand not-italic">
-                  {headline.accent}
-                </span>
+                <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
               </h2>
               <div className="flex max-w-[556px] flex-col gap-6">
                 <p className="text-base leading-[1.35] text-[#222e48]">

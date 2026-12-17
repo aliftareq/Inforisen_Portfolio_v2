@@ -81,7 +81,7 @@ export type ServicesProjectListItem = {
 
 export type ServicesProjectsData = {
   header: SectionMetaHeader;
-  headline: string;
+  headline: { lineOne: string; accent: string };
   description: string;
   items: ServicesProjectListItem[];
   assets: {

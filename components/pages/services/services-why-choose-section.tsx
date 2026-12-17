@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import { SplitNumberedCardList } from "@/components/shared/split-numbered-card-list";
 import { ServicesWhyChooseDesktopRow } from "@/components/pages/services/services-why-choose-desktop-row";
 import { servicesPageData } from "@/data/services/page";
@@ -37,12 +38,10 @@ export function ServicesWhyChooseSection() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:gap-10">
-            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-[510] text-black">
+            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-semibold text-black">
               {headline.lineOne}
               <br />
-              <span className="font-script text-brand not-italic">
-                {headline.accent}
-              </span>
+              <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
             </h2>
             <p className="max-w-[556px] text-base leading-[1.5] text-[#222e48]">
               {description}
