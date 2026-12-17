@@ -17,11 +17,6 @@ import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { aboutPageData } from "@/data/about/page";
 
-/** 920px = 471 copy/CTA + 49 gap + 400 carousel (Figma). */
-const HERO_COPY_ROW_PX = 471;
-const HERO_GAP_ROW_PX = 49;
-const HERO_CAROUSEL_ROW_PX = 400;
-
 export function AboutHeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.15 });
@@ -33,7 +28,6 @@ export function AboutHeroSection() {
       ref={sectionRef}
       className="sky-hero about-hero-section relative isolate grid h-[920px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5]"
       style={{
-        gridTemplateRows: `${HERO_COPY_ROW_PX}px ${HERO_GAP_ROW_PX}px ${HERO_CAROUSEL_ROW_PX}px`,
         backgroundImage:
           "linear-gradient(180deg, rgba(244, 244, 245, 0.35) 42.693%, rgba(155, 203, 255, 0.35) 100%), linear-gradient(90deg, rgb(245, 245, 245) 0%, rgb(245, 245, 245) 100%)",
       }}
@@ -60,7 +54,7 @@ export function AboutHeroSection() {
 
       <ServicesHeroContentReveal
         active={inView}
-        className="pointer-events-none relative z-10 row-start-1 mx-auto flex h-[471px] w-full max-w-[812px] flex-col items-center gap-12 overflow-hidden px-4 pt-[110px]"
+        className="about-hero-content pointer-events-none relative z-10 row-start-1 mx-auto flex h-[471px] w-full max-w-[812px] flex-col items-center gap-12 overflow-hidden px-4 pt-[110px]"
       >
         <div className="flex w-full shrink-0 flex-col items-center gap-[18px]">
           <div className="pointer-events-auto rounded-lg bg-white px-4 py-2">

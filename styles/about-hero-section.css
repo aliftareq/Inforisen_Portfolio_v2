@@ -1,4 +1,8 @@
-/* `/about` hero only — keep carousel/photos above bg overlays */
+/* `/about` hero — desktop Figma grid + mobile carousel/layout */
+
+.about-hero-section {
+  grid-template-rows: 471px 49px 400px;
+}
 
 .about-hero-section .about-hero-scene--clipped {
   clip-path: inset(0 0 46% 0);
@@ -11,4 +15,67 @@
 /* Section blend sits under carousel photos (z-20) */
 .about-hero-section .sky-hero-bottom-blend {
   z-index: 4;
+}
+
+@media (max-width: 767px) {
+  .about-hero-section {
+    height: auto;
+    max-height: none;
+    align-content: start;
+  }
+
+  .about-hero-section.about-hero-section {
+    /* Beats Tailwind `h-[920px]` — pack copy + carousel like desktop grid */
+    grid-template-rows: auto 24px auto;
+  }
+
+  .about-hero-section .about-hero-content,
+  .about-hero-section .about-hero-carousel {
+    align-self: start;
+  }
+
+  .about-hero-section .about-hero-scene--clipped {
+    clip-path: inset(0 0 50% 0);
+  }
+
+  .about-hero-section .services-hero-frame-viewport {
+    clip-path: inset(0 0 50% 0);
+  }
+
+  .about-hero-section .about-hero-scene__image {
+    height: 72%;
+    object-position: 50% 36%;
+  }
+
+  .about-hero-section .about-hero-content {
+    height: auto;
+    min-height: 0;
+    padding-top: max(5rem, calc(env(safe-area-inset-top) + 3.25rem));
+    gap: 1.5rem;
+  }
+
+  .about-hero-section .about-hero-carousel {
+    --about-hero-carousel-height: min(196px, 22svh);
+  }
+
+  .about-hero-section .about-hero-carousel__slide {
+    border-radius: 22px;
+  }
+
+  .about-hero-section .about-hero-carousel__slide--wide {
+    width: min(248px, 64vw);
+  }
+
+  .about-hero-section .about-hero-carousel__slide--narrow {
+    width: min(168px, 44vw);
+  }
+
+  .about-hero-section .sky-hero-bottom-blend {
+    height: min(160px, 42vw);
+    min-height: 88px;
+  }
+
+  .about-hero-section {
+    padding-bottom: 2.5rem;
+  }
 }

@@ -39,7 +39,11 @@ function CarouselSlideCard({ slide }: { slide: CarouselSlide }) {
         fill
         unoptimized
         className="object-cover"
-        sizes={slide.wide ? "423px" : "272px"}
+        sizes={
+          slide.wide
+            ? "(max-width: 767px) 64vw, 423px"
+            : "(max-width: 767px) 44vw, 272px"
+        }
       />
     </div>
   );

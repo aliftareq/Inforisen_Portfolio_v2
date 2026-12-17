@@ -72,7 +72,11 @@ export function AboutHeroBackground({
               alt=""
               width={1920}
               height={920}
-              className="absolute top-0 left-0 h-[84.85%] w-full max-w-none object-cover object-[50%_54%]"
+              className={
+                sceneClipBottom
+                  ? "about-hero-scene__image absolute top-0 left-0 h-[84.85%] w-full max-w-none object-cover object-[50%_54%]"
+                  : "absolute top-0 left-0 h-[84.85%] w-full max-w-none object-cover object-[50%_54%]"
+              }
               sizes="100vw"
               priority
             />
