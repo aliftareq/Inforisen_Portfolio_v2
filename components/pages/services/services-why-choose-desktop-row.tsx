@@ -1,20 +1,50 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 
 import { ServicesWhyChooseStickyStack } from "@/components/pages/services/services-why-choose-sticky-stack";
-import { WHY_CHOOSE_STICKY_TOP } from "@/lib/stacking-cards/constants";
 import type { ServicesWhyChooseItem } from "@/types/services/page";
 
 const MEETING_IMAGE_HEIGHT_PX = 420;
+const PIN_TOP_MAX_PX = 88;
+const VIEWPORT_BOTTOM_MARGIN_PX = 16;
+const IMAGE_PROGRESS_END = 0.85;
+const SCROLL_DISTANCE_MULTIPLIER = 2.5;
+
+type ScrollLayout = {
+  cardsHeight: number;
+  travel: number;
+  pinTop: number;
+  trackHeight: number;
+};
+
+function progressToImageY(progress: number, travel: number) {
+  if (travel <= 0) return 0;
+  const p = Math.min(1, Math.max(0, progress));
+  const normalized = Math.min(1, p / IMAGE_PROGRESS_END);
+  return normalized * travel;
+}
+
+function measureScrollLayout(cardsHeight: number): ScrollLayout {
+  const travel = Math.max(0, cardsHeight - MEETING_IMAGE_HEIGHT_PX);
+  const scrollDistance = travel * SCROLL_DISTANCE_MULTIPLIER;
+  const pinTop = Math.min(
+    PIN_TOP_MAX_PX,
+    Math.max(0, window.innerHeight - cardsHeight - VIEWPORT_BOTTOM_MARGIN_PX),
+  );
+  const trackHeight = cardsHeight + scrollDistance;
+
+  return { cardsHeight, travel, pinTop, trackHeight };
+}
 
 type ServicesWhyChooseDesktopRowProps = {
   meetingImageSrc: string;
@@ -28,89 +58,101 @@ export function ServicesWhyChooseDesktopRow({
   items,
 }: ServicesWhyChooseDesktopRowProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const leftColRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
-  const maxYOffset = useMotionValue(0);
+  const [layout, setLayout] = useState<ScrollLayout>(() =>
+    measureScrollLayout(0),
+  );
+
+  const travelMv = useMotionValue(0);
+
+  const scrollOffset = useMemo(
+    () =>
+      [
+        `start ${layout.pinTop}px`,
+        `end ${layout.pinTop + layout.cardsHeight}px`,
+      ] as const,
+    [layout.pinTop, layout.cardsHeight],
+  );
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ["start 200px", "end end"],
+    offset: [...scrollOffset],
   });
 
-  const imageY = useTransform([scrollYProgress, maxYOffset], ([progress, max]) => {
-    const travel = typeof max === "number" ? max : 0;
-    if (travel <= 0) return 0;
-    const clamped = Math.min(1, Math.max(0, progress as number));
-    return clamped * travel;
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 25,
+    mass: 0.5,
+    restDelta: 0.001,
   });
+
+  const imageY = useTransform(
+    [scrollYProgress, smoothProgress, travelMv],
+    ([raw, smoothed, travel]) => {
+      const t = typeof travel === "number" ? travel : 0;
+      const progress = reduceMotion
+        ? (typeof raw === "number" ? raw : 0)
+        : (typeof smoothed === "number" ? smoothed : 0);
+      return progressToImageY(progress, t);
+    },
+  );
 
   useLayoutEffect(() => {
     const cards = cardsRef.current;
     if (!cards) return;
 
-    const applyRunway = () => {
-      const grid = trackRef.current;
-      const leftCol = leftColRef.current;
-      if (!grid) return;
-
-      const cardsGap = Math.max(0, cards.offsetHeight - MEETING_IMAGE_HEIGHT_PX);
-      const gridRunwayPx =
-        cardsGap > 0
-          ? cardsGap * 2 + MEETING_IMAGE_HEIGHT_PX
-          : MEETING_IMAGE_HEIGHT_PX;
-
-      const travel = Math.max(0, gridRunwayPx - MEETING_IMAGE_HEIGHT_PX);
-      maxYOffset.set(travel);
-      grid.style.minHeight = `${gridRunwayPx}px`;
-      if (leftCol) {
-        leftCol.style.height = `${gridRunwayPx}px`;
-      }
+    const applyLayout = () => {
+      const next = measureScrollLayout(cards.offsetHeight);
+      travelMv.set(next.travel);
+      setLayout(next);
     };
 
-    applyRunway();
+    applyLayout();
 
-    const observer = new ResizeObserver(applyRunway);
+    const observer = new ResizeObserver(applyLayout);
     observer.observe(cards);
-    window.addEventListener("resize", applyRunway);
+    window.addEventListener("resize", applyLayout);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", applyRunway);
+      window.removeEventListener("resize", applyLayout);
     };
-  }, [items, maxYOffset]);
+  }, [items, travelMv]);
 
   return (
     <div className="hidden lg:block">
       <div
         ref={trackRef}
-        className="grid grid-cols-[minmax(0,722px)_minmax(0,1fr)] items-start gap-9 overflow-visible"
+        className="relative overflow-visible"
+        style={{ height: layout.trackHeight > 0 ? layout.trackHeight : undefined }}
       >
-        <div ref={leftColRef} className="relative w-full overflow-hidden">
-          <motion.div
-            className="relative z-[1] h-[420px] w-full overflow-hidden rounded-2xl will-change-transform"
-            style={{ y: reduceMotion ? 0 : imageY }}
-          >
-            <Image
-              src={meetingImageSrc}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 722px"
-            />
-          </motion.div>
-        </div>
-
         <div
-          ref={cardsRef}
-          className="sticky w-full shrink-0 self-start"
-          style={{ top: WHY_CHOOSE_STICKY_TOP }}
+          className="sticky overflow-visible"
+          style={{ top: layout.pinTop }}
         >
-          <ServicesWhyChooseStickyStack
-            items={items}
-            featureIconSrc={featureIconSrc}
-          />
+          <div className="grid grid-cols-[minmax(0,722px)_minmax(0,1fr)] items-start gap-9 overflow-visible">
+            <motion.div
+              className="relative z-[1] h-[420px] w-full overflow-hidden rounded-2xl will-change-transform"
+              style={{ y: imageY }}
+            >
+              <Image
+                src={meetingImageSrc}
+                alt=""
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 722px"
+              />
+            </motion.div>
+
+            <div ref={cardsRef} className="w-full shrink-0">
+              <ServicesWhyChooseStickyStack
+                items={items}
+                featureIconSrc={featureIconSrc}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
