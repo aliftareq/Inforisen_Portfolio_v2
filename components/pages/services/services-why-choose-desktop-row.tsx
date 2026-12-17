@@ -13,6 +13,7 @@ import {
   useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 
@@ -174,8 +175,15 @@ function WhyChooseDesktopRowScroll({
     },
   );
 
+  const smooth = useSpring(progress, {
+    stiffness: 300,
+    damping: 40,
+    mass: 0.2,
+    restDelta: 0.0001,
+  });
+
   const imageY = useTransform(
-    [progress, imageTravelMv],
+    [smooth, imageTravelMv],
     ([p, travel]) => {
       const t = typeof travel === "number" ? travel : 0;
       const progressValue = typeof p === "number" ? p : 0;
@@ -184,7 +192,7 @@ function WhyChooseDesktopRowScroll({
   );
 
   const cardsY = useTransform(
-    [progress, cardsShiftMv],
+    [smooth, cardsShiftMv],
     ([p, shift]) => {
       const s = typeof shift === "number" ? shift : 0;
       const progressValue = typeof p === "number" ? p : 0;
