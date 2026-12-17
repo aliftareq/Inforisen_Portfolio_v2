@@ -13,7 +13,6 @@ export type NavbarLogo = {
 export type NavbarCta = {
   label: string;
   href: string;
-  iconSrc: string;
 };
 
 export type NavbarVariant = "default" | "overlay";

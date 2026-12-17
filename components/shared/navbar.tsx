@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { FadeSlideIn } from "@/components/shared/fade-slide-in";
 import { LogoMark } from "@/components/shared/logo-mark";
 import { LinkTo } from "@/components/shared/link-to";
+import { RobotEyes } from "@/components/shared/robot-eyes";
 import { navbarData } from "@/data/shared/navbar";
 import type { NavbarVariant } from "@/types/shared/navbar";
 import { cn } from "@/lib/utils";
@@ -136,14 +137,8 @@ export function Navbar({
                 "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
               )}
             >
-              <span className="relative flex h-[30px] w-[36.687px] shrink-0 items-center justify-center">
-                <Image
-                  src={cta.iconSrc}
-                  alt=""
-                  width={37}
-                  height={30}
-                  className="h-[30px] w-[36.687px] object-contain"
-                />
+              <span className="relative flex h-[37px] w-[42px] shrink-0 items-center justify-center overflow-visible">
+                <RobotEyes size={42} />
               </span>
               <span className="text-18-l-medium whitespace-nowrap">
                 {cta.label}
@@ -160,14 +155,8 @@ export function Navbar({
               "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
             )}
           >
-            <span className="relative flex h-[30px] w-[36.687px] shrink-0 items-center justify-center">
-              <Image
-                src={cta.iconSrc}
-                alt=""
-                width={37}
-                height={30}
-                className="h-[30px] w-[36.687px] object-contain"
-              />
+            <span className="relative flex h-[37px] w-[42px] shrink-0 items-center justify-center overflow-visible">
+              <RobotEyes size={42} />
             </span>
             <span className="text-18-l-medium whitespace-nowrap">
               {cta.label}
