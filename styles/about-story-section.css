@@ -1,0 +1,37 @@
+@property --about-story-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.about-story-card--active {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#f0f7ff, #f0f7ff) padding-box,
+    conic-gradient(
+      from var(--about-story-beam-angle),
+      rgba(20, 134, 255, 0.08) 0deg,
+      rgba(20, 134, 255, 0.22) 70deg,
+      #1486ff 95deg,
+      #76b8ff 125deg,
+      rgba(118, 184, 255, 0.55) 155deg,
+      rgba(20, 134, 255, 0.08) 220deg,
+      rgba(20, 134, 255, 0.08) 360deg
+    ) border-box;
+  box-shadow: 0px 8px 28px rgba(20, 134, 255, 0.12);
+  animation: about-story-beam-rotate 3.8s linear infinite;
+}
+
+@keyframes about-story-beam-rotate {
+  to {
+    --about-story-beam-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-story-card--active {
+    animation: none;
+    border-color: rgba(20, 134, 255, 0.45);
+    background: #f0f7ff;
+  }
+}

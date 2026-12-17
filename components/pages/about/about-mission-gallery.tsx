@@ -120,7 +120,7 @@ function MissionMarqueeColumn({
 
   if (staticOnly) {
     return (
-      <div className="flex h-full w-[295px] shrink-0 flex-col gap-2 overflow-hidden">
+      <div className="flex h-full min-w-0 flex-1 flex-col gap-2 overflow-hidden lg:w-[295px] lg:flex-none">
         {tiles}
       </div>
     );
@@ -130,9 +130,10 @@ function MissionMarqueeColumn({
     <Marquee
       vertical
       reverse={reverse}
+      pauseOnHover
       repeat={2}
       className={cn(
-        "h-full w-[295px] min-h-0 shrink-0 p-0 [--gap:8px]",
+        "about-mission__marquee-column h-full min-h-0 min-w-0 flex-1 self-stretch p-0 [--gap:8px] lg:w-[295px] lg:flex-none lg:shrink-0",
         durationClass,
       )}
     >
@@ -145,22 +146,13 @@ export function AboutMissionGallery({ gallery }: AboutMissionGalleryProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative h-[560px] w-full min-h-0 shrink-0 overflow-hidden lg:h-[950px] lg:w-[602px]">
-      <div className="about-mission__fade-bottom" aria-hidden>
-        <div className="about-mission__fade-bottom__inner">
-          <div className="about-mission__fade-gradient size-full" />
-        </div>
-      </div>
-      <div
-        className="about-mission__fade-gradient pointer-events-none absolute inset-x-0 top-0 z-10 h-[183px] lg:hidden"
-        aria-hidden
-      />
-      <div className="flex h-full gap-3 overflow-hidden">
+    <div className="about-mission__gallery relative h-[min(560px,72vw)] w-full min-w-0 overflow-hidden lg:h-full lg:min-h-0 lg:w-full">
+      <div className="relative flex h-full min-h-0 w-full flex-row items-stretch justify-center gap-3 overflow-hidden">
         <MissionMarqueeColumn
           pattern={LEFT_PATTERN}
           gallery={gallery}
           idPrefix="left"
-          durationClass="[--duration:28s]"
+          durationClass="[--duration:20s]"
           staticOnly={Boolean(reduceMotion)}
         />
         <MissionMarqueeColumn
@@ -168,9 +160,21 @@ export function AboutMissionGallery({ gallery }: AboutMissionGalleryProps) {
           gallery={gallery}
           idPrefix="right"
           reverse
-          durationClass="[--duration:32s]"
+          durationClass="[--duration:20s]"
           staticOnly={Boolean(reduceMotion)}
         />
+        {!reduceMotion ? (
+          <>
+            <div
+              className="about-mission__marquee-fade about-mission__marquee-fade--top"
+              aria-hidden
+            />
+            <div
+              className="about-mission__marquee-fade about-mission__marquee-fade--bottom"
+              aria-hidden
+            />
+          </>
+        ) : null}
       </div>
     </div>
   );

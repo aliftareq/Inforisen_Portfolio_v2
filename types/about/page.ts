@@ -20,6 +20,7 @@ export type AboutStatCard = {
 export type AboutStoryTab = {
   id: string;
   label: string;
+  heroImage: string;
 };
 
 export type AboutStoryCard = {
@@ -61,7 +62,6 @@ export type AboutPageData = {
     headline: { lineOne: string; accent: string };
     cta: { label: string; href: string };
     tabs: AboutStoryTab[];
-    heroImage: string;
     cards: AboutStoryCard[];
     assets: {
       sectionLine: string;
@@ -86,7 +86,7 @@ export type AboutPageData = {
   };
   whyWork: {
     header: SectionMetaHeader;
-    headline: string;
+    headline: { lineOne: string; accent: string };
     description: string;
     cta: { label: string; href: string };
     features: AboutWhyWorkFeature[];

@@ -83,10 +83,17 @@ export const aboutPageData: AboutPageData = {
     },
     cta: { label: "Meet Our Team", href: "/contact" },
     tabs: [
-      { id: "beginning", label: "Our Beginning" },
-      { id: "journey", label: "Our Journey" },
+      {
+        id: "beginning",
+        label: "Our Beginning",
+        heroImage: `${storyBase}/team.jpg`,
+      },
+      {
+        id: "journey",
+        label: "Our Journey",
+        heroImage: `${whyBase}/meeting.jpg`,
+      },
     ],
-    heroImage: `${storyBase}/team.jpg`,
     cards: [
       {
         title: "Where Our Story Began",
@@ -136,10 +143,13 @@ export const aboutPageData: AboutPageData = {
       title: "WHY WORK WITH US",
       tag: "",
     },
-    headline: "What Makes Inforisen Different?",
+    headline: {
+      lineOne: "What Makes Inforisen ",
+      accent: "Different?",
+    },
     description:
       "Discover what makes Inforisen different through expert development, innovative solutions, transparent communication, and a commitment to your business success.",
-    cta: { label: "Start a Project", href: "/contact" },
+    cta: { label: "Start Your Project", href: "/contact" },
     features: [
       {
         id: "support",
