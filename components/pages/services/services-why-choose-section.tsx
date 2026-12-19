@@ -27,7 +27,7 @@ export function ServicesWhyChooseSection() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:gap-10">
-            <h2 className="text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black">
+            <h2 className="section-headline-size-lg leading-[1.1] font-headline text-black">
               <span className="block whitespace-nowrap">{headline.lineOne}</span>
               <HeadingScriptAccent className="block">
                 {headline.accent}

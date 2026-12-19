@@ -28,7 +28,7 @@ export function AboutWhyWorkSection() {
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="flex w-full max-w-[556px] flex-col gap-10 lg:gap-[260px]">
               <div className="flex flex-col gap-6">
-                <h2 className="max-w-[542px] text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-black">
+                <h2 className="section-headline-size-md max-w-[542px] leading-[1.1] font-headline text-black">
                   {headline.lineOne}
                   <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
                 </h2>
@@ -57,7 +57,7 @@ export function AboutWhyWorkSection() {
             {features.map((feature) => (
               <div
                 key={feature.id}
-                className="flex items-center justify-between rounded-2xl bg-white py-3 pl-3 pr-6 shadow-[0px_2px_3px_rgba(171,171,171,0.08)]"
+                className="flex items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-6 shadow-[0px_2px_3px_rgba(171,171,171,0.08)] sm:gap-4"
               >
                 <span className="flex size-[54px] shrink-0 items-center justify-center rounded-lg bg-[#ebf5ff]">
                   <Image
@@ -68,7 +68,7 @@ export function AboutWhyWorkSection() {
                     className="size-8"
                   />
                 </span>
-                <p className="text-lg font-headline leading-[1.3] text-black">
+                <p className="min-w-0 flex-1 text-left text-lg font-headline leading-[1.3] text-black">
                   {feature.title}
                 </p>
               </div>

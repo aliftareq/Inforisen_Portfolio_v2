@@ -30,8 +30,10 @@ export function BrandSection({
     >
       <div
         className={cn(
-          "info_container flex flex-col items-center pb-16",
-          showHeading ? "gap-[35px] pt-[60px]" : "pt-[30px]",
+          "info_container flex flex-col items-center",
+          showHeading
+            ? "gap-[35px] pb-16 pt-[60px]"
+            : "pb-8 pt-[30px]",
         )}
       >
         {showHeading ? (

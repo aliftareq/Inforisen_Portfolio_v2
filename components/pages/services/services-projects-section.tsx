@@ -33,7 +33,7 @@ export function ServicesProjectsSection() {
             />
 
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:gap-10">
-              <h2 className="max-w-[508px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline">
+              <h2 className="section-headline-size-lg max-w-[508px] leading-[1.1] font-headline">
                 <span className="block whitespace-nowrap">{headline.lineOne}</span>
                 <HeadingScriptAccent className="block">
                   {headline.accent}

@@ -34,10 +34,10 @@ export function AboutTeamIntroSection() {
   const { statementPrimary, statementSecondary, cta, stats, assets } = teamIntro;
 
   return (
-    <section className="w-full bg-white py-16 lg:py-[100px]">
-      <div className="info_container flex flex-col items-center gap-12 lg:gap-[48px]">
+    <section className="w-full bg-white py-10 lg:py-[100px]">
+      <div className="info_container flex flex-col items-center gap-8 lg:gap-[48px]">
         <div className="flex max-w-[1011px] flex-col items-center gap-[34px] text-center">
-          <p className="text-center font-sans text-[clamp(1.5rem,3vw,34px)] leading-[1.3] font-headline text-black">
+          <p className="text-center font-sans text-[1.125rem] leading-[1.3] font-headline text-black [font-feature-settings:'liga'_off,'clig'_off] lg:text-[2.125rem]">
             <TextAnimate effect="highlight" by="word" duration={3.2} delay={0.15}>
               {`${statementPrimary}${statementSecondary}`}
             </TextAnimate>

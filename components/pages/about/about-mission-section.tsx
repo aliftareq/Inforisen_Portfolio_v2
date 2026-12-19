@@ -33,7 +33,7 @@ export function AboutMissionSection() {
                   </div>
 
                   <div className="flex flex-col gap-[18px]">
-                    <h2 className="font-sans text-[clamp(2.25rem,5vw,48px)] leading-[1.1] font-headline text-white">
+                    <h2 className="section-headline-size-md font-sans leading-[1.1] font-headline text-white">
                       {headline.prefix}
                       <HeadingScriptAccent>
                         {headline.accent}
@@ -53,11 +53,11 @@ export function AboutMissionSection() {
                 />
               </div>
 
-              <div className="flex flex-nowrap items-center gap-2 sm:gap-3 lg:flex-wrap">
-                <span className="shrink-0 whitespace-nowrap text-[clamp(1.625rem,6.5vw,80px)] leading-[1.1] font-headline text-white">
+              <div className="flex w-full flex-nowrap items-center justify-center gap-2.5 sm:gap-3 lg:w-auto lg:flex-wrap lg:justify-start">
+                <span className="shrink-0 whitespace-nowrap text-[clamp(1.875rem,8vw,2.5rem)] leading-[1.1] font-headline text-white lg:text-[clamp(1.625rem,6.5vw,80px)]">
                   {wordmark.before}
                 </span>
-                <span className="relative h-[44px] w-[110px] shrink-0 overflow-hidden rounded-[22px] border-[4px] border-white sm:h-[56px] sm:w-[140px] sm:rounded-[28px] sm:border-[5px] lg:h-[71px] lg:w-[178px] lg:rounded-[35px] lg:border-[6px]">
+                <span className="relative h-[52px] w-[130px] shrink-0 overflow-hidden rounded-[26px] border-[4px] border-white sm:h-[56px] sm:w-[140px] sm:rounded-[28px] sm:border-[5px] lg:h-[71px] lg:w-[178px] lg:rounded-[35px] lg:border-[6px]">
                   <Image
                     src={wordmark.photoSrc}
                     alt=""
@@ -67,7 +67,7 @@ export function AboutMissionSection() {
                   />
                   <span className="absolute inset-0 bg-black/20" aria-hidden />
                 </span>
-                <span className="shrink-0 whitespace-nowrap text-[clamp(1.625rem,6.5vw,80px)] leading-[1.1] font-headline text-white">
+                <span className="shrink-0 whitespace-nowrap text-[clamp(1.875rem,8vw,2.5rem)] leading-[1.1] font-headline text-white lg:text-[clamp(1.625rem,6.5vw,80px)]">
                   {wordmark.after}
                 </span>
               </div>

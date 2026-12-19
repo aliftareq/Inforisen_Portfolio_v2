@@ -1,3 +1,8 @@
+/* Active tab → hero image top (mobile `gap-4` between tab row and image) */
+.about-story-tab-connector {
+  height: 1rem;
+}
+
 @property --about-story-beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;

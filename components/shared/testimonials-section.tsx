@@ -41,7 +41,7 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
           <SectionMetaRow header={header} titleId="testimonials-title" />
 
           <div className="flex w-full min-w-0 flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-            <h2 className="min-w-0 text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black">
+            <h2 className="section-headline-size-lg min-w-0 leading-[1.1] font-headline text-black">
               {headline.lineOne}
               <br />
               <span>

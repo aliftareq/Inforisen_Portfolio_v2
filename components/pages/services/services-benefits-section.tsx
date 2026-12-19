@@ -26,7 +26,7 @@ export function ServicesBenefitsSection() {
             />
 
             <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <h2 className="max-w-[627px] text-[clamp(2.25rem,5vw,58px)] leading-[1.1] font-headline text-black">
+              <h2 className="section-headline-size-lg max-w-[627px] leading-[1.1] font-headline text-black">
                 <span className="block whitespace-nowrap">{headline.lineOne}</span>
                 <HeadingScriptAccent className="block">
                   {headline.accent}

@@ -45,16 +45,19 @@ function MissionTile({
   const tall = variant === "tall";
   const horizontal = axis === "horizontal";
 
-  const imageFit = horizontal ? "object-contain object-center" : "object-cover";
+  const imageFit = horizontal
+    ? "object-cover object-center"
+    : "object-cover";
 
   return (
     <div
       className={cn(
         "relative shrink-0 overflow-hidden rounded-2xl bg-[rgba(49,49,49,0.66)]",
         horizontal
-          ? tall
-            ? "h-full w-[114px] max-h-[152px] sm:w-[126px] sm:max-h-[168px]"
-            : "h-full w-[92px] max-h-[152px] sm:w-[102px] sm:max-h-[168px]"
+          ? cn(
+              "h-[152px] sm:h-[168px]",
+              tall ? "w-[114px] sm:w-[126px]" : "w-[92px] sm:w-[102px]",
+            )
           : cn("w-full", tall ? "h-[338px]" : "h-[180px]"),
       )}
     >
@@ -73,7 +76,7 @@ function MissionTile({
             alt=""
             fill
             className={cn(
-              horizontal ? "object-contain object-center" : "object-cover object-top",
+              horizontal ? "object-cover object-center" : "object-cover object-top",
             )}
             sizes={horizontal ? "102px" : "295px"}
           />

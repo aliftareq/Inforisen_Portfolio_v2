@@ -244,6 +244,22 @@
       "clig" off;
   }
 
+  /* Section display h2 — same fluid clamp as before from tablet up; 28px only on phone */
+  .section-headline-size-md {
+    font-size: clamp(2.25rem, 5vw, 48px);
+  }
+
+  .section-headline-size-lg {
+    font-size: clamp(2.25rem, 5vw, 58px);
+  }
+
+  @media (max-width: 47.999rem) {
+    .section-headline-size-md,
+    .section-headline-size-lg {
+      font-size: 1.75rem;
+    }
+  }
+
   /* Section heading Playball line — single token (family, regular weight, brand) */
   .heading-script-accent {
     font-family: var(--font-script);

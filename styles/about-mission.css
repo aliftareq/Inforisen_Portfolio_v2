@@ -51,6 +51,10 @@
   height: 100%;
 }
 
+.about-mission__marquee-column--horizontal > div.animate-marquee {
+  align-items: stretch;
+}
+
 /* Thin edge fade on tiles only — not a second full black sheet */
 .about-mission__marquee-fade {
   pointer-events: none;
