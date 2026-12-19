@@ -48,14 +48,6 @@
   }
 }
 
-/* Jobs carousel peek — no ancestor clip on mobile; track scrolls, not hidden */
-@media (width < 64rem) {
-  .careers-openings-section .careers-jobs-carousel__track {
-    overflow-x: auto;
-    overflow-y: visible;
-  }
-}
-
 .careers-intro {
   margin-top: calc(-1 * var(--careers-intro-overlap));
 }

@@ -86,17 +86,14 @@ export function Navbar({
   );
 
   const ctaLink = (
-    <LinkTo
-      href={cta.href}
-      className={ctaLinkClassName}
-      aria-label={cta.label}
-    >
+    <LinkTo href={cta.href} className={ctaLinkClassName}>
       <span className="relative flex h-[37px] w-[42px] shrink-0 items-center justify-center overflow-visible">
         <RobotEyes size={42} />
       </span>
       <span className="text-18-l-medium max-lg:hidden whitespace-nowrap">
         {cta.label}
       </span>
+      <span className="sr-only lg:hidden">{cta.label}</span>
     </LinkTo>
   );
 
