@@ -93,6 +93,7 @@ export function ServicesHeroSectionShell({
         <SplitCtaButton
           href={cta.href}
           label={cta.label}
+          labelMotion="shift"
           className="pointer-events-auto"
         />
       </ServicesHeroContentReveal>

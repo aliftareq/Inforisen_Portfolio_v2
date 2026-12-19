@@ -1,7 +1,10 @@
 "use client";
 
 import { LinkTo } from "@/components/shared/link-to";
-import { SplitCtaLabelText } from "@/components/shared/split-cta-label-text";
+import {
+  SplitCtaLabelText,
+  type SplitCtaLabelMotion,
+} from "@/components/shared/split-cta-label-text";
 import { SplitCtaArrowIcon } from "@/components/shared/split-cta-arrow-icon";
 import {
   splitCtaPresets,
@@ -23,6 +26,8 @@ type SplitCtaButtonProps = {
   /** @deprecated Tiles are CSS-built; preset `variant` sets label color */
   buttonBgSrc?: string;
   labelClassName?: string;
+  /** Per-letter roll by default; `shift` for CTAs inside scaled hero reveals */
+  labelMotion?: SplitCtaLabelMotion;
   size?: SplitCtaSize;
   className?: string;
   tabIndex?: number;
@@ -68,12 +73,14 @@ function SplitCtaContent({
   label,
   variant,
   labelClassName,
+  labelMotion,
   rolling,
   rollKey,
 }: {
   label: string;
   variant: SplitCtaVariant;
   labelClassName: string;
+  labelMotion: SplitCtaLabelMotion;
   rolling: boolean;
   rollKey: number;
 }) {
@@ -101,6 +108,7 @@ function SplitCtaContent({
             label={label}
             rolling={rolling}
             rollKey={rollKey}
+            motion={labelMotion}
           />
         </span>
       </span>
@@ -114,6 +122,7 @@ export function SplitCtaButton({
   label,
   variant = "black",
   labelClassName: labelClassNameProp,
+  labelMotion = "roll",
   size = "md",
   className,
   tabIndex,
@@ -138,6 +147,7 @@ export function SplitCtaButton({
         label={label}
         variant={variant}
         labelClassName={labelClassName}
+        labelMotion={labelMotion}
         rolling={rolling}
         rollKey={rollKey}
       />
@@ -149,6 +159,7 @@ export function SplitCtaSubmitButton({
   label,
   variant = "black",
   labelClassName: labelClassNameProp,
+  labelMotion = "roll",
   size = "md",
   className,
   type = "submit",
@@ -174,6 +185,7 @@ export function SplitCtaSubmitButton({
         label={label}
         variant={variant}
         labelClassName={labelClassName}
+        labelMotion={labelMotion}
         rolling={rolling}
         rollKey={rollKey}
       />

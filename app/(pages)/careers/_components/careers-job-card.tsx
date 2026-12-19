@@ -48,7 +48,6 @@ export function CareersJobCard({ job, cta }: CareersJobCardProps) {
             href={job.href}
             label={cta.label}
             variant={cta.variant}
-            size="sm"
           />
         ) : null}
       </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { TextRoll } from "@/components/ui/text-roll";
+import { motion, useReducedMotion } from "motion/react";
+
 import { cn } from "@/lib/utils";
 import { useSyncExternalStore } from "react";
 
@@ -18,17 +20,25 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
+export type SplitCtaLabelMotion = "roll" | "shift";
+
 type SplitCtaLabelTextProps = {
   label: string;
   rolling: boolean;
   rollKey: number;
+  motion?: SplitCtaLabelMotion;
   className?: string;
 };
 
+/**
+ * Split CTA label hover motion. Default `roll` (per-letter). Use `shift` only
+ * inside transformed hero reveals where letter roll stacks visibly.
+ */
 export function SplitCtaLabelText({
   label,
   rolling,
   rollKey,
+  motion: motionMode = "roll",
   className,
 }: SplitCtaLabelTextProps) {
   const reducedMotion = useSyncExternalStore(
@@ -37,10 +47,24 @@ export function SplitCtaLabelText({
     getReducedMotionServerSnapshot,
   );
 
-  const showRoll = rolling && !reducedMotion;
+  const animateHover = rolling && !reducedMotion;
 
-  if (!showRoll) {
+  if (!animateHover) {
     return <span className={cn(className)}>{label}</span>;
+  }
+
+  if (motionMode === "shift") {
+    return (
+      <motion.span
+        key={rollKey}
+        className={cn("inline-block", className)}
+        initial={false}
+        animate={{ y: -1, opacity: 1 }}
+        transition={{ duration: 0.22, ease: [0.33, 1, 0.68, 1] }}
+      >
+        {label}
+      </motion.span>
+    );
   }
 
   return (

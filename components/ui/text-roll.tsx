@@ -28,14 +28,15 @@ export type TextRollProps = {
   onAnimationComplete?: () => void;
 };
 
+/** 2D slot roll — works inside transformed ancestors (e.g. hero scale) */
 const defaultVariants = {
   enter: {
-    animate: { rotateX: 90 },
-    initial: { rotateX: 0 },
+    initial: { y: "100%" },
+    animate: { y: "0%" },
   },
   exit: {
-    animate: { rotateX: 0 },
-    initial: { rotateX: 90 },
+    initial: { y: "0%" },
+    animate: { y: "-100%" },
   },
 } as const;
 
@@ -56,12 +57,16 @@ export function TextRoll({
       {letters.map((letter, i) => (
         <span
           aria-hidden="true"
-          className="relative inline-block w-auto perspective-[10000px] transform-3d"
+          className="relative inline-block overflow-hidden align-bottom leading-none"
           key={i}
+          style={{ height: "1em" }}
         >
+          <span className="invisible block whitespace-pre">
+            {letter === " " ? "\u00a0" : letter}
+          </span>
           <motion.span
             animate={variants?.enter?.animate ?? defaultVariants.enter.animate}
-            className="absolute inline-block origin-[50%_25%] backface-hidden"
+            className="absolute inset-x-0 bottom-0 block whitespace-pre text-center"
             initial={variants?.enter?.initial ?? defaultVariants.enter.initial}
             transition={{ ...transition, delay: getEnterDelay(i), duration }}
           >
@@ -69,7 +74,7 @@ export function TextRoll({
           </motion.span>
           <motion.span
             animate={variants?.exit?.animate ?? defaultVariants.exit.animate}
-            className="absolute inline-block origin-[50%_100%] backface-hidden"
+            className="absolute inset-x-0 bottom-0 block whitespace-pre text-center"
             initial={variants?.exit?.initial ?? defaultVariants.exit.initial}
             onAnimationComplete={
               letters.length === i + 1 ? onAnimationComplete : undefined
@@ -78,7 +83,6 @@ export function TextRoll({
           >
             {letter === " " ? "\u00a0" : letter}
           </motion.span>
-          <span className="invisible">{letter === " " ? "\u00a0" : letter}</span>
         </span>
       ))}
       <span className="sr-only">{children}</span>

@@ -2,10 +2,10 @@
 
 .built-split-cta {
   --built-split-cta-h: 52px;
-  --built-split-cta-arrow-w: 64.628px;
-  --built-split-cta-label-offset: 51.32px;
-  --built-split-cta-label-w: 178.678px;
-  --built-split-cta-label-inner-w: 176px;
+  --built-split-cta-arrow-w: 66.431px;
+  --built-split-cta-label-offset: 52.88px;
+  --built-split-cta-label-w: 180.344px;
+  --built-split-cta-label-inner-w: 173.425px;
   --built-split-cta-label-inner-x: 2.68px;
   --built-split-cta-arrow-left: 18px;
   --built-split-cta-arrow-size: 24px;
@@ -37,12 +37,6 @@
 }
 
 .built-split-cta--white {
-  --built-split-cta-arrow-w: 69.405px;
-  --built-split-cta-label-offset: 55.12px;
-  --built-split-cta-label-w: 191.885px;
-  --built-split-cta-label-inner-w: 180px;
-  --built-split-cta-label-inner-x: -1.12px;
-  --built-split-cta-arrow-left: 20px;
   --built-split-cta-tile: #fff;
 }
 
@@ -51,12 +45,25 @@
   --built-split-cta-arrow-w: 64.066px;
   --built-split-cta-label-offset: 50.88px;
   --built-split-cta-label-w: 177.124px;
-  --built-split-cta-label-inner-w: 178.154px;
-  --built-split-cta-label-inner-x: -1.03px;
+  --built-split-cta-label-inner-w: 175.777px;
+  --built-split-cta-label-inner-x: 0.461px;
   --built-split-cta-arrow-left: 17px;
   --built-split-cta-arrow-size: 22px;
   --built-split-cta-label-text: 15px;
   --built-split-cta-label-leading: 1.35;
+}
+
+/* Figma careers sm CTAs — 48px tiles (md clip paths are 52px) */
+.built-split-cta--sm .built-split-cta__arrow-shape {
+  clip-path: path(
+    "M 5.307 8.571 C 5.307 5.731 7.683 3.429 10.61 3.429 H 57.8 C 61.5 3.429 64.07 7.015 62.76 10.38 L 49.5 44.66 C 48.72 46.67 46.74 48 44.53 48 H 10.61 C 7.683 48 5.307 45.7 5.307 42.86 V 8.571 Z"
+  );
+}
+
+.built-split-cta--sm .built-split-cta__label-shape {
+  clip-path: path(
+    "M 13.832 3.638 C 14.631 1.453 16.709 0 19.034 0 H 170.238 C 173.297 0 175.777 2.48 175.777 5.538 V 42.462 C 175.777 45.52 173.297 48 170.238 48 H 5.543 C 1.696 48 -0.979 44.174 0.341 40.561 L 13.832 3.638 Z"
+  );
 }
 
 .built-split-cta--sm .built-split-cta__canvas {
@@ -79,7 +86,7 @@
   height: 100%;
   background: var(--built-split-cta-tile);
   clip-path: path(
-    "M 0 6 C 0 2.69 2.69 0 6 0 H 57.7 C 61.83 0 64.52 4.18 63.09 8.11 L 48.63 48.11 C 47.74 50.45 45.52 52 43.12 52 H 6 C 2.69 52 0 49.31 0 46 V 6 Z"
+    "M 0 6 C 0 2.686 2.686 0 6 0 H 59.342 C 63.531 0 66.431 4.184 64.96 8.107 L 49.96 48.107 C 49.082 50.449 46.843 52 44.342 52 H 6 C 2.686 52 0 49.314 0 46 V 6 Z"
   );
 }
 
@@ -91,7 +98,7 @@
   height: var(--built-split-cta-h);
   background: var(--built-split-cta-tile);
   clip-path: path(
-    "M 14.2 3.94 C 15.02 1.57 17.27 0 19.79 0 H 168.3 C 171.51 0 174.15 2.69 174.15 6 V 46 C 174.15 49.31 171.51 52 168.3 52 H 5.71 C 1.54 52 -1.35 47.86 0.02 43.95 L 14.2 3.94 Z"
+    "M 14.985 3.941 C 15.85 1.574 18.101 0 20.621 0 H 167.425 C 170.739 0 173.425 2.686 173.425 6 V 46 C 173.425 49.314 170.739 52 167.425 52 H 6.005 C 1.838 52 -1.061 47.855 0.37 43.941 L 14.985 3.941 Z"
   );
 }
 
@@ -128,10 +135,9 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   font-family: var(--font-outfit), sans-serif;
   font-size: var(--built-split-cta-label-text);
   font-weight: 500;
