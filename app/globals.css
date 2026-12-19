@@ -385,4 +385,41 @@
     }
   }
 
+  /**
+   * Footer scroll-top — desktop scales with footer container (1880 artboard)
+   * so notch clearance stays consistent on 4K/6K. Mobile/tablet: Tailwind on component.
+   */
+  @media (min-width: 1024px) {
+    .footer-scroll-top-button {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 9999px;
+      padding: 1rem;
+      /* Button center 6px below card top (matches 1880 artboard) */
+      top: calc(6px - 2rem);
+    }
+
+    .footer-scroll-top-button .footer-scroll-top-arrow {
+      width: 2rem;
+      height: 2rem;
+    }
+
+  }
+
+  /* Scale with footer container when the desktop cap notch grows (ultrawide / 4K / 6K) */
+  @container (min-width: 1880px) {
+    .footer-scroll-top-button {
+      width: calc(4rem * 100cqw / 1880px);
+      height: calc(4rem * 100cqw / 1880px);
+      border-radius: 9999px;
+      padding: calc(1rem * 100cqw / 1880px);
+      top: calc(6px - 2rem * 100cqw / 1880px);
+    }
+
+    .footer-scroll-top-button .footer-scroll-top-arrow {
+      width: calc(2rem * 100cqw / 1880px);
+      height: calc(2rem * 100cqw / 1880px);
+    }
+  }
+
 }

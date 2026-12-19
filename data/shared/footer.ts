@@ -44,11 +44,11 @@ export const footerData: FooterData = {
     title: "Our Services",
     columns: [
       [
-        { label: "UIU/UX Design", href: "/services/ui-ux-design" },
+        { label: "UI/UX Design", href: "/services/ui-ux-design" },
         { label: "Website Design", href: "/services/website-design" },
         { label: "SaaS Design", href: "/services/saas-design" },
         { label: "Website Development", href: "/services/website-development" },
-        { label: "Full Stack Devellopment", href: "/services/full-stack-development" },
+        { label: "Full Stack Development", href: "/services/full-stack-development" },
         { label: "Mobile App Design", href: "/services/mobile-app-design" },
         { label: "App Development", href: "/services/app-development" },
       ],
