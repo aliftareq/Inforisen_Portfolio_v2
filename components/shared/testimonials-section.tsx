@@ -21,7 +21,7 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
       className={cn("relative w-full bg-[#f7f7f7] text-[#222e48]", className)}
       aria-labelledby="testimonials-title"
     >
-      <div className="info_container flex w-full min-w-0 flex-col overflow-x-clip pt-[100px] pb-12 lg:pb-16">
+      <div className="info_container flex w-full min-w-0 flex-col overflow-x-clip pt-12 pb-12 sm:pt-16 lg:pt-[100px] lg:pb-16">
         <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
           <SectionMetaRow
             header={header}
@@ -39,7 +39,7 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
         </div>
       </div>
 
-      <div className="w-full min-w-0 pb-[100px]">
+      <div className="w-full min-w-0 pb-12 lg:pb-[100px]">
         <TestimonialsCarousel items={items} assets={assets} />
       </div>
     </SectionScrollProvider>
