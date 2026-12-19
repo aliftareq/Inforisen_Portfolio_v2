@@ -76,7 +76,7 @@
 
 .built-split-cta--blur .built-split-cta__arrow-shape,
 .built-split-cta--blur .built-split-cta__label-shape {
-  background: linear-gradient(180deg, #1486ff 0%, #76b8ff 100%);
+  background: linear-gradient(180deg, #1687ff 0%, #5eacff 100%);
 }
 
 .built-split-cta__arrow-shape {
@@ -158,7 +158,7 @@
 }
 
 @media (max-width: 639px) {
-  .built-split-cta:not(.built-split-cta--sm) {
+  .built-split-cta:not(.built-split-cta--sm):not(.built-split-cta--arrow-only) {
     transform: scale(0.86);
     /* Keep optical left edge flush in left-aligned columns */
     transform-origin: left center;

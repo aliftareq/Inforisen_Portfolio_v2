@@ -1,0 +1,35 @@
+:root {
+  --testimonial-card-mobile-w: min(calc(100vw - 2rem), 20rem);
+}
+
+.testimonial-card {
+  width: var(--testimonial-card-mobile-w);
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .testimonial-card {
+    width: min(calc(100vw - 2rem), 24rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .testimonial-card {
+    width: 785px;
+    max-width: 785px;
+  }
+}
+
+/* Center snapped cards in the mobile viewport */
+@media (max-width: 63.99rem) {
+  .testimonials-carousel-track {
+    --testimonial-card-mobile-w: min(calc(100vw - 2rem), 20rem);
+    padding-inline: max(1rem, calc((100% - var(--testimonial-card-mobile-w)) / 2));
+    scroll-padding-inline: max(1rem, calc((100% - var(--testimonial-card-mobile-w)) / 2));
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .testimonials-carousel-track {
+    --testimonial-card-mobile-w: min(calc(100vw - 2rem), 24rem);
+  }
+}
