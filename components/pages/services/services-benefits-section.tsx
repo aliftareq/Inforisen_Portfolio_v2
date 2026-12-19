@@ -6,11 +6,11 @@ import { servicesPageData } from "@/data/services/page";
 import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 
-import { ServicesBenefitCard } from "./services-benefit-card";
+import { ServicesBenefitsCards } from "./services-benefits-cards";
 
 export function ServicesBenefitsSection() {
   const { benefits } = servicesPageData;
-  const { header, headline, description, cta, cards, assets } = benefits;
+  const { header, headline, description, cta, cards } = benefits;
 
   return (
     <SectionScrollProvider
@@ -41,16 +41,7 @@ export function ServicesBenefitsSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-            {cards.map((card) => (
-              <ServicesBenefitCard
-                key={card.title}
-                title={card.title}
-                description={card.description}
-                iconSrc={card.iconSrc}
-              />
-            ))}
-          </div>
+          <ServicesBenefitsCards cards={cards} />
         </div>
       </section>
     </SectionScrollProvider>
