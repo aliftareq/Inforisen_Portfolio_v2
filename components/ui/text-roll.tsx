@@ -8,6 +8,8 @@ import {
   type VariantLabels,
 } from "motion/react";
 
+import { cn } from "@/lib/utils";
+
 export type TextRollProps = {
   children: string;
   duration?: number;
@@ -53,11 +55,11 @@ export function TextRoll({
   const letters = children.split("");
 
   return (
-    <span className={className}>
+    <span className={cn("inline-flex items-center justify-center", className)}>
       {letters.map((letter, i) => (
         <span
           aria-hidden="true"
-          className="relative inline-block overflow-hidden align-bottom leading-none"
+          className="relative inline-block overflow-hidden align-middle leading-none"
           key={i}
           style={{ height: "1em" }}
         >

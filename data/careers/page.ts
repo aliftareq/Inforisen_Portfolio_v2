@@ -50,7 +50,7 @@ export const careersPageData: CareersPageData = {
     },
     description:
       "Explore our open positions, discover exciting career opportunities, and join a team where your skills, ideas, and ambitions can grow.",
-    megaphoneSrc: `${careersBase}/megaphone.png`,
+    megaphoneSrc: `${careersBase}/megaphone.svg`,
     sectionLine: "/images/pages/home/about/section-line.svg",
     cta: {
       label: "View Details",

@@ -50,3 +50,203 @@
     width: min(200px, 52vw);
   }
 }
+
+/*
+ * Openings megaphone — desktop only (lg+). Hidden on mobile/tablet.
+ * 1024–1919: smaller width. 1920 (120rem+): Figma 17.25rem @ top 11rem / right 4.4375rem.
+ */
+
+.careers-megaphone {
+  --careers-megaphone-cycle: 2.1s;
+
+  display: none;
+}
+
+@media (width >= 64rem) {
+  .careers-megaphone {
+    /* Wave: top rim of horn bell + tilt matching the mic */
+    --careers-megaphone-horn-top: 23.5%;
+    --careers-megaphone-horn-left: 49%;
+    --careers-megaphone-arc-angle: -24deg;
+    --careers-megaphone-arc-nudge-y: 0;
+
+    --careers-megaphone-w: clamp(12.5rem, 14vw, 14.5rem);
+    --careers-megaphone-arc-w: clamp(1.5rem, 2.2vw, 2.5rem);
+    --careers-megaphone-arc-h: clamp(3.25rem, 4.5vw, 5.25rem);
+    --careers-megaphone-arc-border: clamp(0.35rem, 0.5vw, 0.55rem);
+    --careers-megaphone-arc-travel: clamp(2rem, 3vw, 3.75rem);
+
+    display: block;
+    position: absolute;
+    z-index: 10;
+    top: clamp(5.5rem, 14vw, 11rem);
+    right: clamp(1rem, 3.5vw, 4.4375rem);
+    width: var(--careers-megaphone-w);
+    height: auto;
+    aspect-ratio: 69 / 77;
+    margin-inline: 0;
+    overflow: visible;
+    pointer-events: none;
+    isolation: isolate;
+  }
+}
+
+/* Below 1920: slightly smaller mic, further right — top/1920 mic unchanged */
+@media (width >= 64rem) and (width < 120rem) {
+  .careers-megaphone {
+    --careers-megaphone-w: clamp(11rem, 12vw, 13.25rem);
+    --careers-megaphone-arc-w: clamp(1.4rem, 2vw, 2.25rem);
+    --careers-megaphone-arc-h: clamp(3rem, 4.2vw, 4.75rem);
+
+    right: clamp(0rem, 0.65vw, 1rem);
+  }
+}
+
+/* 1920 Figma frame — mic size + position only (wave uses --careers-megaphone-horn-* above) */
+@media (width >= 120rem) {
+  .careers-megaphone {
+    --careers-megaphone-w: 17.25rem;
+    --careers-megaphone-arc-w: 3rem;
+    --careers-megaphone-arc-h: 6.25rem;
+    --careers-megaphone-arc-border: 0.7rem;
+    --careers-megaphone-arc-travel: 4.75rem;
+
+    top: 11rem;
+    right: 4.4375rem;
+  }
+}
+
+.careers-megaphone__rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 42% 48%;
+  animation: careers-megaphone-speak var(--careers-megaphone-cycle) ease-in-out infinite;
+  will-change: transform;
+}
+
+.careers-megaphone__img {
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.careers-megaphone__base {
+  z-index: 1;
+}
+
+.careers-megaphone__emit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+}
+
+/* Arc rings opening to the right from the horn mouth */
+.careers-megaphone__arc {
+  position: absolute;
+  top: var(--careers-megaphone-horn-top, 23.5%);
+  left: var(--careers-megaphone-horn-left, 49%);
+  width: var(--careers-megaphone-arc-w);
+  height: var(--careers-megaphone-arc-h);
+  margin-top: var(--careers-megaphone-arc-nudge-y, 0);
+  border-radius: 0 100% 100% 0;
+  border: var(--careers-megaphone-arc-border) solid rgba(210, 228, 255, 0.9);
+  border-left: none;
+  border-top-color: rgba(180, 205, 255, 0.45);
+  border-bottom-color: rgba(180, 205, 255, 0.45);
+  box-shadow: 0.35rem 0 0.85rem rgba(148, 178, 255, 0.35);
+  opacity: 0;
+  transform: rotate(var(--careers-megaphone-arc-angle, -24deg));
+  transform-origin: 0% 12%;
+  filter: blur(0.2px);
+  animation: careers-megaphone-arc var(--careers-megaphone-cycle)
+    cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.careers-megaphone__arc--1 {
+  animation-delay: 0s;
+}
+
+.careers-megaphone__arc--2 {
+  animation-delay: calc(var(--careers-megaphone-cycle) * 0.333);
+}
+
+.careers-megaphone__arc--3 {
+  animation-delay: calc(var(--careers-megaphone-cycle) * 0.666);
+}
+
+@keyframes careers-megaphone-arc {
+  0% {
+    transform: rotate(var(--careers-megaphone-arc-angle, -24deg)) translateX(0)
+      scale(0.28);
+    opacity: 0;
+  }
+
+  14% {
+    opacity: 0.88;
+  }
+
+  100% {
+    transform: rotate(var(--careers-megaphone-arc-angle, -24deg))
+      translateX(var(--careers-megaphone-arc-travel)) scale(1.42);
+    opacity: 0;
+  }
+}
+
+/* Short shake on the mic body when each wave fires */
+@keyframes careers-megaphone-speak {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+
+  4% {
+    transform: rotate(-2.25deg) translate(0.0625rem, -0.0625rem);
+  }
+
+  9% {
+    transform: rotate(1.75deg) translate(-0.05rem, 0.05rem);
+  }
+
+  14% {
+    transform: rotate(-1.25deg) translate(0.04rem, 0);
+  }
+
+  20% {
+    transform: rotate(0.5deg) translate(0, 0);
+  }
+
+  37% {
+    transform: rotate(-2deg) translate(0.05rem, -0.04rem);
+  }
+
+  42% {
+    transform: rotate(1.5deg) translate(-0.04rem, 0.04rem);
+  }
+
+  48% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+
+  70% {
+    transform: rotate(-1.75deg) translate(0.05rem, -0.03rem);
+  }
+
+  75% {
+    transform: rotate(1.25deg) translate(-0.03rem, 0.03rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-megaphone__rig {
+    animation: none;
+  }
+
+  .careers-megaphone__arc {
+    animation: none;
+    opacity: 0;
+  }
+}

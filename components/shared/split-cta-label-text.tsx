@@ -22,6 +22,10 @@ function getReducedMotionServerSnapshot() {
 
 export type SplitCtaLabelMotion = "roll" | "shift";
 
+/** Keeps label centered in the split CTA tile during static + roll hover */
+const labelCenterClass =
+  "inline-flex h-full min-w-0 max-w-full items-center justify-center text-center";
+
 type SplitCtaLabelTextProps = {
   label: string;
   rolling: boolean;
@@ -50,14 +54,16 @@ export function SplitCtaLabelText({
   const animateHover = rolling && !reducedMotion;
 
   if (!animateHover) {
-    return <span className={cn(className)}>{label}</span>;
+    return (
+      <span className={cn(labelCenterClass, className)}>{label}</span>
+    );
   }
 
   if (motionMode === "shift") {
     return (
       <motion.span
         key={rollKey}
-        className={cn("inline-block", className)}
+        className={cn(labelCenterClass, className)}
         initial={false}
         animate={{ y: -1, opacity: 1 }}
         transition={{ duration: 0.22, ease: [0.33, 1, 0.68, 1] }}
@@ -70,7 +76,7 @@ export function SplitCtaLabelText({
   return (
     <TextRoll
       key={rollKey}
-      className={className}
+      className={cn(labelCenterClass, className)}
       duration={0.26}
       getEnterDelay={(i) => i * 0.02}
       getExitDelay={(i) => i * 0.02 + 0.05}

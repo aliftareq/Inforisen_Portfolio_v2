@@ -30,7 +30,6 @@ export function BlogSection({ className }: BlogSectionProps) {
         <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
           <SectionMetaRow
             header={header}
-            sectionLineSrc={assets.sectionLine}
             titleId="blog-section-title"
           />
 

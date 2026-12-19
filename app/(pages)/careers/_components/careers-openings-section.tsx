@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
 
 import { CareersJobCard } from "./careers-job-card";
+import { CareersMegaphone } from "./careers-megaphone";
 import { SectionMetaRow } from "@/components/shared/section-scroll-meta";
 import type { CareersPageData } from "@/types/careers/page";
 
@@ -18,8 +18,7 @@ function jobRows(jobs: CareersPageData["openings"]["jobs"]) {
 }
 
 export function CareersOpeningsSection({ data }: CareersOpeningsSectionProps) {
-  const { header, headline, description, megaphoneSrc, sectionLine, cta, jobs } =
-    data;
+  const { header, headline, description, megaphoneSrc, cta, jobs } = data;
   const rows = jobRows(jobs);
 
   return (
@@ -27,25 +26,10 @@ export function CareersOpeningsSection({ data }: CareersOpeningsSectionProps) {
       className="careers-section-pad relative w-full bg-[rgba(247,247,247,0.69)]"
       aria-labelledby="careers-openings-title"
     >
-      <div
-        className="pointer-events-none absolute top-[176px] right-[71px] z-10 hidden h-[308px] w-[276px] overflow-hidden lg:block"
-        aria-hidden
-      >
-        <Image
-          src={megaphoneSrc}
-          alt=""
-          width={276}
-          height={308}
-          className="size-full object-contain"
-          sizes="276px"
-        />
-      </div>
-
       <div className="info_container flex w-full min-w-0 flex-col gap-10 lg:gap-16">
         <div className="flex w-full min-w-0 flex-col gap-6 sm:gap-[34px]">
           <SectionMetaRow
             header={header}
-            sectionLineSrc={sectionLine}
             titleId="careers-openings-title"
             staticMeta
             borderClassName="border-n50"
@@ -67,16 +51,7 @@ export function CareersOpeningsSection({ data }: CareersOpeningsSectionProps) {
           </div>
         </div>
 
-        <div className="flex justify-center lg:hidden" aria-hidden>
-          <Image
-            src={megaphoneSrc}
-            alt=""
-            width={276}
-            height={308}
-            className="h-[min(180px,40vw)] w-auto object-contain"
-            sizes="40vw"
-          />
-        </div>
+        <CareersMegaphone src={megaphoneSrc} />
 
         <div className="flex w-full min-w-0 flex-col gap-4">
           {rows.map((pair, rowIndex) => (

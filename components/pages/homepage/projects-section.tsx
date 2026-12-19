@@ -35,7 +35,6 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
         <div className="flex w-full min-w-0 flex-col items-center gap-[52px] sm:gap-[84px]">
           <SectionMetaRow
             header={header}
-            sectionLineSrc={assets.sectionLine}
             titleId="projects-section-title"
             borderClassName="border-[#4f586d]"
             indexClassName="text-white"

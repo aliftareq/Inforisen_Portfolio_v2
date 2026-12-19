@@ -27,7 +27,6 @@ export function HumanXAiSection({ className }: HumanXAiSectionProps) {
         <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
           <SectionMetaRow
             header={header}
-            sectionLineSrc={humanXAiData.assets.sectionLine}
             titleId="human-x-ai-title"
           />
 

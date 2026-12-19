@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
+import { SectionMetaAccent } from "@/components/shared/section-meta-accent";
 import { SplitNumberedCardList } from "@/components/shared/split-numbered-card-list";
 import { ServicesWhyChooseDesktopRow } from "@/components/pages/services/services-why-choose-desktop-row";
 import { servicesPageData } from "@/data/services/page";
@@ -15,17 +16,7 @@ export function ServicesWhyChooseSection() {
         <div className="flex flex-col gap-8 lg:gap-[34px]">
           <div className="flex w-full items-end justify-between border-b border-dashed border-[#c1c4cc] pb-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-[41px] w-0 items-center justify-center">
-                <span className="relative block h-0 w-[41px] rotate-90">
-                  <Image
-                    src={assets.sectionLine}
-                    alt=""
-                    width={41}
-                    height={2}
-                    className="block size-full max-w-none"
-                  />
-                </span>
-              </span>
+              <SectionMetaAccent />
               <div className="flex flex-col items-start gap-1">
                 <span className="text-sm font-headline text-[#4f586d]">
                   {header.index}

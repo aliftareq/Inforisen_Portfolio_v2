@@ -24,7 +24,6 @@ export function ServicesBenefitsSection() {
           <div className="flex flex-col gap-8 lg:gap-[34px]">
             <SectionMetaRow
               header={header}
-              sectionLineSrc={assets.sectionLine}
               titleId="services-benefits-title"
             />
 

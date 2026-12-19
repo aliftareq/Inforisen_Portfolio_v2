@@ -26,7 +26,6 @@ export function FaqSection({ className }: FaqSectionProps) {
         <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
           <SectionMetaRow
             header={header}
-            sectionLineSrc={assets.sectionLine}
             titleId="faq-title"
           />
 

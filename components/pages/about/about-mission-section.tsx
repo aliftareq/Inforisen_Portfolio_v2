@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HeadingScriptAccent } from "@/components/shared/heading-script-accent";
+import { SectionMetaAccent } from "@/components/shared/section-meta-accent";
 
 import { AboutMissionGallery } from "@/components/pages/about/about-mission-gallery";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
@@ -9,8 +10,7 @@ import "@/styles/about-mission.css";
 
 export function AboutMissionSection() {
   const { mission } = aboutPageData;
-  const { header, headline, description, cta, wordmark, gallery, assets } =
-    mission;
+  const { header, headline, description, cta, wordmark, gallery } = mission;
 
   return (
     <section className="about-mission__section w-full bg-white px-[20px] py-10 lg:py-12">
@@ -21,17 +21,7 @@ export function AboutMissionSection() {
               <div className="flex flex-col gap-8 lg:gap-16">
                 <div className="flex flex-col gap-7">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-[41px] w-0 items-center justify-center">
-                      <span className="relative block h-0 w-[41px] rotate-90">
-                        <Image
-                          src={assets.sectionLine}
-                          alt=""
-                          width={41}
-                          height={2}
-                          className="block size-full max-w-none"
-                        />
-                      </span>
-                    </span>
+                    <SectionMetaAccent />
                     <div className="flex flex-col items-start gap-1">
                       <span className="text-sm font-headline text-white">
                         {header.index}

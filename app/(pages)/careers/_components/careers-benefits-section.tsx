@@ -42,7 +42,6 @@ export function CareersBenefitsSection({ data }: CareersBenefitsSectionProps) {
           <div className="flex flex-col gap-6 sm:gap-[34px]">
             <SectionMetaRow
               header={header}
-              sectionLineSrc="/images/pages/home/about/section-line.svg"
               titleId="careers-benefits-title"
               borderClassName="border-n400"
               indexClassName="text-white"

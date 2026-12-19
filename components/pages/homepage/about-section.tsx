@@ -38,7 +38,6 @@ export function AboutSection({ className }: AboutSectionProps) {
         <AboutPinChromeDim className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip pb-12 lg:pb-16">
           <SectionMetaRow
             header={header}
-            sectionLineSrc={assets.sectionLine}
             titleId="about-section-title"
           />
 

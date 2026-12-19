@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   createContext,
   useCallback,
@@ -20,6 +19,7 @@ import {
 } from "motion/react";
 
 import type { SectionMetaHeader } from "@/types/shared/section-meta";
+import { SectionMetaAccent } from "@/components/shared/section-meta-accent";
 import { cn } from "@/lib/utils";
 
 const CENTER_CLUSTER_GAP_PX = 24;
@@ -101,7 +101,6 @@ export function SectionScrollProvider({
 
 export type SectionMetaRowProps = {
   header: SectionMetaHeader;
-  sectionLineSrc: string;
   titleId: string;
   className?: string;
   borderClassName?: string;
@@ -127,7 +126,6 @@ function progressToOffsets(
 
 function SectionMetaRowStatic({
   header,
-  sectionLineSrc,
   titleId,
   className,
   borderClassName = "border-[#c1c4cc]",
@@ -144,17 +142,7 @@ function SectionMetaRowStatic({
       )}
     >
       <div className="flex shrink-0 items-center gap-3">
-        <span className="flex h-[41px] w-0 items-center justify-center">
-          <span className="relative block h-0 w-[41px] rotate-90">
-            <Image
-              src={sectionLineSrc}
-              alt=""
-              width={41}
-              height={2}
-              className="block size-full max-w-none"
-            />
-          </span>
-        </span>
+        <SectionMetaAccent />
         <div className="flex flex-col items-start gap-1">
           <span
             className={cn(
@@ -185,7 +173,6 @@ function SectionMetaRowStatic({
 
 export function SectionMetaRow({
   header,
-  sectionLineSrc,
   titleId,
   className,
   borderClassName = "border-[#c1c4cc]",
@@ -198,7 +185,6 @@ export function SectionMetaRow({
     return (
       <SectionMetaRowStatic
         header={header}
-        sectionLineSrc={sectionLineSrc}
         titleId={titleId}
         className={className}
         borderClassName={borderClassName}
@@ -313,17 +299,7 @@ export function SectionMetaRow({
         className="flex shrink-0 items-center gap-3 will-change-transform"
         style={{ x: leftX }}
       >
-        <span className="flex h-[41px] w-0 items-center justify-center">
-          <span className="relative block h-0 w-[41px] rotate-90">
-            <Image
-              src={sectionLineSrc}
-              alt=""
-              width={41}
-              height={2}
-              className="block size-full max-w-none"
-            />
-          </span>
-        </span>
+        <SectionMetaAccent />
         <div className="flex flex-col items-start gap-1">
           <span
             className={cn(
