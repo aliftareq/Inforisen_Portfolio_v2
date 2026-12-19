@@ -30,6 +30,7 @@ export function ContactInquiryForm({
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
+    window.dispatchEvent(new CustomEvent("robot:love"));
   }
 
   return (

@@ -35,7 +35,6 @@ export type FooterLegal = {
 
 export type FooterData = {
   assets: {
-    backgroundSrc: string;
     logoMarkSrc: string;
     logoWordmarkSrc: string;
     watermarkSrc: string;

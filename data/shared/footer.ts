@@ -2,7 +2,6 @@ import type { FooterData } from "@/types/shared/footer";
 
 export const footerData: FooterData = {
   assets: {
-    backgroundSrc: "/images/shared/footer-bg.svg",
     logoMarkSrc: "/images/shared/logo-mark.png",
     logoWordmarkSrc: "/images/shared/footer-wordmark.png",
     watermarkSrc: "/images/shared/footer/watermark-wordmark.png",

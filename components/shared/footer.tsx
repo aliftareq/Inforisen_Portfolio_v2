@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { FooterBackground } from "@/components/shared/footer-background";
 import { FooterScrollTop } from "@/components/shared/footer-scroll-top";
 import { LogoMark } from "@/components/shared/logo-mark";
 import { LinkTo } from "@/components/shared/link-to";
@@ -60,6 +61,7 @@ export function Footer({ className }: FooterProps) {
     <footer
       className={cn(
         "relative mt-auto overflow-visible px-5 pb-5 pt-[clamp(2rem,calc(49px*100vw/1880px),49px)]",
+        "max-sm:px-3 max-sm:pb-3",
         "min-[1024px]:px-3 min-[1024px]:pb-3",
         "min-[1280px]:px-4 min-[1280px]:pb-4",
         "min-[1440px]:px-5 min-[1440px]:pb-5",
@@ -67,29 +69,16 @@ export function Footer({ className }: FooterProps) {
       )}
     >
       <div className="relative w-full [container-type:inline-size]">
-        <FooterScrollTop
-          arrowSrc={assets.scrollTopArrowSrc}
-          dotSrc={assets.scrollTopDotSrc}
-        />
-        <div
-          className={cn(
-            "relative w-full overflow-hidden text-white",
-            "rounded-[48px] lg:rounded-[36px] min-[1440px]:rounded-[48px]",
-          )}
-        >
-        <div className="pointer-events-none absolute inset-0 -z-10 min-h-[600px]">
-          <Image
-            src={assets.backgroundSrc}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[center_top]"
+        <div className="relative isolate w-full text-white">
+          <FooterScrollTop
+            arrowSrc={assets.scrollTopArrowSrc}
+            dotSrc={assets.scrollTopDotSrc}
           />
-        </div>
+          <FooterBackground />
 
-        <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-[38px] px-6 pt-[98px] pb-12 sm:px-10 lg:px-0">
-        <div className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
-          <div className="flex max-w-[276px] flex-col justify-between gap-10">
+          <div className="relative z-[1] mx-auto flex w-full max-w-[1320px] flex-col gap-[38px] px-6 pb-12 pt-[max(3.25rem,calc(56px*100cqw/1880px))] max-sm:gap-8 max-sm:px-4 max-sm:pb-10 sm:px-6 sm:pt-[4.25rem] lg:px-6 lg:pt-[98px] xl:px-0 xl:pt-[106px]">
+            <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 md:gap-x-12 lg:grid-cols-[276px_minmax(0,1fr)_auto_252px] lg:items-start lg:gap-x-6 xl:gap-x-10">
+          <div className="flex max-w-[276px] flex-col justify-between gap-10 max-sm:max-w-none sm:col-span-1 sm:max-w-none">
             <div className="flex flex-col gap-5">
               <LinkTo
                 href={logo.href}
@@ -122,43 +111,43 @@ export function Footer({ className }: FooterProps) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-5">
-            <p className="text-lg font-headline leading-[1.3] text-white">{services.title}</p>
-            <div className="flex flex-col gap-8 sm:flex-row sm:gap-8">
-              {services.columns.map((column, columnIndex) => (
-                <ul key={columnIndex} className="flex flex-col gap-4">
-                  {column.map((link) => (
-                    <li key={link.href}>
-                      <LinkTo
-                        href={link.href}
-                        className="text-base font-headline leading-[1.35] text-n40 transition-colors hover:text-white"
-                      >
-                        {link.label}
-                      </LinkTo>
-                    </li>
-                  ))}
-                </ul>
-              ))}
+            <div className="flex min-w-0 flex-col gap-5">
+              <p className="text-lg font-headline leading-[1.3] text-white">{services.title}</p>
+              <div className="flex flex-col gap-8 md:flex-row md:gap-8 lg:flex-row lg:gap-8">
+                {services.columns.map((column, columnIndex) => (
+                  <ul key={columnIndex} className="flex shrink-0 flex-col gap-4">
+                    {column.map((link) => (
+                      <li key={link.href}>
+                        <LinkTo
+                          href={link.href}
+                          className="text-base font-headline leading-[1.35] text-n40 transition-colors hover:text-white md:whitespace-nowrap lg:whitespace-nowrap"
+                        >
+                          {link.label}
+                        </LinkTo>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-col gap-5">
-            <p className="text-lg font-headline leading-[1.3] text-white">{quickLinks.title}</p>
-            <ul className="flex flex-col gap-4">
-              {quickLinks.links.map((link) => (
-                <li key={link.href}>
-                  <LinkTo
-                    href={link.href}
-                    className="text-base font-headline leading-[1.35] text-n40 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </LinkTo>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="flex min-w-0 flex-col gap-5 sm:col-span-1">
+              <p className="text-lg font-headline leading-[1.3] text-white">{quickLinks.title}</p>
+              <ul className="flex flex-col gap-4">
+                {quickLinks.links.map((link) => (
+                  <li key={link.href}>
+                    <LinkTo
+                      href={link.href}
+                      className="text-base font-headline leading-[1.35] text-n40 transition-colors hover:text-white md:whitespace-nowrap lg:whitespace-nowrap"
+                    >
+                      {link.label}
+                    </LinkTo>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="flex w-full max-w-[252px] flex-col justify-between gap-10">
+          <div className="flex w-full flex-col justify-between gap-10 sm:col-span-1 sm:max-w-none lg:max-w-[252px]">
             <div className="flex flex-col gap-5">
               <p className="text-lg font-headline leading-[1.3] text-white">{contact.title}</p>
               <ul className="flex flex-col gap-3">
@@ -194,8 +183,8 @@ export function Footer({ className }: FooterProps) {
         </div>
 
         <div className="w-full">
-          <div className="flex w-full flex-col items-stretch justify-between gap-6 rounded-[20px] border border-[rgba(196,196,196,0.2)] bg-gradient-to-b from-[rgba(128,128,128,0.14)] to-[rgba(136,136,136,0.14)] py-5 pl-7 pr-5 lg:flex-row lg:items-center">
-            <div className="text-[28px] font-headline leading-[1.4] tracking-[-0.64px] text-white sm:text-[32px]">
+          <div className="flex w-full flex-row items-center justify-between gap-4 rounded-[20px] border border-[rgba(196,196,196,0.2)] bg-gradient-to-b from-[rgba(128,128,128,0.14)] to-[rgba(136,136,136,0.14)] py-5 pl-5 pr-4 sm:gap-6 sm:pl-7 sm:pr-5">
+            <div className="min-w-0 flex-1 text-[22px] font-headline leading-[1.35] tracking-[-0.64px] text-white sm:text-[28px] sm:leading-[1.4] lg:text-[32px]">
               <p className="mb-0 whitespace-pre-wrap">{cta.headingLine1}</p>
               <p>
                 {cta.headingPrefix}
@@ -205,10 +194,16 @@ export function Footer({ className }: FooterProps) {
             </div>
             <LinkTo
               href={cta.href}
-              className="flex h-[118px] w-full max-w-[159px] shrink-0 flex-col items-center justify-center gap-3 self-center rounded-[20px] bg-gradient-to-b from-[rgba(20,134,255,0.95)] via-[rgba(121,184,255,0.95)] to-[rgba(125,192,255,0.95)] p-8 transition-opacity hover:opacity-95 lg:self-auto"
+              className="flex h-[84px] w-[112px] shrink-0 flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[rgba(20,134,255,0.95)] via-[rgba(121,184,255,0.95)] to-[rgba(125,192,255,0.95)] p-4 transition-opacity hover:opacity-95 sm:h-[118px] sm:w-[159px] sm:gap-3 sm:rounded-[20px] sm:p-8"
             >
-              <Image src={cta.iconSrc} alt="" width={24} height={24} className="size-6" />
-              <span className="whitespace-nowrap text-base leading-[1.35] text-white">
+              <Image
+                src={cta.iconSrc}
+                alt=""
+                width={24}
+                height={24}
+                className="size-5 sm:size-6"
+              />
+              <span className="whitespace-nowrap text-sm leading-[1.35] text-white sm:text-base">
                 {cta.buttonLabel}
               </span>
             </LinkTo>
@@ -225,13 +220,16 @@ export function Footer({ className }: FooterProps) {
               className="pointer-events-none object-cover object-center"
             />
           </div>
-          <div className="flex w-full flex-col items-start justify-between gap-4 rounded-2xl bg-[rgba(125,125,125,0.23)] px-7 py-[18px] text-sm text-white lg:flex-row lg:items-center">
+          <div className="flex w-full flex-col items-center justify-between gap-4 rounded-2xl bg-[rgba(125,125,125,0.23)] px-3 py-[18px] text-center text-sm text-white sm:px-6 lg:flex-row lg:items-center lg:px-7 lg:text-left">
             <p className="leading-[1.35]">
               <span>{legal.copyrightPrefix} </span>
               <span className="font-semibold">{legal.brandName} </span>
               <span>{legal.copyrightSuffix}</span>
             </p>
-            <nav aria-label="Legal" className="flex flex-wrap gap-6">
+            <nav
+              aria-label="Legal"
+              className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:justify-end"
+            >
               {legal.links.map((link) => (
                 <LinkTo
                   key={link.href}
