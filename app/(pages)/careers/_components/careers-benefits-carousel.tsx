@@ -21,7 +21,7 @@ export function BenefitCard({
     <article
       data-benefit-slide
       className={cn(
-        "flex h-[min(280px,70vw)] min-h-[240px] w-[min(100%,calc(100vw-3.5rem))] shrink-0 snap-start flex-col justify-between rounded-2xl bg-[#dbebff] p-5 text-[#13203b] sm:rounded-3xl sm:p-6",
+        "flex h-[min(280px,70vw)] min-h-[240px] w-full max-w-full shrink-0 basis-full snap-start flex-col justify-between rounded-2xl bg-[#dbebff] p-5 text-[#13203b] sm:rounded-3xl sm:p-6",
         className,
       )}
     >
@@ -48,7 +48,7 @@ export const CareersBenefitsCarousel = forwardRef<
     <div className={cn("w-full min-w-0", className)}>
       <div
         ref={ref}
-        className="-mx-1 flex w-full gap-4 overflow-x-auto scroll-smooth px-1 pb-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex w-full min-w-0 gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="region"
         aria-label="Employee benefits"
       >

@@ -3,7 +3,8 @@
 .careers-page {
   --careers-section-py: 4rem;
   --careers-section-gap: 2.5rem;
-  --careers-intro-overlap: clamp(7.5rem, 28vw, 14rem);
+  /* Short mobile hero — moderate pull so video sits under headline */
+  --careers-intro-overlap: clamp(5.75rem, 15svh, 8.5rem);
   --careers-gallery-height: 260px;
 }
 
@@ -11,8 +12,14 @@
   .careers-page {
     --careers-section-py: 5rem;
     --careers-section-gap: 3rem;
-    --careers-intro-overlap: clamp(12rem, 38vw, 22rem);
+    --careers-intro-overlap: clamp(10rem, 24svh, 16rem);
     --careers-gallery-height: 320px;
+  }
+}
+
+@media (width >= 48rem) and (width < 64rem) {
+  .careers-page {
+    --careers-intro-overlap: clamp(14rem, 30svh, 22rem);
   }
 }
 
@@ -31,6 +38,22 @@
 
 .careers-page .careers-section-gap {
   gap: var(--careers-section-gap);
+}
+
+/* Benefits “Know About Us” — mobile scale anchors flush left on the headline row */
+@media (width < 40rem) {
+  .careers-benefits-headline-row .careers-benefits-cta.built-split-cta:not(.built-split-cta--sm) {
+    transform: scale(0.86);
+    transform-origin: left center;
+  }
+}
+
+/* Jobs carousel peek — no ancestor clip on mobile; track scrolls, not hidden */
+@media (width < 64rem) {
+  .careers-openings-section .careers-jobs-carousel__track {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
 }
 
 .careers-intro {

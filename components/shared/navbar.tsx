@@ -47,10 +47,63 @@ export function Navbar({
 
   const useOverlayChrome = isOverlay && !(sticky && isScrolled);
 
+  const logoLinkClassName = cn(
+    "relative flex shrink-0 items-center gap-2",
+    "max-lg:origin-left max-lg:scale-[0.82] max-lg:gap-1.5",
+  );
+
+  const ctaLinkClassName = cn(
+    "flex shrink-0 items-center gap-2 rounded-[11.435px] bg-white",
+    "py-3 pl-3 pr-3.5",
+    "shadow-[0_4.447px_6.671px_rgba(0,0,0,0.16)]",
+    "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
+    "max-lg:gap-0 max-lg:p-2.5",
+  );
+
+  const logoLockup = (
+    <LinkTo
+      href={logo.href}
+      className={logoLinkClassName}
+      aria-label={logo.alt}
+    >
+      <LogoMark priority />
+      <Image
+        src={
+          useOverlayChrome
+            ? "/images/shared/footer-wordmark.png"
+            : logo.wordmarkSrc
+        }
+        alt={logo.alt}
+        width={163}
+        height={38}
+        className={cn(
+          "h-[38px] w-[163px] object-cover",
+          useOverlayChrome && "object-left",
+        )}
+        priority
+      />
+    </LinkTo>
+  );
+
+  const ctaLink = (
+    <LinkTo
+      href={cta.href}
+      className={ctaLinkClassName}
+      aria-label={cta.label}
+    >
+      <span className="relative flex h-[37px] w-[42px] shrink-0 items-center justify-center overflow-visible">
+        <RobotEyes size={42} />
+      </span>
+      <span className="text-18-l-medium max-lg:hidden whitespace-nowrap">
+        {cta.label}
+      </span>
+    </LinkTo>
+  );
+
   return (
     <header
       className={cn(
-        "flex w-full justify-center px-6 pt-9 pb-3 sm:px-10",
+        "flex w-full justify-center px-6 pb-3 pt-[max(1.125rem,env(safe-area-inset-top))] sm:px-10 lg:pt-9",
         sticky && "sticky top-0 z-[60] bg-transparent",
         floating && "absolute inset-x-0 top-0 z-50 bg-transparent",
         !sticky &&
@@ -64,52 +117,10 @@ export function Navbar({
       <div className="flex w-full max-w-[1320px] items-center justify-between lg:h-[54px] lg:w-[1320px] lg:max-w-[1320px]">
         {entranceMotion ? (
           <FadeSlideIn direction="left" delay={0.08} duration={0.8}>
-            <LinkTo
-              href={logo.href}
-              className="relative flex shrink-0 items-center gap-2"
-              aria-label={logo.alt}
-            >
-              <LogoMark priority />
-              <Image
-                src={
-                  useOverlayChrome
-                    ? "/images/shared/footer-wordmark.png"
-                    : logo.wordmarkSrc
-                }
-                alt={logo.alt}
-                width={163}
-                height={38}
-                className={cn(
-                  "h-[38px] w-[163px] object-cover",
-                  useOverlayChrome && "object-left",
-                )}
-                priority
-              />
-            </LinkTo>
+            {logoLockup}
           </FadeSlideIn>
         ) : (
-          <LinkTo
-            href={logo.href}
-            className="relative flex shrink-0 items-center gap-2"
-            aria-label={logo.alt}
-          >
-            <LogoMark priority />
-            <Image
-              src={
-                useOverlayChrome
-                  ? "/images/shared/footer-wordmark.png"
-                  : logo.wordmarkSrc
-              }
-              alt={logo.alt}
-              width={163}
-              height={38}
-              className={cn(
-                "h-[38px] w-[163px] object-cover",
-                useOverlayChrome && "object-left",
-              )}
-              priority
-            />
-          </LinkTo>
+          logoLockup
         )}
 
         {links.length > 0 ? (
@@ -128,40 +139,10 @@ export function Navbar({
 
         {entranceMotion ? (
           <FadeSlideIn direction="right" delay={0.16} duration={0.8}>
-            <LinkTo
-              href={cta.href}
-              className={cn(
-                "flex shrink-0 items-center gap-2 rounded-[11.435px] bg-white",
-                "py-3 pl-3 pr-3.5",
-                "shadow-[0_4.447px_6.671px_rgba(0,0,0,0.16)]",
-                "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
-              )}
-            >
-              <span className="relative flex h-[37px] w-[42px] shrink-0 items-center justify-center overflow-visible">
-                <RobotEyes size={42} />
-              </span>
-              <span className="text-18-l-medium whitespace-nowrap">
-                {cta.label}
-              </span>
-            </LinkTo>
+            {ctaLink}
           </FadeSlideIn>
         ) : (
-          <LinkTo
-            href={cta.href}
-            className={cn(
-              "flex shrink-0 items-center gap-2 rounded-[11.435px] bg-white",
-              "py-3 pl-3 pr-3.5",
-              "shadow-[0_4.447px_6.671px_rgba(0,0,0,0.16)]",
-              "transition-shadow hover:shadow-[0_6px_10px_rgba(0,0,0,0.18)]",
-            )}
-          >
-            <span className="relative flex h-[37px] w-[42px] shrink-0 items-center justify-center overflow-visible">
-              <RobotEyes size={42} />
-            </span>
-            <span className="text-18-l-medium whitespace-nowrap">
-              {cta.label}
-            </span>
-          </LinkTo>
+          ctaLink
         )}
       </div>
     </header>

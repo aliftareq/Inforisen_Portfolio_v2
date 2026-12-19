@@ -7,9 +7,7 @@ import { AboutWhyWorkSection } from "@/components/pages/about/about-why-work-sec
 import { FaqSection } from "@/components/pages/homepage/faq-section";
 import { AiAvatarSection } from "@/components/shared/ai-avatar-section";
 import { Navbar } from "@/components/shared/navbar";
-
-const navbarChromeClassName =
-  "col-start-1 row-start-1 self-start !px-[max(1.5rem,calc((100%-1320px)/2))] pt-[max(2.25rem,env(safe-area-inset-top))] pb-3";
+import { floatingNavbarChromeClassName } from "@/lib/floating-navbar-chrome";
 
 export function AboutPage() {
   return (
@@ -24,7 +22,7 @@ export function AboutPage() {
         <FaqSection />
         <AiAvatarSection />
       </div>
-      <Navbar floating className={navbarChromeClassName} />
+      <Navbar floating className={floatingNavbarChromeClassName} />
     </div>
   );
 }

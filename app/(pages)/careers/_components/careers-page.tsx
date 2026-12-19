@@ -1,35 +1,24 @@
-import { CareersBenefitsSection } from "./careers-benefits-section";
-import { CareersGallerySection } from "./careers-gallery-section";
-import { CareersHeroSection } from "./careers-hero-section";
-import { CareersIntroSection } from "./careers-intro-section";
-import { CareersOpeningsSection } from "./careers-openings-section";
-import { FaqSection } from "@/components/pages/homepage/faq-section";
-import { AiAvatarSection } from "@/components/shared/ai-avatar-section";
+import { CareersPageRevealLayout } from "./careers-page-reveal-layout";
 import { Navbar } from "@/components/shared/navbar";
 import { careersPageData } from "@/data/careers/page";
+import { floatingNavbarChromeClassName } from "@/lib/floating-navbar-chrome";
 import "@/styles/careers-page.css";
-
-const navbarChromeClassName =
-  "col-start-1 row-start-1 self-start !px-[max(1rem,calc((100%-1320px)/2))] sm:!px-[max(1.5rem,calc((100%-1320px)/2))] pt-[max(2.25rem,env(safe-area-inset-top))] pb-3";
 
 export function CareersPage() {
   const { hero, highlights, openings, benefits, gallery } = careersPageData;
 
   return (
     <div className="careers-page grid flex-1 grid-cols-1">
-      <div className="col-start-1 row-start-1 flex flex-col overflow-x-clip bg-white">
-        <CareersHeroSection hero={hero} />
-        <CareersIntroSection
-          bannerVideo={hero.assets.bannerVideo}
+      <div className="col-start-1 row-start-1 flex flex-col overflow-x-clip bg-white max-lg:overflow-x-visible">
+        <CareersPageRevealLayout
+          hero={hero}
           highlights={highlights}
+          openings={openings}
+          benefits={benefits}
+          gallery={gallery}
         />
-        <CareersOpeningsSection data={openings} />
-        <CareersBenefitsSection data={benefits} />
-        <CareersGallerySection gallery={gallery} />
-        <FaqSection />
-        <AiAvatarSection />
       </div>
-      <Navbar floating className={navbarChromeClassName} />
+      <Navbar floating className={floatingNavbarChromeClassName} />
     </div>
   );
 }

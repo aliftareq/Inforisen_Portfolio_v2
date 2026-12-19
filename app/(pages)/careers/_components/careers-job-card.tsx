@@ -1,17 +1,23 @@
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import type { CareersJob } from "@/types/careers/page";
 import type { SplitCtaVariant } from "@/lib/split-cta-presets";
+import { cn } from "@/lib/utils";
 
 type CareersJobCardProps = {
   job: CareersJob;
   cta: { label: string; variant: SplitCtaVariant };
+  className?: string;
 };
 
-export function CareersJobCard({ job, cta }: CareersJobCardProps) {
+export function CareersJobCard({ job, cta, className }: CareersJobCardProps) {
   if (job.comingSoon) {
     return (
       <article
-        className="relative flex h-auto min-h-[200px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#d8ebff] px-6 py-[22px] shadow-[0px_2px_6px_rgba(154,154,154,0.12)] sm:h-[232px] sm:min-h-[232px]"
+        data-job-slide
+        className={cn(
+          "relative flex h-auto min-h-[200px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#d8ebff] px-6 py-[22px] shadow-[0px_2px_6px_rgba(154,154,154,0.12)] sm:h-[232px] sm:min-h-[232px]",
+          className,
+        )}
         style={{
           backgroundImage:
             "linear-gradient(179.1deg, rgba(215, 235, 255, 0.498) 2.11%, rgba(255, 255, 255, 0.6) 95.77%)",
@@ -34,7 +40,11 @@ export function CareersJobCard({ job, cta }: CareersJobCardProps) {
 
   return (
     <article
-      className="flex w-full min-w-0 flex-col items-start rounded-2xl border border-[#d8ebff] px-6 py-[22px] shadow-[0px_2px_6px_rgba(154,154,154,0.12)]"
+      data-job-slide
+      className={cn(
+        "flex w-full min-w-0 flex-col items-start rounded-2xl border border-[#d8ebff] px-6 py-[22px] shadow-[0px_2px_6px_rgba(154,154,154,0.12)]",
+        className,
+      )}
       style={{
         backgroundImage:
           "linear-gradient(179.1deg, rgba(215, 235, 255, 0.498) 2.11%, rgba(255, 255, 255, 0.6) 95.77%)",

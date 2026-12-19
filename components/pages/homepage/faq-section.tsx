@@ -12,9 +12,11 @@ import { cn } from "@/lib/utils";
 
 type FaqSectionProps = {
   className?: string;
+  /** Careers (and similar): no block padding / tighter gap below lg */
+  compactOnMobile?: boolean;
 };
 
-export function FaqSection({ className }: FaqSectionProps) {
+export function FaqSection({ className, compactOnMobile }: FaqSectionProps) {
   const { header, headline, description, cta, items, assets } = faqData;
 
   return (
@@ -22,7 +24,12 @@ export function FaqSection({ className }: FaqSectionProps) {
       className={cn("relative w-full bg-white text-[#222e48]", className)}
       aria-labelledby="faq-title"
     >
-      <div className="info_container flex w-full min-w-0 flex-col gap-12 overflow-x-clip py-[100px] lg:gap-16">
+      <div
+        className={cn(
+          "info_container flex w-full min-w-0 flex-col overflow-x-clip py-[100px] gap-12 lg:gap-16",
+          compactOnMobile && "max-lg:gap-8 max-lg:py-0",
+        )}
+      >
         <div className="flex w-full min-w-0 flex-col gap-8 lg:gap-[34px]">
           <SectionMetaRow
             header={header}

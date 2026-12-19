@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 
+import { CareersSectionReveal } from "./careers-section-reveal";
 import type { CareersHighlight } from "@/types/careers/page";
 
 type CareersIntroSectionProps = {
@@ -13,29 +16,34 @@ export function CareersIntroSection({
 }: CareersIntroSectionProps) {
   return (
     <section
-      className="careers-intro relative z-10 px-0 pb-10 pt-8 sm:pb-14 sm:pt-12 lg:pb-[60px] lg:pt-[60px]"
+      className="careers-intro relative z-[5] px-0 pb-10 pt-0 sm:pb-14 sm:pt-6 lg:pb-[60px] lg:pt-[60px]"
       aria-label="Careers culture"
     >
       <div className="info_container careers-section-gap flex w-full min-w-0 flex-col">
-        <div className="relative aspect-[16/10] max-h-[min(520px,72vh)] w-full overflow-hidden rounded-2xl bg-black sm:rounded-3xl">
-          <video
-            className="size-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/images/pages/about/hero/carousel-wide.jpg"
-          >
-            <source src={bannerVideo} type="video/mp4" />
-          </video>
-        </div>
+        {/* After hero copy rise (~0.32s delay + ~1.05s duration) */}
+        <CareersSectionReveal delay={1.35}>
+          <div className="relative aspect-[16/10] max-h-[min(520px,72vh)] w-full overflow-hidden rounded-2xl bg-black sm:rounded-3xl">
+            <video
+              className="size-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/images/pages/about/hero/carousel-wide.jpg"
+            >
+              <source src={bannerVideo} type="video/mp4" />
+            </video>
+          </div>
+        </CareersSectionReveal>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {highlights.map((item) => (
-            <HighlightPill key={item.id} item={item} />
-          ))}
-        </div>
+        <CareersSectionReveal delay={1.55}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {highlights.map((item) => (
+              <HighlightPill key={item.id} item={item} />
+            ))}
+          </div>
+        </CareersSectionReveal>
       </div>
     </section>
   );

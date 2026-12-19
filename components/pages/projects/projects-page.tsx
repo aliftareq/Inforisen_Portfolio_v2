@@ -1,11 +1,9 @@
 import { AiAvatarSection } from "@/components/shared/ai-avatar-section";
 import { Navbar } from "@/components/shared/navbar";
+import { floatingNavbarChromeClassName } from "@/lib/floating-navbar-chrome";
 
 import { ProjectsHeroSection } from "./projects-hero-section";
 import { ProjectsListingSection } from "./projects-listing-section";
-
-const navbarChromeClassName =
-  "col-start-1 row-start-1 self-start !px-[max(1.5rem,calc((100%-1320px)/2))] pt-[max(2.25rem,env(safe-area-inset-top))] pb-3";
 
 export function ProjectsPage() {
   return (
@@ -15,7 +13,7 @@ export function ProjectsPage() {
         <ProjectsListingSection />
         <AiAvatarSection />
       </div>
-      <Navbar floating className={navbarChromeClassName} />
+      <Navbar floating className={floatingNavbarChromeClassName} />
     </div>
   );
 }
