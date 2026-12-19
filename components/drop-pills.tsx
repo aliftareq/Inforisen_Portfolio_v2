@@ -162,12 +162,18 @@ export function DropPills({
     const applyPhoneHomes = () => {
       const pack = phonePackRef.current;
       if (!pack || !boxW || !boxH) return;
+      const sizes = basePills.current.map((_, index) => {
+        const node = els.current[index];
+        if (!node) return { w: 0, h: 0 };
+        return { w: node.offsetWidth, h: node.offsetHeight };
+      });
       const homes = layoutPhonePillHomes(
         basePills.current,
         boxW,
         boxH,
         pack.scale,
         pack.viewportWidth,
+        sizes,
       );
       data.current = homes;
       items.current.forEach((it, idx) => {
@@ -334,6 +340,17 @@ export function DropPills({
         } as Item;
       });
       cachePillSizes();
+      if (phonePackRef.current) {
+        applyPhoneHomes();
+        items.current.forEach((it, idx) => {
+          const p = data.current[idx];
+          if (!p) return;
+          const t = homeTarget(p, boxW, boxH);
+          it.homeX = t.x;
+          it.homeY = t.y;
+          it.homeAngle = t.a;
+        });
+      }
     };
 
     const step = () => {
