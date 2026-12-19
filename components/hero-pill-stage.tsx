@@ -36,9 +36,10 @@ export function HeroPillStage({ pills, active }: { pills: DropPill[]; active: bo
 
     const isPhone = size.w < 768;
     const yOffset = height - DESKTOP_H;
+    const withDesktopY = pills.map((p) => ({ ...p, y: p.y + yOffset }));
     const placed = isPhone
-      ? layoutPhonePillHomes(pills, width, height, scale, size.w)
-      : pills.map((p) => ({ ...p, y: p.y + yOffset }));
+      ? layoutPhonePillHomes(withDesktopY, width, height, scale, size.w)
+      : withDesktopY;
 
     stage = (
       <div

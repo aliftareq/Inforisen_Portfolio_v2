@@ -41,7 +41,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
   const panel = (
     <div className="services-showcase-card__panel-shell min-h-[240px] flex-1 overflow-hidden rounded-3xl border border-[#f4f4f4] bg-white lg:min-h-[572px] lg:w-[705px] lg:shrink-0">
       <div className="services-showcase-card__panel flex min-h-full flex-col justify-center px-5 py-6 lg:min-h-[572px] lg:justify-start">
-        <div className="flex flex-col gap-7">
+        <div className="flex flex-col gap-4 lg:gap-7">
           <div className="flex items-center gap-1">
             <Image
               src={assets.serviceBadge}
@@ -55,7 +55,7 @@ export function ServiceCard({ item, assets }: ServiceCardProps) {
             </span>
           </div>
 
-          <div className="relative flex flex-col gap-12 lg:gap-[94px]">
+          <div className="relative flex flex-col gap-8 lg:gap-[94px]">
             <div className="relative w-full max-w-[663px]">
               <div className="flex flex-col items-start gap-3 pr-14 text-left lg:pr-0">
                 <h2 className="text-[clamp(1.75rem,4vw,48px)] leading-[1.2] font-headline text-[#13203b]">

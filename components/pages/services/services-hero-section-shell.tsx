@@ -36,7 +36,7 @@ export function ServicesHeroSectionShell({
   return (
     <section
       ref={sectionRef}
-      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] max-lg:h-[min(100svh,736px)] max-lg:max-h-[min(100svh,736px)]"
+      className="services-page-hero relative isolate grid h-[882px] w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] max-lg:h-[min(96svh,680px)] max-lg:max-h-[min(96svh,680px)]"
     >
       <ServicesHeroFrameBackground frameMarkup={frameMarkup} inView={inView} />
 

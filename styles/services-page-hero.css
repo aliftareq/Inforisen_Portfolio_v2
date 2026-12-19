@@ -65,8 +65,17 @@
 
 @media (max-width: 767px) {
   .services-page-hero {
-    height: min(100svh, 736px);
-    max-height: min(100svh, 736px);
+    height: min(90svh, 600px);
+    max-height: min(90svh, 600px);
+  }
+
+  .services-page-hero .services-hero-content {
+    gap: 0.75rem;
+    padding-top: max(7.5rem, calc(env(safe-area-inset-top) + 5rem));
+  }
+
+  .services-page-hero .services-hero-content > div:first-child {
+    gap: 0.625rem;
   }
 
   .services-page-hero .hero-drop-pill {
