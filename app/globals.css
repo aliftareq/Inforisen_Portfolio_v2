@@ -256,11 +256,11 @@
       "clig" off;
   }
 
-  /* Meta hashtag title (#Support & Clarity) — Playball regular at 16px, not SF 510 */
+  /* Section meta label (e.g. WHY CHOOSE US) — Figma SF Pro medium 510, 16px */
   .section-meta-title {
-    font-family: var(--font-script);
+    font-family: var(--font-sans);
     font-size: 1rem;
-    font-weight: 400;
+    font-weight: var(--font-weight-headline);
     line-height: 1.35;
     font-style: normal;
     font-synthesis: none;
