@@ -4,7 +4,6 @@ import { useRef, type CSSProperties } from "react";
 
 import { CardSticky, ContainerScroll } from "@/components/ui/cards-stack";
 import { useStackingCardsScroll } from "@/hooks/use-stacking-cards-scroll";
-import { SERVICES_SHOWCASE_STICKY_TOP } from "@/lib/stacking-cards/constants";
 import type { ServicesCardsData } from "@/types/services/page";
 
 import { ServiceCard } from "./service-card";
@@ -27,7 +26,7 @@ export function ServicesShowcaseStickyStack({
 
   useStackingCardsScroll({
     wrapperRef: stackRef,
-    cardSelector: ".services-showcase-sticky-card",
+    cardSelector: ".services-showcase-sticky-card__scale",
     lgOnly: false,
   });
 
@@ -36,19 +35,18 @@ export function ServicesShowcaseStickyStack({
       ? undefined
       : `calc(${Math.max(items.length - 1, 0) * SCROLL_VH_PER_CARD_STEP}vh)`;
 
-  const stickyVars = {
-    "--showcase-sticky-top": SERVICES_SHOWCASE_STICKY_TOP,
-  } as CSSProperties;
+  const stackVars = (
+    scrollMinHeight ? { "--showcase-scroll-min": scrollMinHeight } : undefined
+  ) as CSSProperties;
 
   return (
     <div
       ref={stackRef}
       className="services-showcase-stack pb-8 lg:pb-0"
-      style={stickyVars}
+      style={stackVars}
     >
       <ContainerScroll
-        className="flex flex-col gap-8"
-        style={{ minHeight: scrollMinHeight }}
+        className="services-showcase-stack__scroll flex flex-col gap-8"
         aria-label="Services showcase"
       >
         {items.map((item, index) => (
@@ -60,7 +58,9 @@ export function ServicesShowcaseStickyStack({
             style={{ top: "var(--showcase-sticky-top)" }}
             className="services-showcase-sticky-card"
           >
-            <ServiceCard item={item} assets={assets} />
+            <div className="services-showcase-sticky-card__scale">
+              <ServiceCard item={item} assets={assets} />
+            </div>
           </CardSticky>
         ))}
       </ContainerScroll>

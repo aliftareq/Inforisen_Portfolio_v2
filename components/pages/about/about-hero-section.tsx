@@ -91,7 +91,7 @@ export function AboutHeroSection() {
         <SplitCtaButton
           href={cta.href}
           label={cta.label}
-          className="pointer-events-auto shrink-0"
+          className="built-split-cta--scale-center pointer-events-auto shrink-0"
         />
       </ServicesHeroContentReveal>
 

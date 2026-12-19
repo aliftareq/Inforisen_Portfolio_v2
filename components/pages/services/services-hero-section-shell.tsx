@@ -93,7 +93,7 @@ export function ServicesHeroSectionShell({
         <SplitCtaButton
           href={cta.href}
           label={cta.label}
-          className="pointer-events-auto"
+          className="built-split-cta--scale-center pointer-events-auto"
         />
       </ServicesHeroContentReveal>
     </section>

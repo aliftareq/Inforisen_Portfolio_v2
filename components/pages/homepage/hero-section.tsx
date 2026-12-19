@@ -147,7 +147,7 @@ export function HeroSection({ className }: HeroSectionProps) {
                 href={cta.href}
                 label={cta.label}
                 variant="white"
-                className="pointer-events-auto shrink-0"
+                className="built-split-cta--scale-center pointer-events-auto shrink-0"
               />
               </HeroRiseIn>
             </div>

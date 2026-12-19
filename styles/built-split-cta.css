@@ -160,6 +160,11 @@
 @media (max-width: 639px) {
   .built-split-cta:not(.built-split-cta--sm) {
     transform: scale(0.86);
+    /* Keep optical left edge flush in left-aligned columns */
+    transform-origin: left center;
+  }
+
+  .built-split-cta--scale-center:not(.built-split-cta--sm) {
     transform-origin: center center;
   }
 }

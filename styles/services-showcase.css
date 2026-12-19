@@ -94,15 +94,27 @@
   position: relative;
   width: 100%;
   max-width: 100%;
+  --showcase-sticky-top: max(3.5rem, calc(env(safe-area-inset-top) + 2.25rem));
 }
 
-.services-showcase-sticky-card {
+@media (min-width: 64rem) {
+  .services-showcase-stack {
+    --showcase-sticky-top: 4.25rem;
+  }
+}
+
+.services-showcase-stack__scroll {
+  min-height: var(--showcase-scroll-min, auto);
+}
+
+/* Scale runs on inner node so sticky positioning stays stable while scrolling */
+.services-showcase-sticky-card__scale {
   transform-origin: center top;
   will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services-showcase-sticky-card {
+  .services-showcase-sticky-card__scale {
     transform: none !important;
   }
 }
