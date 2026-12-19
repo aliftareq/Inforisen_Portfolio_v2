@@ -36,7 +36,7 @@ export const contactPageData: ContactPageData = {
       skyEllipses: `${aboutHeroBase}/sky-ellipses.svg`,
       heroBackground: `${aboutHeroBase}/hero-scene.png`,
       breadcrumbArrow: `${aboutHeroBase}/breadcrumb-arrow.svg`,
-      mascot: `${contactBase}/contact-page-ai.png`,
+      mascot: `${contactBase}/contact-robot.svg`,
       highlightIcon: "/images/shared/icons/brand-right-icon.svg",
       contactPhoto: `${homeContactBase}/contact-photo.png`,
       cardDivider: `${homeContactBase}/card-divider.svg`,

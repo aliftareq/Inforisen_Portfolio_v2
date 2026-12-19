@@ -10,7 +10,7 @@ import { ContactMapSection } from "./contact-map-section";
 export function ContactPage() {
   return (
     <div className="grid flex-1 grid-cols-1">
-      <div className="col-start-1 row-start-1 flex flex-col overflow-x-clip bg-white">
+      <div className="col-start-1 row-start-1 flex flex-col overflow-x-clip bg-white max-md:overflow-x-clip md:overflow-x-visible">
         <ContactHeroSection />
         <ContactMapSection />
         <FaqSection />
