@@ -272,11 +272,54 @@ export function BottomNavMenuShell({
   const dialogRef = useRef<HTMLDivElement>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [sideBySide, setSideBySide] = useState(false);
+  const servicesPinnedRef = useRef(false);
+  const hoverCloseTimerRef = useRef<number | null>(null);
+
+  const canHover = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover)").matches;
+
+  const clearHoverClose = () => {
+    if (hoverCloseTimerRef.current) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  const openServicesFromHover = () => {
+    if (!canHover()) return;
+    clearHoverClose();
+    setServicesOpen(true);
+  };
+
+  const closeServicesFromHover = () => {
+    if (!canHover() || servicesPinnedRef.current) return;
+    clearHoverClose();
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      setServicesOpen(false);
+      hoverCloseTimerRef.current = null;
+    }, 220);
+  };
+
+  const toggleServices = () => {
+    clearHoverClose();
+    setServicesOpen((value) => {
+      const next = !value;
+      servicesPinnedRef.current = next;
+      return next;
+    });
+  };
 
   const close = useCallback(() => {
     onOpenChange(false);
     setServicesOpen(false);
+    servicesPinnedRef.current = false;
+    clearHoverClose();
   }, [onOpenChange]);
+
+  useEffect(() => {
+    return () => clearHoverClose();
+  }, []);
 
   useEffect(() => {
     close();
@@ -293,6 +336,8 @@ export function BottomNavMenuShell({
   useEffect(() => {
     if (!open) {
       setServicesOpen(false);
+      servicesPinnedRef.current = false;
+      clearHoverClose();
       return;
     }
 
@@ -300,6 +345,7 @@ export function BottomNavMenuShell({
       if (event.key !== "Escape") return;
       if (servicesOpen) {
         setServicesOpen(false);
+        servicesPinnedRef.current = false;
         return;
       }
       close();
@@ -374,17 +420,21 @@ export function BottomNavMenuShell({
         <motion.div
           {...itemMotion(0, staggerOn)}
           className="relative h-[23px]"
+          onPointerEnter={openServicesFromHover}
+          onPointerLeave={closeServicesFromHover}
         >
-          <span className="group inline-flex text-[18px] font-medium leading-[1.3] text-black whitespace-nowrap">
-            <span className={underlineTextClassName}>
-              {data.servicesRow.label}
-            </span>
-          </span>
+          <MenuLink
+            href={data.servicesRow.href}
+            onClick={close}
+            className="text-[18px] font-medium leading-[1.3] text-black whitespace-nowrap"
+          >
+            {data.servicesRow.label}
+          </MenuLink>
           <ServicesToggleButton
             className="absolute right-0 -top-[5.5px]"
             expanded={servicesOpen}
             rotateBack={inCardServices}
-            onClick={() => setServicesOpen((value) => !value)}
+            onClick={toggleServices}
           />
         </motion.div>
 
@@ -462,15 +512,23 @@ export function BottomNavMenuShell({
 
   const inCardServicesBody = (
     <div className="flex flex-col gap-5">
-      <div className="relative h-[23px]">
-        <span className="group inline-flex text-[18px] font-medium leading-[1.3] text-black whitespace-nowrap">
-          <span className={underlineTextClassName}>{data.servicesRow.label}</span>
-        </span>
+      <div
+        className="relative h-[23px]"
+        onPointerEnter={openServicesFromHover}
+        onPointerLeave={closeServicesFromHover}
+      >
+        <MenuLink
+          href={data.servicesRow.href}
+          onClick={close}
+          className="text-[18px] font-medium leading-[1.3] text-black whitespace-nowrap"
+        >
+          {data.servicesRow.label}
+        </MenuLink>
         <ServicesToggleButton
           className="absolute right-0 -top-[5.5px]"
           expanded
           rotateBack
-          onClick={() => setServicesOpen(false)}
+          onClick={toggleServices}
         />
       </div>
       <ServicesSubmenuCard
@@ -513,7 +571,11 @@ export function BottomNavMenuShell({
                 Navigation menu
               </p>
 
-              <div className="pointer-events-auto px-3">
+              <div
+                className="pointer-events-auto px-3"
+                onPointerEnter={servicesOpen ? openServicesFromHover : undefined}
+                onPointerLeave={servicesOpen ? closeServicesFromHover : undefined}
+              >
                 <AnimatePresence mode="wait">
                   {inCardServices ? (
                     <motion.div
@@ -548,6 +610,8 @@ export function BottomNavMenuShell({
                 <motion.div
                   key="services-side"
                   className="pointer-events-auto absolute left-[calc(100%+16px)] top-0 w-[294px] font-sans antialiased tracking-[-0.005em]"
+                  onPointerEnter={openServicesFromHover}
+                  onPointerLeave={closeServicesFromHover}
                   initial={reduceMotion ? false : { opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={reduceMotion ? undefined : { opacity: 0, x: -8 }}

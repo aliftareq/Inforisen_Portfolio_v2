@@ -68,10 +68,8 @@ export default function RootLayout({
       {/* suppressHydrationWarning: extensions may inject attrs (e.g. cz-shortcut-listen) before hydration */}
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <ScrollAnimationProvider>
-          <div className="flex min-h-full flex-1 flex-col pb-[var(--bottom-nav-space)]">
-            <main className="flex flex-1 flex-col">{children}</main>
-            <Footer />
-          </div>
+          <main className="flex flex-1 flex-col">{children}</main>
+          <Footer />
           <BottomNavbarGate />
         </ScrollAnimationProvider>
       </body>

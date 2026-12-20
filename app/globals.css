@@ -94,8 +94,6 @@
 }
 
 :root {
-  /* Floating bottom bar: 92px chrome + 24px gap + device safe area */
-  --bottom-nav-space: calc(92px + 24px + env(safe-area-inset-bottom, 0px));
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -133,12 +131,6 @@
   --info-container-max: 1320px;
   --info-container-padding-x: 1rem; /* 16px — mobile px-4 (hero sections, footer inner) */
   --info-container-padding-x-sm: 2.5rem; /* 40px — matches sm:px-10 */
-}
-
-@media (min-width: 768px) {
-  :root {
-    --bottom-nav-space: calc(92px + 24px);
-  }
 }
 
 .dark {
