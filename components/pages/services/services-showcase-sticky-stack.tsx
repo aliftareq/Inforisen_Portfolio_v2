@@ -35,9 +35,9 @@ export function ServicesShowcaseStickyStack({
       ? undefined
       : `calc(${Math.max(items.length - 1, 0) * SCROLL_VH_PER_CARD_STEP}vh)`;
 
-  const stackVars = (
-    scrollMinHeight ? { "--showcase-scroll-min": scrollMinHeight } : undefined
-  ) as CSSProperties;
+  const stackVars: CSSProperties | undefined = scrollMinHeight
+    ? ({ "--showcase-scroll-min": scrollMinHeight } as CSSProperties)
+    : undefined;
 
   return (
     <div
