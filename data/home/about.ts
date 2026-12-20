@@ -19,13 +19,13 @@ export const aboutData: AboutData = {
   floatingBadges: [
     {
       label: "See Our Work",
-      href: "/portfolio",
+      href: "/projects",
       backgroundColor: "#e22c14",
       rotationDeg: 5.45,
     },
     {
       label: "See Our Work",
-      href: "/portfolio",
+      href: "/projects",
       backgroundColor: "#8f33a9",
       rotationDeg: -4.17,
     },

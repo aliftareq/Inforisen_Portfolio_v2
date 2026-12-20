@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { type FormEvent, useState } from "react";
+import { useContactFormSubmit } from "@/hooks/use-contact-form-submit";
 
 import { LogoMark } from "@/components/shared/logo-mark";
 import { SplitCtaSubmitButton } from "@/components/shared/split-cta-button";
@@ -26,12 +26,8 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ form, assets, className }: ContactFormProps) {
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
+  const { submitted, submitting, error, fieldErrors, onSubmit } =
+    useContactFormSubmit("home-section");
 
   return (
     <div
@@ -55,7 +51,7 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
 
       <form
         className="flex w-full max-w-[546px] flex-col items-center gap-6"
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         noValidate
       >
         <div className="flex w-full flex-col gap-4">
@@ -83,9 +79,18 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
                 name="email"
                 required
                 autoComplete="email"
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={
+                  fieldErrors.email ? "contact-email-error" : undefined
+                }
                 className={fieldClassName}
                 suppressHydrationWarning
               />
+              {fieldErrors.email ? (
+                <span id="contact-email-error" className="text-sm text-red-300">
+                  {fieldErrors.email}
+                </span>
+              ) : null}
             </label>
             <label className="flex min-w-0 flex-1 flex-col gap-3.5">
               <span className="text-base leading-[1.35] font-headline text-white">
@@ -109,24 +114,44 @@ export function ContactForm({ form, assets, className }: ContactFormProps) {
             <textarea
               name="projectDetails"
               required
+              aria-invalid={Boolean(fieldErrors.projectDetails)}
+              aria-describedby={
+                fieldErrors.projectDetails
+                  ? "contact-project-details-error"
+                  : undefined
+              }
               className={cn(
                 fieldClassName,
                 "h-[203px] resize-none py-3 leading-[1.35]",
               )}
               suppressHydrationWarning
             />
+            {fieldErrors.projectDetails ? (
+              <span
+                id="contact-project-details-error"
+                className="text-sm text-red-300"
+              >
+                {fieldErrors.projectDetails}
+              </span>
+            ) : null}
           </label>
         </div>
 
         <div className="flex w-full flex-col items-center gap-2">
+          {error ? (
+            <p className="text-sm text-red-300" role="alert">
+              {error}
+            </p>
+          ) : null}
           {submitted ? (
             <p className="text-sm text-white/90" role="status">
               Thanks — we&apos;ll be in touch soon.
             </p>
           ) : null}
           <SplitCtaSubmitButton
-            label={form.submitLabel}
+            label={submitting ? "Sending…" : form.submitLabel}
             variant="white"
+            type="submit"
           />
         </div>
       </form>

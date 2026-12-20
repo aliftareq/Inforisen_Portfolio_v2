@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 import { CareersSectionReveal } from "./careers-section-reveal";
 import type { CareersHighlight } from "@/types/careers/page";
@@ -14,6 +15,22 @@ export function CareersIntroSection({
   bannerVideo,
   highlights,
 }: CareersIntroSectionProps) {
+  const videoWrapRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const node = videoWrapRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setInView(true);
+      },
+      { rootMargin: "240px 0px", threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       className="careers-intro relative z-[5] px-0 pb-10 pt-0 sm:pb-14 sm:pt-6 lg:pb-[60px] lg:pt-[60px]"
@@ -22,17 +39,20 @@ export function CareersIntroSection({
       <div className="info_container careers-section-gap flex w-full min-w-0 flex-col">
         {/* After hero copy rise (~0.32s delay + ~1.05s duration) */}
         <CareersSectionReveal delay={1.35}>
-          <div className="relative aspect-[16/10] max-h-[min(520px,72vh)] w-full overflow-hidden rounded-2xl bg-black sm:rounded-3xl">
+          <div
+            ref={videoWrapRef}
+            className="relative aspect-[16/10] max-h-[min(520px,72vh)] w-full overflow-hidden rounded-2xl bg-black sm:rounded-3xl"
+          >
             <video
               className="size-full object-cover"
-              autoPlay
+              autoPlay={inView}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload={inView ? "metadata" : "none"}
               poster="/images/pages/about/hero/carousel-wide.jpg"
             >
-              <source src={bannerVideo} type="video/mp4" />
+              {inView ? <source src={bannerVideo} type="video/mp4" /> : null}
             </video>
           </div>
         </CareersSectionReveal>

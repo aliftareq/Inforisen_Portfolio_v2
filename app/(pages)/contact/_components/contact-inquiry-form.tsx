@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { useContactFormSubmit } from "@/hooks/use-contact-form-submit";
 
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaSubmitButton } from "@/components/shared/split-cta-button";
@@ -82,12 +82,14 @@ export function ContactInquiryForm({
   form,
   className,
 }: ContactInquiryFormProps) {
-  const [submitted, setSubmitted] = useState(false);
+  const { submitted, submitting, error, fieldErrors, onSubmit } =
+    useContactFormSubmit("contact-page");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-    window.dispatchEvent(new CustomEvent("robot:love"));
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const ok = await onSubmit(event);
+    if (ok) {
+      window.dispatchEvent(new CustomEvent("robot:love"));
+    }
   }
 
   return (
@@ -126,9 +128,13 @@ export function ContactInquiryForm({
                 required
                 autoComplete="email"
                 placeholder={form.emailPlaceholder}
+                aria-invalid={Boolean(fieldErrors.email)}
                 className={inputClassName}
                 suppressHydrationWarning
               />
+              {fieldErrors.email ? (
+                <span className="text-sm text-brand">{fieldErrors.email}</span>
+              ) : null}
             </span>
           </label>
           <label className="flex min-w-0 flex-1 flex-col gap-3">
@@ -173,21 +179,34 @@ export function ContactInquiryForm({
               name="projectDetails"
               required
               placeholder={form.projectDetailsPlaceholder}
+              aria-invalid={Boolean(fieldErrors.projectDetails)}
               className={cn(inputClassName, "min-h-[108px] resize-none py-0")}
               suppressHydrationWarning
             />
+            {fieldErrors.projectDetails ? (
+              <span className="text-sm text-brand">
+                {fieldErrors.projectDetails}
+              </span>
+            ) : null}
           </span>
         </label>
       </div>
 
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-2">
+          {error ? (
+            <p className="text-sm text-brand" role="alert">
+              {error}
+            </p>
+          ) : null}
           {submitted ? (
             <p className="text-sm text-[#343e56]" role="status">
               Thanks — we&apos;ll be in touch soon.
             </p>
           ) : null}
-          <SplitCtaSubmitButton label={form.submitLabel} />
+          <SplitCtaSubmitButton
+            label={submitting ? "Sending…" : form.submitLabel}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <LinkTo

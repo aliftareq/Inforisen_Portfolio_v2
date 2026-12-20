@@ -188,7 +188,7 @@ export function AboutTeamPhotoExpand({
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         poster={posterSrc}
         className="fixed inset-0 size-full object-cover object-center"
         onLoadedData={() => syncVideoPlayback(growLinear.get())}

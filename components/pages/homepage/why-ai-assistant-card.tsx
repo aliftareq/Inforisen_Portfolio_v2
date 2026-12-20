@@ -87,16 +87,17 @@ export function WhyChooseAiAssistantCard({
 }: WhyChooseAiAssistantCardProps) {
   const reduceMotion = useReducedMotion();
   const { assets, features } = aiAssistantCardData;
-  const robotSrc = reduceMotion ? assets.robotStill : assets.robotGif;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<number | undefined>(undefined);
 
+  const robotSrc =
+    reduceMotion || !inView ? assets.robotStill : assets.robotGif;
   const paused = hoverPaused || !inView || !tabVisible;
   const staticList = Boolean(reduceMotion);
   const highlightTop = AI_ASSISTANT_LIST_SLOT_TOPS_CQW[activeIndex];

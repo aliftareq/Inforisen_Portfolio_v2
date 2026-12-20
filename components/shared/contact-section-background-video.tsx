@@ -32,12 +32,28 @@ export function ContactSectionBackgroundVideo({
   src,
   className,
 }: ContactSectionBackgroundVideoProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const videoARef = useRef<HTMLVideoElement>(null);
   const videoBRef = useRef<HTMLVideoElement>(null);
   const crossfadingRef = useRef(false);
   const [frontIndex, setFrontIndex] = useState(0);
 
   useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setInView(true);
+      },
+      { rootMargin: "320px 0px", threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     const refs = [videoARef, videoBRef];
     const front = refs[frontIndex].current;
     if (!front) return;
@@ -78,34 +94,36 @@ export function ContactSectionBackgroundVideo({
       front.removeEventListener("timeupdate", onTimeUpdate);
       front.removeEventListener("ended", onEnded);
     };
-  }, [frontIndex, src]);
+  }, [frontIndex, inView, src]);
+
+  const preload = inView ? "metadata" : "none";
 
   return (
-    <div className={cn("absolute inset-0", className)}>
+    <div ref={containerRef} className={cn("absolute inset-0", className)}>
       <video
         ref={videoARef}
-        autoPlay
+        autoPlay={inView}
         muted
         playsInline
-        preload="auto"
+        preload={preload}
         className={cn(
           "absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-in-out",
           frontIndex === 0 ? "z-[2] opacity-100" : "z-[1] opacity-0",
         )}
       >
-        <source src={src} type="video/mp4" />
+        {inView ? <source src={src} type="video/mp4" /> : null}
       </video>
       <video
         ref={videoBRef}
         muted
         playsInline
-        preload="auto"
+        preload="none"
         className={cn(
           "absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-in-out",
           frontIndex === 1 ? "z-[2] opacity-100" : "z-[1] opacity-0",
         )}
       >
-        <source src={src} type="video/mp4" />
+        {inView ? <source src={src} type="video/mp4" /> : null}
       </video>
     </div>
   );
