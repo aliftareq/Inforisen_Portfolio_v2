@@ -59,6 +59,7 @@ export function Footer({ className }: FooterProps) {
 
   return (
     <footer
+      data-bottom-nav-surface="dark"
       className={cn(
         "relative mt-auto overflow-visible px-5 pb-5 pt-[clamp(2rem,calc(49px*100vw/1880px),49px)]",
         "max-sm:px-3 max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]",

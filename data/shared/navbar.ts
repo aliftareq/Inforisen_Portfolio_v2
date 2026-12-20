@@ -1,5 +1,22 @@
 import type { BottomNavbarData, NavbarData } from "@/types/shared/navbar";
 
+/** Exact paths that should not render the floating bottom bar. */
+export const HIDDEN_ROUTES: readonly string[] = [];
+
+/** Path prefixes that should not render the floating bottom bar. */
+export const HIDDEN_ROUTE_PREFIXES: readonly string[] = [
+  "/admin",
+  "/studio",
+  "/login",
+];
+
+export function isBottomNavHiddenRoute(pathname: string) {
+  if (HIDDEN_ROUTES.includes(pathname)) return true;
+  return HIDDEN_ROUTE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 export const bottomNavbarData: BottomNavbarData = {
   projects: {
     label: "Projects",

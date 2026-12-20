@@ -159,8 +159,13 @@ export function BottomNavMenuBackdrop({
   onClose,
 }: BottomNavMenuBackdropProps) {
   const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
 
-  if (typeof document === "undefined") return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
 
   return createPortal(
     <AnimatePresence>

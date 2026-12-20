@@ -38,6 +38,7 @@ export function CareersBenefitsSection({ data }: CareersBenefitsSectionProps) {
       <SectionScrollProvider
         className="w-full rounded-[20px] bg-black py-12 text-white sm:rounded-[28px] sm:py-16 lg:rounded-[34px] lg:py-[100px]"
         aria-labelledby="careers-benefits-title"
+        bottomNavSurface="dark"
       >
         <div className="info_container careers-section-gap flex flex-col">
           <CareersSectionReveal>

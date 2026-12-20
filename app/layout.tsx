@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { Inter, Outfit, Playball, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { BottomNavbarGate } from "@/components/shared/bottom-navbar/bottom-navbar-gate";
 import { Footer } from "@/components/shared/footer";
 import { cn } from "@/lib/utils";
 import { ScrollAnimationProvider } from "@/providers/scroll-animation-provider";
@@ -67,8 +68,11 @@ export default function RootLayout({
       {/* suppressHydrationWarning: extensions may inject attrs (e.g. cz-shortcut-listen) before hydration */}
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <ScrollAnimationProvider>
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
+          <div className="flex min-h-full flex-1 flex-col pb-[var(--bottom-nav-space)]">
+            <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
+          </div>
+          <BottomNavbarGate />
         </ScrollAnimationProvider>
       </body>
     </html>

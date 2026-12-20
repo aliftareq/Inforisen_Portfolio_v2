@@ -14,7 +14,10 @@ export function AboutMissionSection() {
 
   return (
     <section className="about-mission__section w-full bg-white px-[20px] py-10 lg:py-12">
-      <div className="about-mission__panel w-full overflow-hidden rounded-[32px] bg-black py-12 sm:rounded-[40px] lg:mx-auto lg:h-[59.375rem] lg:max-w-[117.5rem] lg:rounded-[48px] lg:py-0">
+      <div
+        className="about-mission__panel w-full overflow-hidden rounded-[32px] bg-black py-12 sm:rounded-[40px] lg:mx-auto lg:h-[59.375rem] lg:max-w-[117.5rem] lg:rounded-[48px] lg:py-0"
+        data-bottom-nav-surface="dark"
+      >
         <div className="info_container relative lg:h-full lg:min-h-0">
           <div className="about-mission__layout relative">
             <div className="about-mission__copy flex w-full min-w-0 max-w-[608px] flex-col justify-between gap-10 lg:h-full lg:min-h-0 lg:justify-start lg:gap-[300px] lg:pt-[100px]">

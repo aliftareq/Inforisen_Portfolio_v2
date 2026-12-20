@@ -1,22 +1,22 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useCallback, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { BottomNavChromeVariant } from "@/components/shared/bottom-navbar/bottom-nav-chrome";
 import { BOTTOM_NAV_HOME_ICON_PATH } from "@/lib/build-bottom-nav-bar-path";
 import { cn } from "@/lib/utils";
 
 const SMOOTH_SCROLL_LOCK_MS = 900;
+const SHORT_PAGE_SLACK_PX = 80;
 
-function scrollToHero(behavior: ScrollBehavior) {
-  const hero = document.getElementById("home-hero");
-  if (hero) {
-    hero.scrollIntoView({ behavior, block: "start" });
-    return;
-  }
+function pageScrollRoom() {
+  return document.documentElement.scrollHeight - window.innerHeight;
+}
 
-  window.scrollTo({ top: 0, behavior });
+function scrollPage(top: number, behavior: ScrollBehavior) {
+  window.scrollTo({ top, behavior });
 }
 
 type BottomNavScrollButtonProps = {
@@ -30,16 +30,56 @@ export function BottomNavScrollButton({
   chromeVariant = "default",
   menuOpen = false,
 }: BottomNavScrollButtonProps) {
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const scrollLockRef = useRef(false);
   const scrollLockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
+  const [scrollable, setScrollable] = useState(true);
+  const [towardTop, setTowardTop] = useState(false);
+
+  const clearScrollLock = useCallback(() => {
+    scrollLockRef.current = false;
+    if (scrollLockTimerRef.current) {
+      clearTimeout(scrollLockTimerRef.current);
+      scrollLockTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    const readScroll = () => {
+      const room = pageScrollRoom();
+      setScrollable(room >= SHORT_PAGE_SLACK_PX);
+      setTowardTop(window.scrollY > room / 2);
+    };
+
+    clearScrollLock();
+    readScroll();
+    const frame = window.requestAnimationFrame(readScroll);
+
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", readScroll, { passive: true });
+    window.addEventListener("load", readScroll);
+
+    const observer = new ResizeObserver(() => readScroll());
+    observer.observe(document.body);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", readScroll);
+      window.removeEventListener("resize", readScroll);
+      window.removeEventListener("load", readScroll);
+      observer.disconnect();
+      clearScrollLock();
+    };
+  }, [pathname, clearScrollLock]);
 
   const onClick = useCallback(() => {
-    if (scrollLockRef.current) return;
+    if (!scrollable || scrollLockRef.current) return;
 
     const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
+    const room = pageScrollRoom();
 
     if (!reduceMotion) {
       scrollLockRef.current = true;
@@ -52,10 +92,10 @@ export function BottomNavScrollButton({
       }, SMOOTH_SCROLL_LOCK_MS);
     }
 
-    scrollToHero(behavior);
-  }, [reduceMotion]);
+    scrollPage(towardTop ? 0 : room, behavior);
+  }, [reduceMotion, scrollable, towardTop]);
 
-  const jumpPx = -4;
+  const jumpPx = towardTop ? -4 : 4;
   const iconColor = chromeVariant === "on-dark" ? "#202020" : "#FFFFFF";
   const focusOutline =
     chromeVariant === "on-dark"
@@ -63,7 +103,7 @@ export function BottomNavScrollButton({
       : "focus-visible:outline-white/80";
 
   const bounce =
-    reduceMotion || menuOpen
+    reduceMotion || menuOpen || !scrollable
       ? undefined
       : {
           y: [0, jumpPx, 0],
@@ -73,16 +113,24 @@ export function BottomNavScrollButton({
     <motion.button
       type="button"
       onClick={onClick}
-      aria-label="Back to hero"
+      aria-label={
+        !scrollable
+          ? "Page is not scrollable"
+          : towardTop
+            ? "Scroll to top"
+            : "Scroll to bottom"
+      }
+      aria-disabled={!scrollable}
       className={cn(
         "absolute left-1/2 top-[-2px] z-20 flex h-[67px] w-[68px] min-h-11 min-w-11 -translate-x-1/2 items-center justify-center bg-transparent",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
         focusOutline,
+        !scrollable && "cursor-default",
         className,
       )}
       animate={bounce}
       transition={
-        reduceMotion || menuOpen
+        reduceMotion || menuOpen || !scrollable
           ? undefined
           : {
               y: {
@@ -92,7 +140,7 @@ export function BottomNavScrollButton({
               },
             }
       }
-      whileTap={reduceMotion ? undefined : { scale: 0.92 }}
+      whileTap={reduceMotion || !scrollable ? undefined : { scale: 0.92 }}
     >
       <svg
         viewBox="0 0 24 24"

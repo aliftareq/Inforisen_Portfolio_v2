@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import {
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -27,10 +28,15 @@ import { BottomNavScrollButton } from "@/components/shared/bottom-navbar/bottom-
 import { LinkTo } from "@/components/shared/link-to";
 import { RobotEyes } from "@/components/shared/robot-eyes";
 import { bottomNavbarData } from "@/data/shared/navbar";
-import { useHomeBottomNavChrome } from "@/hooks/use-home-bottom-nav-chrome";
+import { useBottomNavChrome } from "@/hooks/use-bottom-nav-chrome";
 import { cn } from "@/lib/utils";
 
-const DEFAULT_BAR_WIDTH_PX = 390;
+const MOBILE_KEYBOARD_MAX_PX = 767;
+
+function isFormField(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.matches("input, textarea, select, [contenteditable='true']");
+}
 
 type BottomNavbarProps = {
   className?: string;
@@ -39,7 +45,7 @@ type BottomNavbarProps = {
 };
 
 function useBarWidth(shellRef: RefObject<HTMLDivElement | null>) {
-  const [width, setWidth] = useState(DEFAULT_BAR_WIDTH_PX);
+  const [width, setWidth] = useState(0);
 
   useLayoutEffect(() => {
     const el = shellRef.current;
@@ -59,6 +65,37 @@ function useBarWidth(shellRef: RefObject<HTMLDivElement | null>) {
   return width;
 }
 
+function useMobileKeyboardOpen() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      const mobile = window.innerWidth < MOBILE_KEYBOARD_MAX_PX + 1;
+      setOpen(mobile && isFormField(document.activeElement));
+    };
+
+    const onFocusIn = (event: FocusEvent) => {
+      if (window.innerWidth >= MOBILE_KEYBOARD_MAX_PX + 1) return;
+      if (isFormField(event.target)) setOpen(true);
+    };
+
+    const onFocusOut = () => {
+      window.requestAnimationFrame(sync);
+    };
+
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    window.addEventListener("resize", sync);
+    return () => {
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
+  return open;
+}
+
 export function BottomNavbar({
   className,
   entranceMotion = false,
@@ -76,12 +113,14 @@ export function BottomNavbar({
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { pastHero, onDarkSurface } = useHomeBottomNavChrome();
+  const { pastHero, onDarkSurface } = useBottomNavChrome({ revealAfterHero });
   const shellRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const barWidth = useBarWidth(shellRef);
+  const keyboardOpen = useMobileKeyboardOpen();
+  const measured = barWidth > 0;
 
-  const isVisible = !revealAfterHero || pastHero;
+  const isVisible = (!revealAfterHero || pastHero) && !keyboardOpen;
   const chromeVariant = onDarkSurface ? "on-dark" : "default";
   const menuVisible = menuOpen && isVisible;
 
@@ -97,10 +136,8 @@ export function BottomNavbar({
     "lg:px-[max(1rem,calc((100%-640px)/2))]",
     !useMotionVisibility &&
       "transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-    !isVisible &&
-      !useMotionVisibility &&
-      "pointer-events-none translate-y-[110%] opacity-0",
-    !isVisible && useMotionVisibility && "pointer-events-none opacity-0",
+    !isVisible && "pointer-events-none translate-y-[110%] opacity-0",
+    !measured && "opacity-0",
     className,
   );
 
@@ -109,6 +146,7 @@ export function BottomNavbar({
 
   const barInterior = (
     <div
+      data-bottom-nav-bar=""
       className="relative w-full"
       style={{ height: BOTTOM_NAV_FRAME_HEIGHT_PX }}
     >
@@ -202,7 +240,10 @@ export function BottomNavbar({
   const motionProps = useMotionVisibility
     ? {
         initial: { opacity: 0, y: 96 },
-        animate: isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 96 },
+        animate:
+          isVisible && measured
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: isVisible ? 0 : 96 },
         transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
       }
     : undefined;

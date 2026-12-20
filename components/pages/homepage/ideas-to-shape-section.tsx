@@ -57,7 +57,7 @@ export function IdeasToShapeSection({ className }: IdeasToShapeSectionProps) {
       </div>
 
       {/* 26086:32577 — portfolio grid on black */}
-      <div className="bg-black py-[100px]">
+      <div className="bg-black py-[100px]" data-bottom-nav-surface="dark">
         <div className="info_container w-full min-w-0">
           <div className="grid grid-cols-1 gap-x-4 gap-y-[14px] sm:grid-cols-2">
             {portfolioCards.map((cardIndex) => (

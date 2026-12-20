@@ -4,9 +4,7 @@ import { Suspense } from "react";
 import { AboutSection } from "@/components/pages/homepage/about-section";
 import { BrandSection } from "@/components/pages/homepage/brand-section";
 import { HeroSection } from "@/components/pages/homepage/hero-section";
-import { BottomNavbar } from "@/components/shared/bottom-navbar";
 import { Navbar } from "@/components/shared/navbar";
-import { floatingBottomNavbarChromeClassName } from "@/lib/floating-bottom-navbar-chrome";
 import { floatingNavbarChromeClassName } from "@/lib/floating-navbar-chrome";
 
 function sectionLoading(minHeight: string) {
@@ -120,11 +118,6 @@ export default function Home() {
         variant="overlay"
         entranceMotion
         className={floatingNavbarChromeClassName}
-      />
-      <BottomNavbar
-        revealAfterHero
-        entranceMotion
-        className={floatingBottomNavbarChromeClassName}
       />
     </div>
   );

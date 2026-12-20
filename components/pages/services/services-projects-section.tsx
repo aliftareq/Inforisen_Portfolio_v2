@@ -20,6 +20,7 @@ export function ServicesProjectsSection() {
       <SectionScrollProvider
         className="w-full rounded-[34px] bg-black py-16 text-white lg:py-[100px]"
         aria-labelledby="services-projects-title"
+        bottomNavSurface="dark"
       >
         <div className="info_container flex flex-col gap-12 lg:gap-16">
           <div className="flex flex-col gap-8 lg:gap-[34px]">
