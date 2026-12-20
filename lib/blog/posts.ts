@@ -1,4 +1,4 @@
-import { blogArticleDetail } from "@/data/blog/article";
+import { blogArticleDetailsBySlug } from "@/data/blog/article-details";
 import { blogListingPosts } from "@/data/blog/posts";
 import type { BlogArticleDetail } from "@/types/blog/article";
 import type { BlogPostPreview } from "@/types/blog/post";
@@ -11,10 +11,19 @@ export function getBlogPostPreview(slug: string): BlogPostPreview | undefined {
   return blogListingPosts.find((post) => post.slug === slug);
 }
 
-/** Article body is shared mock content for all listing slugs until CMS wiring. */
 export function getBlogArticleDetail(slug: string): BlogArticleDetail | undefined {
-  if (!getBlogPostPreview(slug)) return undefined;
-  return { ...blogArticleDetail, slug };
+  const preview = getBlogPostPreview(slug);
+  const content = blogArticleDetailsBySlug[slug];
+  if (!preview || !content) return undefined;
+
+  return {
+    ...content,
+    slug,
+    authorName: preview.authorName,
+    publishedAt: preview.publishedAt,
+    updatedAt: preview.publishedAt,
+    featuredImageSrc: preview.coverSrc,
+  };
 }
 
 export function getRelatedBlogPosts(slug: string): BlogPostPreview[] {

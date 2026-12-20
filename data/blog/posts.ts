@@ -2,36 +2,118 @@ import type { BlogPostPreview } from "@/types/blog/post";
 
 const assetBase = "/images/pages/blog";
 
-const defaultCategoryId = "category-1";
-
-export const blogPostTemplate = {
-  title: "Shaping the Future of Technology & Digital Innovation",
-  authorName: "Seam Rahman",
-  authorRole: "Author",
-  publishedAt: "December 24, 2026",
-  coverSrc: `${assetBase}/cover.png`,
-  authorAvatarSrc: `${assetBase}/author-avatar.png`,
-  categoryId: defaultCategoryId,
-} satisfies Omit<BlogPostPreview, "id" | "slug">;
-
-function buildPost(index: number): BlogPostPreview {
-  const n = index + 1;
-  return {
-    id: `tech-innovation-${n}`,
-    slug:
-      n === 1
-        ? "shaping-the-future-of-technology"
-        : `shaping-the-future-of-technology-${n}`,
-    ...blogPostTemplate,
-    categoryId: `category-${(index % 9) + 1}`,
-  };
-}
-
-/** Full listing grid on `/blog` (Figma: 5 rows × 2 cards). */
-export const blogListingPosts: BlogPostPreview[] = Array.from(
-  { length: 10 },
-  (_, index) => buildPost(index),
-);
+export const blogListingPosts: BlogPostPreview[] = [
+  {
+    id: "post-1",
+    slug: "shaping-the-future-of-technology",
+    title: "Shaping the Future of Technology & Digital Innovation",
+    authorName: "Seam Rahman",
+    authorRole: "Author",
+    publishedAt: "December 24, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-1",
+  },
+  {
+    id: "post-2",
+    slug: "scaling-saas-with-ai-automation",
+    title: "Scaling SaaS Products with Practical AI Automation",
+    authorName: "Lina Karim",
+    authorRole: "Author",
+    publishedAt: "December 18, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-2",
+  },
+  {
+    id: "post-3",
+    slug: "design-systems-that-ship-faster",
+    title: "Design Systems That Help Teams Ship Faster",
+    authorName: "Seam Rahman",
+    authorRole: "Author",
+    publishedAt: "December 12, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-3",
+  },
+  {
+    id: "post-4",
+    slug: "nextjs-performance-playbook",
+    title: "A Next.js Performance Playbook for Marketing Sites",
+    authorName: "Omar Hossain",
+    authorRole: "Author",
+    publishedAt: "December 5, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-4",
+  },
+  {
+    id: "post-5",
+    slug: "human-centered-ai-customer-support",
+    title: "Human-Centered AI in Customer Support",
+    authorName: "Lina Karim",
+    authorRole: "Author",
+    publishedAt: "November 28, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-5",
+  },
+  {
+    id: "post-6",
+    slug: "mvp-launch-checklist-2026",
+    title: "The MVP Launch Checklist for 2026",
+    authorName: "Seam Rahman",
+    authorRole: "Author",
+    publishedAt: "November 20, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-6",
+  },
+  {
+    id: "post-7",
+    slug: "mobile-first-portfolio-strategy",
+    title: "Mobile-First Portfolio Strategy for Service Brands",
+    authorName: "Omar Hossain",
+    authorRole: "Author",
+    publishedAt: "November 14, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-7",
+  },
+  {
+    id: "post-8",
+    slug: "measuring-product-market-fit",
+    title: "Measuring Product-Market Fit Beyond Vanity Metrics",
+    authorName: "Lina Karim",
+    authorRole: "Author",
+    publishedAt: "November 8, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-8",
+  },
+  {
+    id: "post-9",
+    slug: "secure-api-design-basics",
+    title: "Secure API Design Basics for Growing Products",
+    authorName: "Omar Hossain",
+    authorRole: "Author",
+    publishedAt: "October 30, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-9",
+  },
+  {
+    id: "post-10",
+    slug: "content-strategy-for-b2b-saas",
+    title: "Content Strategy That Converts for B2B SaaS",
+    authorName: "Seam Rahman",
+    authorRole: "Author",
+    publishedAt: "October 22, 2026",
+    coverSrc: `${assetBase}/cover.png`,
+    authorAvatarSrc: `${assetBase}/author-avatar.png`,
+    categoryId: "category-1",
+  },
+];
 
 /** Teaser pair on the home page blog section. */
 export const homeBlogPostPreviews = blogListingPosts.slice(0, 2);
