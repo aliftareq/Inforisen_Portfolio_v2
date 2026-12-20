@@ -1,28 +1,85 @@
 "use client";
 
-import Image from "next/image";
 import { type FormEvent, useState } from "react";
 
 import { LinkTo } from "@/components/shared/link-to";
 import { SplitCtaSubmitButton } from "@/components/shared/split-cta-button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { ContactPageData } from "@/types/contact/page";
 import { cn } from "@/lib/utils";
 
 const fieldShellClassName =
-  "flex h-14 w-full items-center rounded-xl border border-[#dfe0e4] px-4 text-lg text-[#202020] outline-none sm:h-[66px]";
+  "flex h-14 w-full items-center rounded-xl border border-[#dfe0e4] bg-white px-4 text-lg text-[#202020] outline-none sm:h-[66px]";
+
+const selectTriggerClassName = cn(
+  fieldShellClassName,
+  "w-full justify-between gap-2 rounded-xl border-[#dfe0e4] bg-white px-4 text-lg font-normal text-[#202020] shadow-none",
+  "data-[size=default]:h-14 sm:data-[size=default]:h-[66px]",
+  "focus-visible:border-brand focus-visible:ring-[3px] focus-visible:ring-brand/15",
+  "data-placeholder:text-[#798090]",
+  "[&_svg]:size-5 [&_svg]:text-[#4f586d]",
+);
+
+const selectContentClassName =
+  "rounded-xl border border-[#dfe0e4] bg-white text-[#202020] shadow-[0px_8px_24px_rgba(0,0,0,0.08)] ring-0";
+
+const selectItemClassName =
+  "rounded-lg py-2.5 pl-3 pr-8 text-base text-[#202020] focus:bg-[#f5f6f7] focus:text-[#202020] data-highlighted:bg-[#ebf5ff] data-highlighted:text-[#202020]";
 
 const inputClassName =
   "h-full w-full bg-transparent text-lg leading-[1.5] text-[#202020] placeholder:text-[#798090] outline-none";
 
 type ContactInquiryFormProps = {
   form: ContactPageData["form"];
-  selectArrowSrc: string;
   className?: string;
 };
 
+type SelectOption = { value: string; label: string };
+
+function ContactFormSelect({
+  name,
+  label,
+  options,
+  defaultValue,
+}: {
+  name: string;
+  label: string;
+  options: SelectOption[];
+  defaultValue: string;
+}) {
+  return (
+    <label className="flex min-w-0 flex-1 flex-col gap-3">
+      <span className="text-lg font-headline leading-[1.3] text-[#202020]">
+        {label}
+      </span>
+      <Select name={name} defaultValue={defaultValue}>
+        <SelectTrigger className={selectTriggerClassName}>
+          <SelectValue placeholder={options[0]?.label} />
+        </SelectTrigger>
+        <SelectContent className={selectContentClassName} sideOffset={6}>
+          {options.map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+              className={selectItemClassName}
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </label>
+  );
+}
+
 export function ContactInquiryForm({
   form,
-  selectArrowSrc,
   className,
 }: ContactInquiryFormProps) {
   const [submitted, setSubmitted] = useState(false);
@@ -92,46 +149,18 @@ export function ContactInquiryForm({
         </div>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-4">
-          <label className="flex min-w-0 flex-1 flex-col gap-3">
-            <span className="text-lg font-headline leading-[1.3] text-[#202020]">
-              {form.budgetLabel}
-            </span>
-            <span className={cn(fieldShellClassName, "relative pr-12")}>
-              <select
-                name="budget"
-                defaultValue={form.budgetOptions[0]?.value}
-                className="h-full w-full appearance-none bg-transparent text-lg leading-[1.5] text-[#798090] outline-none"
-                suppressHydrationWarning
-              >
-                {form.budgetOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              <SelectChevron src={selectArrowSrc} />
-            </span>
-          </label>
-          <label className="flex min-w-0 flex-1 flex-col gap-3">
-            <span className="text-lg font-headline leading-[1.3] text-[#202020]">
-              {form.serviceLabel}
-            </span>
-            <span className={cn(fieldShellClassName, "relative pr-12")}>
-              <select
-                name="service"
-                defaultValue={form.serviceOptions[0]?.value}
-                className="h-full w-full appearance-none bg-transparent text-lg leading-[1.5] text-[#798090] outline-none"
-                suppressHydrationWarning
-              >
-                {form.serviceOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              <SelectChevron src={selectArrowSrc} />
-            </span>
-          </label>
+          <ContactFormSelect
+            name="budget"
+            label={form.budgetLabel}
+            options={form.budgetOptions}
+            defaultValue={form.budgetOptions[0]?.value ?? ""}
+          />
+          <ContactFormSelect
+            name="service"
+            label={form.serviceLabel}
+            options={form.serviceOptions}
+            defaultValue={form.serviceOptions[0]?.value ?? ""}
+          />
         </div>
 
         <label className="flex flex-col gap-3">
@@ -176,13 +205,5 @@ export function ContactInquiryForm({
         </div>
       </div>
     </form>
-  );
-}
-
-function SelectChevron({ src }: { src: string }) {
-  return (
-    <span className="pointer-events-none absolute top-1/2 right-4 flex size-6 -translate-y-1/2 items-center justify-center">
-      <Image src={src} alt="" width={15} height={9} />
-    </span>
   );
 }

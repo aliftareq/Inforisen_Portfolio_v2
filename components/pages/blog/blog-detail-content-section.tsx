@@ -10,7 +10,7 @@ export function BlogDetailContentSection({
   article,
 }: BlogDetailContentSectionProps) {
   return (
-    <section className="bg-white pt-12 pb-16 sm:pt-20 sm:pb-20">
+    <section className="relative z-10 bg-white pb-0 pt-0 sm:pb-20 sm:pt-20">
       <div className="info_container flex w-full min-w-0 flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-[113px]">
         <BlogDetailSidebar article={article} />
         <span

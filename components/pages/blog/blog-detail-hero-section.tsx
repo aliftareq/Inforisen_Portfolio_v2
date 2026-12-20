@@ -14,6 +14,7 @@ import { SkyHeroBottomBlend } from "@/components/shared/sky-hero-bottom-blend";
 import { blogPageData } from "@/data/blog/page";
 import type { BlogArticleDetail } from "@/types/blog/article";
 import type { AboutPageData } from "@/types/about/page";
+import { cn } from "@/lib/utils";
 import "@/styles/services-hero-frame.css";
 
 type BlogDetailHeroSectionProps = {
@@ -37,21 +38,21 @@ export function BlogDetailHeroSection({ article }: BlogDetailHeroSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="sky-hero relative isolate w-full overflow-x-clip overflow-y-visible bg-[#f5f5f5] pb-10 sm:pb-14"
+      className="sky-hero relative isolate w-full overflow-hidden bg-[#f5f5f5] pb-10 sm:pb-14"
       style={{
         backgroundImage:
           "linear-gradient(180deg, rgba(244, 244, 245, 0.35) 42.693%, rgba(155, 203, 255, 0.35) 100%), linear-gradient(90deg, rgb(245, 245, 245) 0%, rgb(245, 245, 245) 100%)",
       }}
     >
-      <div className="absolute inset-0 z-0 min-h-[920px]" aria-hidden>
+      <div className="absolute inset-0 z-0" aria-hidden>
         <AboutHeroBackground assets={backgroundAssets} skyOnly />
       </div>
-      <div className="absolute inset-0 z-[2] min-h-[920px]" aria-hidden>
+      <div className="absolute inset-0 z-[2]" aria-hidden>
         <AboutHeroBackground assets={backgroundAssets} sceneOnly />
       </div>
       <HeroAsciiFrameShell
         active={inView}
-        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3] min-h-[920px]"
+        className="services-hero-frame-viewport pointer-events-none absolute inset-0 z-[3]"
       >
         <SkyHeroAscii />
       </HeroAsciiFrameShell>
@@ -90,10 +91,14 @@ export function BlogDetailHeroSection({ article }: BlogDetailHeroSectionProps) {
           </h1>
 
           <div className="pointer-events-auto w-full max-w-[750px] rounded-2xl border border-[rgba(221,221,221,0.39)] bg-white px-6 py-6 shadow-[0px_2px_4px_rgba(0,0,0,0.12)] sm:px-[34px] sm:py-6">
-            <dl className="grid grid-cols-1 gap-6 text-[#202020] sm:grid-cols-3 sm:gap-4">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-6 text-[#202020] sm:grid-cols-3 sm:gap-4">
               <MetaItem label="Author" value={article.authorName} />
               <MetaItem label="Publish date" value={article.publishedAt} />
-              <MetaItem label="Latest Update" value={article.updatedAt} />
+              <MetaItem
+                className="col-span-2 sm:col-span-1"
+                label="Latest Update"
+                value={article.updatedAt}
+              />
             </dl>
           </div>
         </div>
@@ -117,9 +122,22 @@ export function BlogDetailHeroSection({ article }: BlogDetailHeroSectionProps) {
   );
 }
 
-function MetaItem({ label, value }: { label: string; value: string }) {
+function MetaItem({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
   return (
-    <div className="flex flex-col items-center gap-1 text-center">
+    <div
+      className={cn(
+        "flex flex-col items-center gap-1 text-center",
+        className,
+      )}
+    >
       <dt className="text-sm font-headline leading-[1.35]">{label}</dt>
       <dd className="text-lg font-headline leading-[1.3]">{value}</dd>
     </div>

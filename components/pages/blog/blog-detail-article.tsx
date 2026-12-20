@@ -6,7 +6,10 @@ type BlogDetailArticleProps = {
 
 export function BlogDetailArticle({ article }: BlogDetailArticleProps) {
   return (
-    <article className="min-w-0 flex-1 max-w-[790px]">
+    <article
+      id="blog-detail-article"
+      className="min-w-0 flex-1 max-w-[790px]"
+    >
       <div className="flex flex-col gap-7">
         {article.sections.map((section, index) => (
           <div key={section.id} className="flex flex-col gap-7">

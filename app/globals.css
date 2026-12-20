@@ -253,9 +253,15 @@
     font-size: clamp(2.25rem, 5vw, 58px);
   }
 
+  /* Contact hero card — smaller desktop cap (38px) */
+  .section-headline-size-sm {
+    font-size: clamp(1.75rem, 4vw, 38px);
+  }
+
   @media (max-width: 47.999rem) {
     .section-headline-size-md,
-    .section-headline-size-lg {
+    .section-headline-size-lg,
+    .section-headline-size-sm {
       font-size: 1.75rem;
     }
   }

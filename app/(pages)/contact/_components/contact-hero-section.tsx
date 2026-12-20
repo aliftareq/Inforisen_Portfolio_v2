@@ -56,8 +56,10 @@ export function ContactHeroSection() {
             </div>
           </div>
           <h1 className="text-center text-[clamp(1.75rem,5vw,48px)] font-semibold leading-[1.3] text-black">
-            {headline.prefix}{" "}
-            <HeadingScriptAccent>{headline.accent}</HeadingScriptAccent>
+            <span className="block">{headline.prefix}</span>
+            <HeadingScriptAccent className="block">
+              {headline.accent}
+            </HeadingScriptAccent>
           </h1>
         </div>
 
@@ -68,7 +70,7 @@ export function ContactHeroSection() {
           <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:justify-between lg:gap-12">
             <div className="flex min-w-0 flex-1 flex-col justify-between gap-10 lg:max-w-[554px]">
               <div className="flex flex-col gap-8 lg:gap-12">
-                <h2 className="max-w-[391px] font-sans text-[clamp(1.75rem,4vw,38px)] font-headline leading-[1.3] text-[#222e48]">
+                <h2 className="section-headline-size-sm max-w-[391px] font-sans font-headline leading-[1.3] text-[#222e48]">
                   {card.title.plain}{" "}
                   <span className="heading-script-accent">{card.title.accent}</span>
                 </h2>
@@ -91,24 +93,22 @@ export function ContactHeroSection() {
                 </ul>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
-                <div className="relative h-[205px] w-full max-w-[216px] shrink-0 overflow-hidden rounded-[15px] bg-[#e2f0ff]">
-                  <div className="absolute top-[13px] left-[41px] h-[194px] w-[134px] overflow-hidden">
-                    <Image
-                      src={assets.contactPhoto}
-                      alt=""
-                      width={134}
-                      height={194}
-                      className="absolute -top-[2.64%] -left-[12.45%] h-[102.64%] w-[119.36%] max-w-none object-cover"
-                    />
-                  </div>
+              <div className="-mx-1 flex flex-row items-stretch gap-2 sm:mx-0 sm:gap-3">
+                <div className="relative min-h-[152px] w-[40%] shrink-0 overflow-hidden rounded-[15px] bg-[#e2f0ff] sm:min-h-[205px]">
+                  <Image
+                    src={assets.contactPhoto}
+                    alt=""
+                    fill
+                    className="object-cover object-[50%_22%] sm:object-[50%_20%]"
+                    sizes="(max-width: 1024px) 40vw, 220px"
+                  />
                 </div>
-                <div className="flex min-h-[205px] flex-1 flex-col justify-between rounded-2xl bg-[#f5f6f7] px-6 py-[22px] text-[#222e48]">
+                <div className="flex min-h-[152px] min-w-0 flex-1 flex-col justify-between rounded-2xl bg-[#f5f6f7] px-2.5 py-4 text-[#222e48] sm:min-h-[205px] sm:px-4 sm:py-[22px]">
                   <div className="flex flex-col gap-1.5">
-                    <p className="text-xl font-medium leading-[1.5] text-black">
+                    <p className="text-lg font-medium leading-[1.4] text-black sm:text-xl sm:leading-[1.5]">
                       {card.person.name}
                     </p>
-                    <p className="text-base font-headline leading-[1.35] text-[#4f586d]">
+                    <p className="text-sm font-headline leading-[1.35] text-[#4f586d] sm:text-base">
                       {card.person.role}
                     </p>
                   </div>
@@ -126,7 +126,7 @@ export function ContactHeroSection() {
                       href={card.person.phoneHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2"
+                      className="flex min-w-0 items-center gap-1"
                     >
                       <Image
                         src={assets.whatsappIcon}
@@ -135,7 +135,7 @@ export function ContactHeroSection() {
                         height={28}
                         className="size-7 shrink-0"
                       />
-                      <span className="text-lg font-headline leading-[1.3] text-black">
+                      <span className="whitespace-nowrap text-sm font-headline leading-[1.3] text-black sm:text-base">
                         {card.person.phone}
                       </span>
                     </LinkTo>
@@ -146,7 +146,6 @@ export function ContactHeroSection() {
 
             <ContactInquiryForm
               form={form}
-              selectArrowSrc={assets.selectArrow}
               className="w-full lg:max-w-[621px] lg:shrink-0"
             />
           </div>

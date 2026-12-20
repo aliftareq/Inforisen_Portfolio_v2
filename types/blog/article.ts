@@ -15,6 +15,8 @@ export type BlogAiSummaryOption = {
   id: string;
   label: string;
   iconSrc: string;
+  /** When set, shown instead of auto-generated summary from article body. */
+  summary?: string;
   active?: boolean;
 };
 
