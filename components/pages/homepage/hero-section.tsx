@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import { HeroBackground } from "@/components/pages/homepage/hero-background";
 import { HeroFeatureCard } from "@/components/pages/homepage/hero-feature-card";
+import { HeroAsciiLayer } from "@/components/shared/hero-ascii-layer";
+import { SKY_HERO_ASCII_PROPS } from "@/components/ui/gradient-ascii";
 import { HeroRiseIn, HeroVisionRise } from "@/components/pages/homepage/hero-rise-in";
 import { SplitCtaButton } from "@/components/shared/split-cta-button";
 import { heroData } from "@/data/home/hero";
@@ -29,8 +31,16 @@ export function HeroSection({ className }: HeroSectionProps) {
     >
       {/* Full-bleed bg / tint / bloom — fills section width, not the 1920 canvas */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <HeroBackground backgroundSrc={assets.backgroundImage} className="size-full" />
+        <HeroBackground backgroundSrc={assets.backgroundImage} />
       </div>
+      <HeroAsciiLayer
+        className="absolute inset-0 z-[1] mix-blend-screen pointer-events-auto"
+        asciiProps={{
+          hoverFillRgb: SKY_HERO_ASCII_PROPS.hoverFillRgb,
+          hoverGlowRgb: SKY_HERO_ASCII_PROPS.hoverGlowRgb,
+          scrambleRadius: SKY_HERO_ASCII_PROPS.scrambleRadius,
+        }}
+      />
       <div className="pointer-events-none absolute inset-0 z-[2] bg-black/[0.09]" />
       <div className="pointer-events-none absolute inset-x-0 top-[87%] z-[3] h-[33%] bg-white blur-[100px]" aria-hidden />
 
@@ -39,7 +49,7 @@ export function HeroSection({ className }: HeroSectionProps) {
         Section height comes from this in-flow aspect box.
       */}
       <div
-        className="relative z-[4] mx-auto w-full max-w-[1920px] [container-type:inline-size]"
+        className="pointer-events-none relative z-[4] mx-auto w-full max-w-[1920px] [container-type:inline-size]"
         style={{ aspectRatio: `${FIGMA_W} / ${FIGMA_H}` }}
       >
         {/* Side blooms aligned to design canvas */}
@@ -59,7 +69,7 @@ export function HeroSection({ className }: HeroSectionProps) {
 
         {/* 1920 design canvas — content only */}
         <div
-          className="absolute top-0 left-1/2 origin-top"
+          className="pointer-events-none absolute top-0 left-1/2 origin-top"
           style={{
             width: FIGMA_W,
             height: FIGMA_H,
