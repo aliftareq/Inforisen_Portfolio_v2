@@ -30,6 +30,7 @@ export function ProjectsSection({ className }: ProjectsSectionProps) {
       pinStickyClassName="sticky top-0 flex min-h-svh w-full flex-col justify-start bg-black text-white"
       className={cn("relative w-full bg-black text-white", className)}
       aria-labelledby="projects-section-title"
+      bottomNavSurface="dark"
     >
       <div className="info_container flex w-full min-w-0 flex-col items-center gap-[52px] overflow-x-clip py-20 sm:gap-[84px]">
         <div className="flex w-full min-w-0 flex-col items-center gap-[52px] sm:gap-[84px]">

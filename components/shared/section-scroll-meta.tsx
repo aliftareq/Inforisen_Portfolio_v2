@@ -68,6 +68,8 @@ type SectionScrollProviderProps = {
   pinHeightClass?: string;
   /** Sticky panel chrome when `pin` (default matches About) */
   pinStickyClassName?: string;
+  /** Signals bottom nav to use light chrome (white bar) on dark sections */
+  bottomNavSurface?: "dark" | "light";
 };
 
 export function SectionScrollProvider({
@@ -77,6 +79,7 @@ export function SectionScrollProvider({
   pin = false,
   pinHeightClass = "h-[220vh]",
   pinStickyClassName = DEFAULT_PIN_STICKY_CLASS,
+  bottomNavSurface,
 }: SectionScrollProviderProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -87,6 +90,7 @@ export function SectionScrollProvider({
           ref={sectionRef}
           className={cn(pin && pinHeightClass, className)}
           aria-labelledby={ariaLabelledby}
+          data-bottom-nav-surface={bottomNavSurface}
         >
           {pin ? (
             <div className={cn(pinStickyClassName)}>{children}</div>

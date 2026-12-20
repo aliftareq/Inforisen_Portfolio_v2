@@ -24,6 +24,7 @@ export function HeroSection({ className }: HeroSectionProps) {
 
   return (
     <section
+      id="home-hero"
       className={cn(
         "relative isolate w-full overflow-x-clip bg-white/95 text-white",
         className,
