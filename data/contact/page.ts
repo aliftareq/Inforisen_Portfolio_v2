@@ -73,10 +73,24 @@ export const contactPageData: ContactPageData = {
     ],
   },
   map: {
-    imageSrc: `${contactBase}/contact-map.svg`,
-    legend: {
-      companiesLabel: "20 Company",
-      employeesLabel: "120+ Employees",
-    },
+    imageSrc: `${contactBase}/contact-map-land.svg`,
+    offices: [
+      {
+        id: "bangladesh",
+        name: "Bangladesh",
+        companies: 1,
+        people: 32,
+        color: "#DA77F2",
+        anchor: { x: 984.6, y: 307.2 },
+      },
+      {
+        id: "germany",
+        name: "Germany",
+        companies: 6,
+        people: 281,
+        color: "#8098F9",
+        anchor: { x: 689.4, y: 187.7 },
+      },
+    ],
   },
 };

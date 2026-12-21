@@ -3,6 +3,15 @@ export type ContactSelectOption = {
   label: string;
 };
 
+export type ContactMapOffice = {
+  id: "bangladesh" | "germany";
+  name: string;
+  companies: number;
+  people: number;
+  color: string;
+  anchor: { x: number; y: number };
+};
+
 export type ContactPageData = {
   hero: {
     breadcrumb: { homeHref: string; currentLabel: string };
@@ -52,9 +61,6 @@ export type ContactPageData = {
   };
   map: {
     imageSrc: string;
-    legend: {
-      companiesLabel: string;
-      employeesLabel: string;
-    };
+    offices: ContactMapOffice[];
   };
 };

@@ -90,7 +90,7 @@ export function HeroFeatureCard({
           mirrored ? "right-[26.19px] items-end text-right" : "left-[25.71px]",
         )}
       >
-        <h3 className="text-[28px] leading-[1.3] font-normal text-[#4e6988]">
+        <h3 className="whitespace-nowrap text-[28px] leading-[1.3] font-normal text-[#4e6988]">
           {title}
         </h3>
         <p className="max-w-full text-base leading-[1.2] text-[#56708b] opacity-80">
